@@ -1,15 +1,8 @@
 from time import time
 from typing import NamedTuple
-from werkzeug.security import generate_password_hash #, check_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from sqlite3 import Connection, connect
 from os import getenv
-
-def hash_password(password: str) -> str: # TODO: use an actual implementation
-    pepper = getenv('PEPPER')
-    if not pepper:
-        raise Exception('PEPPER environment variable is not set')
-    password = generate_password_hash(password+pepper)
-    return password
 
 class User(NamedTuple):
     id: int
@@ -46,6 +39,13 @@ database_path = './database.sqlite'
 def create_db_connection() -> Connection:
     return connect(database_path)
 
+def hash_password(password: str) -> str:
+    pepper = getenv('PEPPER')
+    if not pepper:
+        raise Exception('PEPPER environment variable is not set')
+    password_hash = generate_password_hash(password+pepper)
+    return password_hash
+
 def add_user(conn: Connection, username: str, password: str) -> User:
     password_hash = hash_password(password)
     conn.execute('INSERT INTO Users(username, password_hash) VALUES (?, ?);', (username, password_hash))
@@ -79,4 +79,16 @@ def add_recipe(conn: Connection, user: User, recipe: NewRecipe) -> None:
         )
     conn.commit()
     
+def check_credentials(conn: Connection, username: str, password: str) -> bool:
+    pepper = getenv('PEPPER')
+    if not pepper:
+        raise Exception('PEPPER environment variable is not set')
 
+    row = conn.execute('SELECT password_hash FROM Users WHERE username = ?;', (username,)).fetchone()
+    if not row:
+        return False
+    password_hash = row[0]
+    
+    if check_password_hash(password_hash, password+pepper):
+        return True
+    return False

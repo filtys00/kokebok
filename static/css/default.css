@@ -6,3 +6,11 @@
     display: none;
     width: auto;
 }
+#password-requirements {
+    display: none;
+    background-color: #fc9999;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+    width: auto;
+}

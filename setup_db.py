@@ -1,5 +1,7 @@
 import os
 from sqlite3 import Connection
+from dotenv import load_dotenv
+load_dotenv()
 from db import NewRecipe, Step, database_path, add_recipe, add_user, create_db_connection
 
 def add_default_values(conn: Connection):
