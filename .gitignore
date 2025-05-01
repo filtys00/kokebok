@@ -1,4 +1,4 @@
 __pycache__/
 .venv/
-.env
+# Lot .env bli lastet opp fordi det trengs til oppgaven
 database.sqlite

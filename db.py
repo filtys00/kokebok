@@ -1,8 +1,14 @@
 from time import time
 from typing import NamedTuple
+from werkzeug.security import generate_password_hash #, check_password_hash
 from sqlite3 import Connection, connect
+from os import getenv
 
 def hash_password(password: str) -> str: # TODO: use an actual implementation
+    pepper = getenv('PEPPER')
+    if not pepper:
+        raise Exception('PEPPER environment variable is not set')
+    password = generate_password_hash(password+pepper)
     return password
 
 class User(NamedTuple):
@@ -72,3 +78,5 @@ def add_recipe(conn: Connection, user: User, recipe: NewRecipe) -> None:
             (recipe_id, i, step.text, step.tip, step.image_file_name),
         )
     conn.commit()
+    
+

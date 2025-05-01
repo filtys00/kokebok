@@ -1,11 +1,11 @@
 from flask import Flask, render_template, g, request, jsonify, session #, redirect, url_for
 from dotenv import load_dotenv
+load_dotenv()
 from sqlite3 import Connection
 import os
 import datetime
-from db import checkPassword
+from db import check_password
 
-load_dotenv()
 
 app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
@@ -30,7 +30,7 @@ def routeLogin():
         username = data.get('username')
         password = data.get('password')
         
-        matchingCredentials = checkPassword(g.connection, username, password)
+        matchingCredentials = check_password(g.connection, username, password)
 
         # Assuming `connection` is available and `login` function from db.py is imported
         if True or matchingCredentials:
