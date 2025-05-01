@@ -1,0 +1,8 @@
+.error {
+    background-color: #fc9999;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+    display: none;
+    width: auto;
+}

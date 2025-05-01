@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Register</title>
+    <script src="/static/js/register.js" defer></script>
+{% endblock %}
+
+
+{% block content %}
+    <h1>Register</h1>
+    <div id="error" class="error"></div>
+    <div>
+        <form id="register-form">
+            <div>
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username">
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password">
+            </div>
+            <div>
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" name="confirm-password" id="confirm-password">
+            </div>
+            <div>
+                <input type="submit" value="Register">
+            </div>
+        </form>
+    </div>
+{% endblock %}
