@@ -9,6 +9,10 @@ class User(NamedTuple):
     username: str
     password: str
 
+class Ingredients(NamedTuple):
+    group_name: str|None
+    text: str
+
 class Step(NamedTuple):
     text: str
     tip: str|None = None
@@ -19,7 +23,7 @@ class NewRecipe(NamedTuple):
     note: str|None
     tags: set[str]
     image_file_names: list[str]
-    ingredients: list[tuple[str|None, str]]
+    ingredients: list[Ingredients]
     steps: list[Step]
 
 class Recipe(NamedTuple):
@@ -29,7 +33,7 @@ class Recipe(NamedTuple):
     note: str|None
     tags: set[str]
     image_file_names: list[str]
-    ingredients: list[tuple[str|None, str]]
+    ingredients: list[Ingredients]
     steps: list[Step]
     time_created: int
     time_changed: int

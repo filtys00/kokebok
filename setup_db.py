@@ -2,7 +2,7 @@ import os
 from sqlite3 import Connection
 from dotenv import load_dotenv
 load_dotenv()
-from db import NewRecipe, Step, database_path, add_recipe, add_user, create_db_connection
+from db import Ingredients, NewRecipe, Step, database_path, add_recipe, add_user, create_db_connection
 
 def add_default_values(conn: Connection):
     """Add default users and recipes"""
@@ -16,7 +16,7 @@ def add_default_values(conn: Connection):
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''400 g frosne bær
+Ingredients(None, '''400 g frosne bær
 1 ss sukker (hvis rabarbra: 1 dl)
 1 ss potetmel
 1 pk vaniljekrem''')
@@ -36,7 +36,7 @@ def add_default_values(conn: Connection):
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''7 dl hvetemel
+Ingredients(None, '''7 dl hvetemel
 7,5 dl sukker
 2 ts vaniljesukker
 6 ss kakao
@@ -56,7 +56,7 @@ def add_default_values(conn: Connection):
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''5 dl kremfløte
+Ingredients(None, '''5 dl kremfløte
 5 egg
 5 ss sukker
 5 plater gelatin
@@ -81,9 +81,9 @@ def add_default_values(conn: Connection):
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''500 g rabarbra
+Ingredients(None, '''500 g rabarbra
 2 ts sukker'''),
-('Smuldredeig', '''150 g smør
+Ingredients('Smuldredeig', '''150 g smør
 0,5 dl mørk sirup
 1 dl kremfløte
 2 dl sukker
@@ -107,7 +107,7 @@ https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''6 dl sukker
+Ingredients(None, '''6 dl sukker
 4,5 dl matolje
 6 egg
 7,5 dl hvetemel
@@ -115,7 +115,7 @@ https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
 3 ts bakepulver
 3 ts kanel
 750 g skrelt gulrot'''),
-('Glasur', '''250 g smør
+Ingredients('Glasur', '''250 g smør
 400 g kremost (f.eks. 2 pk Philadelfia)
 500 g melis
 3 ts vaniljesukker''')
@@ -134,10 +134,10 @@ https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''500+ g epler
+Ingredients(None, '''500+ g epler
 0,75 dl sukker
 1 ss potetmel'''),
-('Smuldredeig', '''1,5 dl hvetemel
+Ingredients('Smuldredeig', '''1,5 dl hvetemel
 2 dl havregryn
 4 ss sukker
 100 g smør''')
@@ -157,7 +157,7 @@ https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''1 egg
+Ingredients(None, '''1 egg
 ¾+ ts sitronsyre
 ¾+ kopp sukker (150+ gram)
 100 g smør
@@ -189,7 +189,7 @@ https://www.matprat.no/oppskrifter/tradisjon/hvite-kakemenn/''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''100 g smelta smør
+Ingredients(None, '''100 g smelta smør
 2 dl melk
 3 dl sukker
 1 ts hornsalt
@@ -213,7 +213,7 @@ https://www.matprat.no/oppskrifter/tradisjon/hvite-kakemenn/''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-(None, '''75 g smør
+Ingredients(None, '''75 g smør
 100 g lettkokte havregryn
 1 egg
 125 g sukker
@@ -237,18 +237,18 @@ https://www.matprat.no/oppskrifter/gjester/ostekake-med-gelelokk/''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-('Kjeksbotn', '''250 g Bixit
+Ingredients('Kjeksbotn', '''250 g Bixit
 100 g smør
 1 ss sukker
 0,5 ts malt kanel'''),
-('Ostemasse', '''1 pk gelépulver med sitronsmak
+Ingredients('Ostemasse', '''1 pk gelépulver med sitronsmak
 2,5 dl vatn
 300 g seterrømme
 200 g kremost naturell
 100 g melis
 1 ts vaniljesukker
 3 dl kremfløyte'''),
-('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt ein annan smak
+Ingredients('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt ein annan smak
 2,5 dl vatn''')
         ],
         steps = [
@@ -275,7 +275,7 @@ https://www.detsoteliv.no/oppskrift/smultringer''',
         tags = {'Dessert'},
         image_file_names = [],
         ingredients = [
-('Kjeksbotn', '''3 egg
+Ingredients('Kjeksbotn', '''3 egg
 250 g sukker
 3 dl seterrømme
 2 dl kremfløyte
@@ -283,8 +283,8 @@ https://www.detsoteliv.no/oppskrift/smultringer''',
 2 ts hornsalt
 1 ts bakepulver
 rundt 600 g kveitemjøl'''),
-('Til utbaking', '''100-150 g kveitemjøl'''),
-('Til steiking', '''Rapsolje, rundt 5 dl''')
+Ingredients('Til utbaking', '''100-150 g kveitemjøl'''),
+Ingredients('Til steiking', '''Rapsolje, rundt 5 dl''')
         ],
         steps = [
             Step("Pisk egg og sukker til tjukk eggedosis."),
