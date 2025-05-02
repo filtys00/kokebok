@@ -19,7 +19,12 @@ def add_default_values(conn: Connection):
 Ingredients(None, '''400 g frosne bær
 1 ss sukker (hvis rabarbra: 1 dl)
 1 ss potetmel
-1 pk vaniljekrem''')
+1 pk vaniljekrem'''),
+Ingredients('Deig', '''4 dl mel
+3 dl sukker
+1 egg
+2 ts bakepulver
+Flytende smør''')
         ],
         steps = [
             Step("Fyll bunnen med frosne bær."),
