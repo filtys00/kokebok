@@ -14,7 +14,7 @@ def add_default_values(conn: Connection):
         name = 'Bærpai',
         note = None,
         tags = {'Dessert'},
-        image_file_names = [],
+        image_file_names = ['baerpai.jpg'],
         ingredients = [
 Ingredients(None, '''400 g frosne bær
 1 ss sukker (hvis rabarbra: 1 dl)
@@ -26,7 +26,7 @@ Ingredients(None, '''400 g frosne bær
             Step("Strø over sukker og potetmel."),
             Step("Dekk alt med vaniljekrem."),
             Step("Bland sammen deigen. Legg til smør til den blir glatt og smidig."),
-            Step("Dekk paien med deigen."),
+            Step("Dekk paien med deigen.", image_file_name = 'baerpai_usteikt.jpg'),
             Step("Stekes i en form på 27 cm diameter i 30 minutter på 200 grader."),
         ],
     ))
@@ -132,7 +132,7 @@ Ingredients('Glasur', '''250 g smør
         name = 'Eplepai',
         note = 'https://www.tine.no/oppskrifter/kaker/frukt-og-barkaker/eplesmuldrepai',
         tags = {'Dessert'},
-        image_file_names = [],
+        image_file_names = ['eplepai.jpg'],
         ingredients = [
 Ingredients(None, '''500+ g epler
 0,75 dl sukker
@@ -273,7 +273,7 @@ Ingredients('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt ein a
 Smultringer smaker aller best helt nystekte. Den beste måten å oppbevare dem på er faktisk å fryse dem ned rett etter at de er avkjølte. De tiner raskt og smaker da nesten som ferske!
 https://www.detsoteliv.no/oppskrift/smultringer''',
         tags = {'Dessert'},
-        image_file_names = [],
+        image_file_names = ['smultringar.jpg'],
         ingredients = [
 Ingredients('Kjeksbotn', '''3 egg
 250 g sukker
