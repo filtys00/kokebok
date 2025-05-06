@@ -10,7 +10,7 @@
 
 #### Arch derived systems
 
-```pacman -S python-dotenv python-flask python-werkzeug```
+```pacman -S python-dotenv python-flask python-simplejson python-werkzeug```
 
 #### Other
 
