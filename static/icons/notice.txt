@@ -1,0 +1,12 @@
+Icons are copied from:
+https://github.com/google/material-design-icons/blob/master/symbols/web/<icon_name>/materialsymbolsoutlined/<icon_name>_48px.svg
+
+Example:
+The 'menu_book' icon can be found at:
+https://github.com/google/material-design-icons/blob/master/symbols/web/menu_book/materialsymbolsoutlined/menu_book_48px.svg
+
+You can search for icons at:
+https://fonts.google.com/icons
+
+Material Design Icons are licensed under the Apache License, version 2.0.
+You can find a copy in the LICENSE file.
