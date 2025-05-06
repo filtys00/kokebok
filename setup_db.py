@@ -280,7 +280,7 @@ https://www.detsoteliv.no/oppskrift/smultringer''',
         tags = {'Dessert'},
         image_file_names = ['smultringar.jpg'],
         ingredients = [
-Ingredients('Kjeksbotn', '''3 egg
+Ingredients(None, '''3 egg
 250 g sukker
 3 dl seterrømme
 2 dl kremfløyte
