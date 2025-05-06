@@ -1,9 +1,13 @@
-from flask import Flask, render_template, g, request, jsonify, session #, redirect, url_for
+import datetime
+import os
+from typing import Any
+
 from dotenv import load_dotenv
 load_dotenv()
-import os
-import datetime
-from db import check_credentials, create_db_connection
+from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
+import simplejson
+
+from db import check_credentials, create_db_connection, get_recipe, get_recipe_names
 from parser import register
 
 
@@ -55,6 +59,38 @@ def routeRegister():
         response = register(g.conn, username, password)
         
         return response
+
+@app.route('/recipes', methods=['GET'])
+def route_recipes():
+    if not 'username' in session:
+        return redirect(url_for('routeLogin'))
+    return render_template('recipes.html')
+
+@app.route('/images/<string:file_name>', methods=['GET'])
+def route_images(file_name: str):
+    return send_from_directory('user_images', file_name)
+
+def encode_set(o: Any) -> Any:
+    if isinstance(o, set): return list(o) # type: ignore
+    raise Exception(f'Type of value is not supported: {o}')
+
+@app.route('/api/recipe/<int:id>', methods=['GET'])
+def api_recipe(id: int):
+    if not 'username' in session:
+        return 'Not logged in', 401
+    username = session['username']
+    recipe = get_recipe(g.conn, username, id)
+    if recipe == None:
+        return 'Recipe not found', 404
+    return simplejson.dumps(recipe, namedtuple_as_object = True, default = encode_set), 200, { 'Content-Type': 'application/json' }
+
+@app.route('/api/recipes', methods=['GET'])
+def api_recipes():
+    if not 'username' in session:
+        return 'Not logged in', 401
+    username = session['username']
+    recipe_names = get_recipe_names(g.conn, username)
+    return simplejson.dumps(recipe_names, namedtuple_as_object = True, default = encode_set), 200, { 'Content-Type': 'application/json' }
 
 if __name__ == "__main__":
     app.run(debug=True)

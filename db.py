@@ -50,6 +50,65 @@ def hash_password(password: str) -> str:
     password_hash = generate_password_hash(password+pepper)
     return password_hash
 
+RecipeName = NamedTuple('Recipe', [('id', str), ('name', str)])
+def get_recipe_names(conn: Connection, username: str) -> list[RecipeName]:
+    """Returns a list with the `name` and `id` of all the recipes owned by `username`."""
+
+    rows = conn.execute(
+        '''
+        SELECT Recipes.id, name FROM Recipes
+        JOIN Users ON Recipes.user_id = Users.id
+        WHERE username = ?;
+        ''',
+        (username,)
+    ).fetchall()
+    recipe_names = map(lambda row: RecipeName(row[0], row[1]), rows)
+    return list(recipe_names)
+
+def get_recipe(conn: Connection, username: str, recipe_id: int) -> Recipe|None:
+    """Returns the recipe with id `recipe_id`, if it exists and is owned by `username`."""
+
+    recipe_row = conn.execute(
+        '''
+        SELECT user_id, name, note, time_created, time_changed FROM Recipes
+        JOIN Users ON Recipes.user_id = Users.id
+        WHERE Recipes.id = ? AND username = ?;
+        ''',
+        (recipe_id, username)
+    ).fetchone()
+    if recipe_row == None:
+        return None
+
+    tag_rows = conn.execute(
+        'SELECT name FROM Tags WHERE recipe_id = ?;',
+        (recipe_id,)
+    ).fetchall()
+    image_file_name_rows = conn.execute(
+        'SELECT file_name FROM Images WHERE recipe_id = ? ORDER BY sort_by;',
+        (recipe_id,)
+    ).fetchall()
+    ingredient_rows = conn.execute(
+        'SELECT group_name, text FROM Ingredients WHERE recipe_id = ? ORDER BY sort_by;',
+        (recipe_id,)
+    ).fetchall()
+    step_rows = conn.execute(
+        'SELECT text, tip, image_file_name FROM Steps WHERE recipe_id = ? ORDER BY sort_by;',
+        (recipe_id,)
+    ).fetchall()
+
+    return Recipe(
+        id = recipe_id,
+        user_id = recipe_row[0],
+        name = recipe_row[1],
+        note = recipe_row[2],
+        tags = set(map(lambda row: row[0], tag_rows)),
+        image_file_names = list(map(lambda row: row[0], image_file_name_rows)),
+        ingredients = list(map(lambda row: Ingredients(row[0], row[1]), ingredient_rows)),
+        steps = list(map(lambda row: Step(row[0], row[1], row[2]), step_rows)),
+        time_created = recipe_row[3],
+        time_changed = recipe_row[4],
+    )
+
 def add_user(conn: Connection, username: str, password: str) -> User:
     password_hash = hash_password(password)
     conn.execute('INSERT INTO Users(username, password_hash) VALUES (?, ?);', (username, password_hash))

@@ -1,3 +1,22 @@
+:root {
+    --primary-color-1: #B94ABC;
+    --primary-color-2: #A727AC;
+    --primary-color-3: #A101A6;
+    --primary-color-4: #7C0180;
+    --primary-color-5: #610065;
+    --destructive: rgb(234, 35, 35);
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+
+    font-family: sans-serif;
+    background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
+}
+
+/* # Login and register pages */
+
 .error {
     background-color: #fc9999;
     color: #ffffff;
@@ -13,4 +32,226 @@
     padding: 10px;
     border-radius: 5px;
     width: auto;
+}
+
+/* # Recipes page */
+
+#app {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    height: 100%;
+}
+
+#list, #card {
+    height: 90vh;
+    border-radius: 0.3em;
+
+    box-shadow: 0.1em 0.1em 0.2em 0.2em rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+
+    background-color: white;
+}
+
+.empty-label {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#card .empty-label {
+    font-size: 2em;
+}
+
+
+/* List */
+
+#list {
+    width: 18ch;
+    margin: 0;
+    padding: 0;
+    font-size: 1.2em;
+    list-style-type: none;
+}
+#list a {
+    display: block;
+    padding: 0.3em;
+
+    text-decoration: none;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    white-space: nowrap;
+
+    color: currentColor;
+    cursor: default;
+}
+#list a:is(:hover, .selected) {
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+}
+
+/* Card */
+
+#card {
+    position: relative;
+    box-sizing: border-box;
+    width: 65ch; /* Recommended line width is about 60-70 characters. */
+    padding: 1em;
+    font-size: 1.1em;
+}
+
+#card h2 {
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    padding-bottom: 0.5em;
+    border-bottom: 1.5px solid var(--primary-color-1);
+    font-size: 2em;
+    text-align: center;
+}
+
+#card :is(#images, #steps) img {
+    height: 20ch;
+    border-radius: 0.5em;
+}
+
+#card :is(#note, .tip) {
+    padding: 0.6em;
+    border-radius: 0.5em;
+    white-space: pre-wrap;
+    background-color: color-mix(in srgb, var(--primary-color-1) 12%, transparent);
+}
+
+#card h3 {
+    width: fit-content;
+    margin-bottom: 0.5em;
+    border-bottom: 1px solid var(--primary-color-1);
+}
+
+#card #ingredients {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+
+    h4 {
+        margin-top: 0.5em;
+        margin-bottom: 0;
+    }
+}
+
+#steps {
+    margin: 0;
+
+    img, .tip {
+        display: block;
+        margin-top: 0.5em;
+        margin-bottom: 0;
+    }
+    p {
+        margin: 0;
+    }
+    h4 {
+        margin-top: 0;
+        margin-bottom: 0.2em;
+        text-align: center;
+    }
+}
+
+#steps li:not(:last-child) {
+    margin-bottom: 0.5em;
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid color-mix(in srgb, var(--primary-color-5) 20%, transparent);
+}
+
+/* Loading spinner */
+
+#card.loading {
+    overflow: hidden;
+}
+
+#card:not(.loading) #spinner {
+    display: none;
+}
+
+#card #spinner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: color-mix(in srgb, var(--primary-color-5) 10%, transparent);
+}
+
+#card #spinner img {
+    width: 10em;
+    height: 10em;
+
+    user-select: none;
+
+    animation: 1s linear infinite spin;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg);   }
+    to   { transform: rotate(360deg); }
+}
+
+/* Error messages */
+
+#errors {
+    position: fixed;
+    bottom: 0.5em;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+
+    list-style-type: none;
+}
+
+#errors li {
+    width: 35ch;
+    border-radius: 0.4em;
+    font-size: 1.2em;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    text-align: center;
+    background-color: var(--destructive);
+    color: white;
+
+    span {
+        padding: 0.4em;
+    }
+    button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        padding: 0.2em;
+        background-color: transparent;
+    }
+    button img {
+        filter: invert(1);
+        width: 2em;
+        height: 2em;
+    }
+    button:hover {
+        background-color: color-mix(in srgb, black 20%, transparent);
+    }
 }

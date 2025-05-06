@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block head %}
+    <script type="module" src="/static/js/recipes.js" defer></script>
+    <style>[v-cloak] { display: none !important; }</style>
+{% endblock %}
+
+{% block content %}
+{% raw %}
+
+<main id="app" v-cloak>
+
+<ol id="list">
+    <li v-for="{ id, name } in recipes" :key="id">
+        <a :class="{ selected: recipe && recipe.id === id }" :href="`?recipe=${id}`" @click.prevent="select_new_recipe(id)">{{name}}</a>
+    </li>
+    <p v-if="!recipes.length" class="empty-label">Ingen oppskrifter</p>
+</ol>
+
+<div id="card" ref="card" :class="{ loading: loading_recipe }">
+    <template v-if="recipe">
+        <h2>{{recipe.name}}</h2>
+
+        <p>Laga den {{format_time(recipe.time_created)}}</p>
+        <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>
+
+        <p v-if="recipe.note" id="note">{{recipe.note}}</p>
+
+        <div id="images">
+            <img v-for="image_file_name in recipe.image_file_names" :src="`/images/${image_file_name}`">
+        </div>
+
+        <h3>Ingrediensar:</h3>
+        <ol id="ingredients">
+            <template v-for="{ group_name, text } in recipe.ingredients">
+                <li v-if="group_name"><h4>{{group_name}}:</h4></li>
+                <li v-for="ingredient in text.split('\n')">{{ingredient}}</li>
+            </template>
+        </ol>
+
+        <h3>Framgangsmåte:</h3>
+        <ol id="steps" :style="{ 'padding-left': `${recipe.steps.length.toString().length + 1}ch` }">
+            <li v-for="step in recipe.steps">
+                <p>{{step.text}}</p>
+                <img v-if="step.image_file_name" :src="`/images/${step.image_file_name}`">
+                <div v-if="step.tip" class="tip">
+                    <h4>Råd</h4>
+                    <p>{{step.tip}}</p>
+                </div>
+            </li>
+        </ol>
+    </template>
+    <template v-else>
+        <p class="empty-label">Ingen oppskrift er vald</p>
+    </template>
+
+    <div id="spinner">
+        <img src="/static/icons/progress_activity.svg">
+    </div>
+</div>
+
+<ul id="errors">
+    <li v-for="(error, i) in errors">
+        <span>{{error.message}}</span>
+        <button @click="errors.splice(i, 1)"><img src="/static/icons/close.svg" alt="Lukk"></button>
+    </li>
+</ul>
+
+</main>
+
+{% endraw %}
+{% endblock %}
