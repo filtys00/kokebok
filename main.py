@@ -7,7 +7,7 @@ load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 import simplejson
 
-from db import check_credentials, create_db_connection, get_recipe, get_recipe_names
+from db import create_db_connection, get_recipe, get_recipe_names, get_user_id
 from parser import register
 
 
@@ -31,20 +31,20 @@ def routeLogin():
         data = request.get_json()
         username = data.get('username')
         password = data.get('password')
-        
-        matchingCredentials = check_credentials(g.conn, username, password)
-        print(matchingCredentials)
+
+        user_id = get_user_id(g.conn, username, password)
+        print(user_id)
 
         # Assuming `connection` is available and `login` function from db.py is imported
-        if matchingCredentials:
-            session['username'] = username
-            return jsonify(success=True), 200
-        else:
+        if user_id == None:
             return jsonify(success=False, message='Invalid username or password'), 200
+        else:
+            session['user_id'] = user_id
+            return jsonify(success=True), 200
 
 @app.route('/logout', methods=['POST'])
 def routeLogout():
-    session.pop('username', None)
+    session.pop('user_id', None)
     return jsonify(success=True)
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -62,7 +62,7 @@ def routeRegister():
 
 @app.route('/recipes', methods=['GET'])
 def route_recipes():
-    if not 'username' in session:
+    if not 'user_id' in session:
         return redirect(url_for('routeLogin'))
     return render_template('recipes.html')
 
@@ -76,20 +76,20 @@ def encode_set(o: Any) -> Any:
 
 @app.route('/api/recipe/<int:id>', methods=['GET'])
 def api_recipe(id: int):
-    if not 'username' in session:
+    if not 'user_id' in session:
         return 'Not logged in', 401
-    username = session['username']
-    recipe = get_recipe(g.conn, username, id)
+    user_id = session['user_id']
+    recipe = get_recipe(g.conn, id, user_id)
     if recipe == None:
         return 'Recipe not found', 404
     return simplejson.dumps(recipe, namedtuple_as_object = True, default = encode_set), 200, { 'Content-Type': 'application/json' }
 
 @app.route('/api/recipes', methods=['GET'])
 def api_recipes():
-    if not 'username' in session:
+    if not 'user_id' in session:
         return 'Not logged in', 401
-    username = session['username']
-    recipe_names = get_recipe_names(g.conn, username)
+    user_id = session['user_id']
+    recipe_names = get_recipe_names(g.conn, user_id)
     return simplejson.dumps(recipe_names, namedtuple_as_object = True, default = encode_set), 200, { 'Content-Type': 'application/json' }
 
 if __name__ == "__main__":
