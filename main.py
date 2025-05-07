@@ -66,9 +66,12 @@ def route_recipes():
         return redirect(url_for('routeLogin'))
     return render_template('recipes.html')
 
-@app.route('/images/<string:file_name>', methods=['GET'])
-def route_images(file_name: str):
-    return send_from_directory('user_images', file_name)
+@app.route('/api/image/<string:file_name>', methods=['GET'])
+def api_image(file_name: str):
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+    return send_from_directory('user_images', f"u{user_id}_{file_name}", download_name = file_name)
 
 def encode_set(o: Any) -> Any:
     if isinstance(o, set): return list(o) # type: ignore

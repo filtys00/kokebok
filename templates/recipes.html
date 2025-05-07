@@ -26,7 +26,7 @@
         <p v-if="recipe.note" id="note">{{recipe.note}}</p>
 
         <div id="images">
-            <img v-for="image_file_name in recipe.image_file_names" :src="`/images/${image_file_name}`">
+            <img v-for="image_file_name in recipe.image_file_names" :src="`/api/image/${image_file_name}`">
         </div>
 
         <h3>Ingrediensar:</h3>
@@ -41,7 +41,7 @@
         <ol id="steps" :style="{ 'padding-left': `${recipe.steps.length.toString().length + 1}ch` }">
             <li v-for="step in recipe.steps">
                 <p>{{step.text}}</p>
-                <img v-if="step.image_file_name" :src="`/images/${step.image_file_name}`">
+                <img v-if="step.image_file_name" :src="`/api/image/${step.image_file_name}`">
                 <div v-if="step.tip" class="tip">
                     <h4>Råd</h4>
                     <p>{{step.tip}}</p>
