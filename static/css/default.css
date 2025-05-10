@@ -41,15 +41,15 @@ body {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 1em;
+    gap: 1rem;
     height: 100%;
 }
 
 #list, #card {
     height: 90vh;
-    border-radius: 0.3em;
+    border-radius: 0.3rem;
 
-    box-shadow: 0.1em 0.1em 0.2em 0.2em rgba(0, 0, 0, 0.1);
+    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
     overflow-y: auto;
 
     background-color: white;
@@ -65,7 +65,7 @@ body {
     align-items: center;
 }
 #card .empty-label {
-    font-size: 2em;
+    font-size: 2rem;
 }
 
 
@@ -75,12 +75,12 @@ body {
     width: 18ch;
     margin: 0;
     padding: 0;
-    font-size: 1.2em;
+    font-size: 1.2rem;
     list-style-type: none;
 }
 #list a {
     display: block;
-    padding: 0.3em;
+    padding: 0.4rem;
 
     text-decoration: none;
     text-overflow: ellipsis;
@@ -100,34 +100,34 @@ body {
     position: relative;
     box-sizing: border-box;
     width: 65ch; /* Recommended line width is about 60-70 characters. */
-    padding: 1em;
-    font-size: 1.1em;
+    padding: 1rem;
+    font-size: 1.1rem;
 }
 
 #card h2 {
     margin-top: 0;
-    margin-bottom: 0.5em;
-    padding-bottom: 0.5em;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1.5px solid var(--primary-color-1);
-    font-size: 2em;
+    font-size: 2rem;
     text-align: center;
 }
 
 #card :is(#images, #steps) img {
     height: 20ch;
-    border-radius: 0.5em;
+    border-radius: 0.5rem;
 }
 
 #card :is(#note, .tip) {
-    padding: 0.6em;
-    border-radius: 0.5em;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
     white-space: pre-wrap;
     background-color: color-mix(in srgb, var(--primary-color-1) 12%, transparent);
 }
 
 #card h3 {
     width: fit-content;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.5rem;
     border-bottom: 1px solid var(--primary-color-1);
 }
 
@@ -137,7 +137,7 @@ body {
     list-style-type: none;
 
     h4 {
-        margin-top: 0.5em;
+        margin-top: 0.5rem;
         margin-bottom: 0;
     }
 }
@@ -147,7 +147,7 @@ body {
 
     img, .tip {
         display: block;
-        margin-top: 0.5em;
+        margin-top: 0.5rem;
         margin-bottom: 0;
     }
     p {
@@ -155,14 +155,14 @@ body {
     }
     h4 {
         margin-top: 0;
-        margin-bottom: 0.2em;
+        margin-bottom: 0.2rem;
         text-align: center;
     }
 }
 
 #steps li:not(:last-child) {
-    margin-bottom: 0.5em;
-    padding-bottom: 0.5em;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid color-mix(in srgb, var(--primary-color-5) 20%, transparent);
 }
 
@@ -191,8 +191,8 @@ body {
 }
 
 #card #spinner img {
-    width: 10em;
-    height: 10em;
+    width: 10rem;
+    height: 10rem;
 
     user-select: none;
 
@@ -208,7 +208,7 @@ body {
 
 #errors {
     position: fixed;
-    bottom: 0.5em;
+    bottom: 0.5rem;
     width: 100%;
     margin: 0;
     padding: 0;
@@ -216,15 +216,15 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5em;
+    gap: 0.5rem;
 
     list-style-type: none;
 }
 
 #errors li {
     width: 35ch;
-    border-radius: 0.4em;
-    font-size: 1.2em;
+    border-radius: 0.4rem;
+    font-size: 1.2rem;
     overflow: hidden;
 
     display: flex;
@@ -236,20 +236,20 @@ body {
     color: white;
 
     span {
-        padding: 0.4em;
+        padding: 0.4rem;
     }
     button {
         display: flex;
         justify-content: center;
         align-items: center;
         border: none;
-        padding: 0.2em;
+        padding: 0.2rem;
         background-color: transparent;
     }
     button img {
         filter: invert(1);
-        width: 2em;
-        height: 2em;
+        width: 2rem;
+        height: 2rem;
     }
     button:hover {
         background-color: color-mix(in srgb, black 20%, transparent);
