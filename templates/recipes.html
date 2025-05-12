@@ -16,12 +16,111 @@
     <p v-if="!recipes.length" class="empty-label">Ingen oppskrifter</p>
 </ol>
 
-<div id="card" ref="card" :class="{ loading: loading_recipe }">
-    <template v-if="recipe">
+<div id="card" ref="card" :class="{ loading: loading_recipe, editing: recipe_edit }">
+    <form v-if="recipe_edit" @submit.prevent="save_edit_recipe">
+        <div id="header">
+            <input v-model="recipe_edit.name"
+                   placeholder="Namn"
+                   required
+                   @blur="recipe_edit.name = trim(recipe_edit.name)">
+            <button type="submit" title="Lagra">
+                <img src="/static/icons/save.svg">
+            </button>
+            <button @click="close_edit_recipe" title="Lukk uten å lagra">
+                <img src="/static/icons/close.svg">
+            </button>
+        </div>
+
+        <div id="note" :data-textarea-value="recipe_edit.note ?? ''">
+            <textarea rows="1" placeholder="Notat" v-model="recipe_edit.note"></textarea>
+        </div>
+
+        <h3>Ingrediensar:</h3>
+        <ol id="ingredients">
+            <li v-for="(ingredients, i) in recipe_edit.ingredients"><div>
+                <div>
+                    <button type="button"
+                            title="Fjern gruppe"
+                            :disabled="recipe_edit.ingredients.length === 1"
+                            @click="recipe_edit.ingredients.splice(i, 1)">
+                        <img src="/static/icons/remove.svg">
+                    </button>
+                    <button type="button"
+                            title="Legg til gruppe"
+                            @click="recipe_edit.ingredients.splice(i + 1, 0, { group_name: null, text: '' })">
+                        <img src="/static/icons/add.svg">
+                    </button>
+                </div>
+                <div>
+                    <input v-model="ingredients.group_name"
+                           placeholder="Gruppenamn"
+                           :required="i > 0"
+                           @blur="ingredients.group_name = trim(ingredients.group_name)">
+                    <div :data-textarea-value="ingredients.text">
+                        <textarea v-model="ingredients.text"
+                                rows="1"
+                                placeholder="Ingrediensar"
+                                required
+                                @blur="ingredients.text = trim(ingredients.text)">
+                        </textarea>
+                    </div>
+                </div>
+            </div></li>
+        </ol>
+
+        <h3>Framgangsmåte:</h3>
+        <ol id="steps" :style="{ 'padding-left': `${recipe_edit.steps.length.toString().length + 1}ch` }">
+            <li v-for="(step, i) in recipe_edit.steps"><div>
+                <div>
+                    <div :data-textarea-value="step.text">
+                        <textarea v-model="step.text"
+                                rows="1"
+                                required
+                                placeholder="Tekst"
+                                @blur="step.text = trim(step.text)">
+                        </textarea>
+                    </div>
+                    <div class="adds">
+                        <button v-if="step.tip === null" type="button" @click="step.tip = ''">Legg til råd</button>
+                        <button v-else                   type="button" @click="step.tip = null">Fjern råd</button>
+                    </div>
+                    <div v-if="step.tip !== null" class="tip" :data-textarea-value="step.tip">
+                        <textarea v-model="step.tip"
+                                rows="1"
+                                required
+                                placeholder="Råd"
+                                @blur="step.tip = trim(step.tip)">
+                        </textarea>
+                    </div>
+                </div>
+                <div>
+                    <button type="button"
+                            title="Fjern steg"
+                            :disabled="recipe_edit.steps.length === 1"
+                            @click="recipe_edit.steps.splice(i, 1)">
+                        <img src="/static/icons/remove.svg">
+                    </button>
+                    <button type="button"
+                            title="Legg til steg"
+                            @click="recipe_edit.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null })">
+                        <img src="/static/icons/add.svg">
+                    </button>
+                </div>
+            </div></li>
+        </ol>
+    </form>
+    <template v-else-if="recipe">
         <h2>{{recipe.name}}</h2>
 
-        <p>Laga den {{format_time(recipe.time_created)}}</p>
-        <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>
+        <div id="metadata">
+            <div>
+                <p>Laga den {{format_time(recipe.time_created)}}</p>
+                <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>
+            </div>
+            <button @click="edit_recipe(recipe)" title="Rediger oppskrift">
+                <img src="/static/icons/edit.svg">
+            </button>
+        </div>
 
         <p v-if="recipe.note" id="note">{{recipe.note}}</p>
 

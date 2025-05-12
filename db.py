@@ -130,7 +130,41 @@ def add_recipe(conn: Connection, user: User, recipe: NewRecipe) -> None:
             (recipe_id, i, step.text, step.tip, step.image_file_name),
         )
     conn.commit()
-    
+
+def update_recipe(conn: Connection, recipe: Recipe) -> None:
+    """Update `recipe` in the database. The recipe ID is taken from `recipe.id`."""
+
+    now = int(time())
+    conn.execute(
+        'UPDATE Recipes SET name = ?, note = ?, time_changed = ? WHERE id = ?;',
+        (recipe.name, recipe.note, now, recipe.id),
+    )
+    conn.execute('DELETE FROM Tags WHERE recipe_id = ?', (recipe.id,))
+    for i, tag in enumerate(recipe.tags):
+        conn.execute(
+            'INSERT INTO Tags(recipe_id, name) VALUES (?, ?);',
+            (recipe.id, tag)
+        )
+    conn.execute('DELETE FROM Images WHERE recipe_id = ?', (recipe.id,))
+    for i, image_file_name in enumerate(recipe.image_file_names):
+        conn.execute(
+            'INSERT INTO Images(recipe_id, sort_by, file_name) VALUES (?, ?, ?);',
+            (recipe.id, i, image_file_name),
+        )
+    conn.execute('DELETE FROM Ingredients WHERE recipe_id = ?', (recipe.id,))
+    for i, (header, ingredients) in enumerate(recipe.ingredients):
+        conn.execute(
+            'INSERT INTO Ingredients(recipe_id, sort_by, group_name, text) VALUES (?, ?, ?, ?);',
+            (recipe.id, i, header, ingredients),
+        )
+    conn.execute('DELETE FROM Steps WHERE recipe_id = ?', (recipe.id,))
+    for i, step in enumerate(recipe.steps):
+        conn.execute(
+            'INSERT INTO Steps(recipe_id, sort_by, text, tip, image_file_name) VALUES (?, ?, ?, ?, ?);',
+            (recipe.id, i, step.text, step.tip, step.image_file_name),
+        )
+    conn.commit()
+
 def get_user_id(conn: Connection, username: str, password: str) -> int|None:
     """Returns the id of the user with `username` and `password`, if it exists."""
 

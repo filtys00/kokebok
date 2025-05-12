@@ -96,6 +96,28 @@ body {
 
 /* Card */
 
+/* Trick from https://css-tricks.com/the-cleanest-trick-for-autogrowing-textareas */
+[data-textarea-value] {
+    display: grid;
+}
+[data-textarea-value]::after {
+    content: attr(data-textarea-value) " ";
+    white-space: pre-wrap;
+    visibility: hidden;
+}
+[data-textarea-value] > textarea {
+    resize: none;
+    overflow: hidden;
+}
+/* Make sure to apply changes to the border box for both '> textarea' and '::after'. */
+[data-textarea-value] > textarea,
+[data-textarea-value]::after {
+    grid-area: 1 / 1 / 1 / 1;
+    font: inherit;
+    padding: 0.2em;
+    border: none;
+}
+
 #card {
     position: relative;
     box-sizing: border-box;
@@ -104,7 +126,8 @@ body {
     font-size: 1.1rem;
 }
 
-#card h2 {
+#card.editing #header,
+#card:not(.editing) h2 {
     margin-top: 0;
     margin-bottom: 0.5rem;
     padding-bottom: 0.5rem;
@@ -112,17 +135,88 @@ body {
     font-size: 2rem;
     text-align: center;
 }
+#card.editing #header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
 
-#card :is(#images, #steps) img {
+    input {
+        font-size: inherit;
+        text-align: inherit;
+        width: 100%;
+        font-weight: bold;
+        border: none;
+        background-color: transparent;
+    }
+    button {
+        border: none;
+        border-radius: 0.3rem;
+        background-color: transparent;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    button:hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        width: 2rem;
+        height: 2rem;
+        padding: 0.3rem
+    }
+}
+
+#metadata {
+    display: flex;
+    flex-direction: row;
+    margin: 1rem 0;
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-right: auto;
+    }
+    p {
+        margin: 0;
+    }
+    button {
+        border: none;
+        border-radius: 0.3rem;
+        background-color: transparent;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        height: fit-content;
+    }
+    button:hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        width: 1.4rem;
+        height: 1.4rem;
+        padding: 0.3rem
+    }
+}
+
+#card:not(.editing) :is(#images, #steps) img {
     height: 20ch;
     border-radius: 0.5rem;
 }
 
-#card :is(#note, .tip) {
+#card.editing #note > textarea,
+#card.editing #note::after,
+#card.editing .tip > textarea,
+#card.editing .tip::after,
+#card:not(.editing) :is(#note, .tip) {
     padding: 0.5rem;
     border-radius: 0.5rem;
     white-space: pre-wrap;
     background-color: color-mix(in srgb, var(--primary-color-1) 12%, transparent);
+}
+#card #note {
+    margin: 1rem 0;
 }
 
 #card h3 {
@@ -136,13 +230,60 @@ body {
     padding: 0;
     list-style-type: none;
 
-    h4 {
+    li > div {
+        display: flex;
+        flex-direction: row;
+        gap: 0.3rem;
+    }
+    li > div > :first-child {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    li > div > :last-child > input {
+        box-sizing: border-box;
+        width: 100%;
+    }
+    li > div > :last-child > div {
+        width: 30ch;
+    }
+    li > div > :last-child > input,
+    li > div > :last-child > div > textarea,
+    li > div > :last-child > div::after {
+        padding-left: 0.1rem;
+    }
+    button {
+        border: none;
+        border-radius: 50%;
+        background-color: transparent;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    button[disabled] {
+        opacity: 0.5;
+    }
+    button:not([disabled]):hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        width: 1.4rem;
+        height: 1.4rem;
+        padding: 0.3rem
+    }
+    h4, li > div {
         margin-top: 0.5rem;
         margin-bottom: 0;
     }
+    input {
+        margin-bottom: 1px;
+        border: none;
+        font-weight: bold;
+        background-color: transparent;
+    }
 }
 
-#steps {
+#card:not(.editing) #steps {
     margin: 0;
 
     img, .tip {
@@ -159,8 +300,66 @@ body {
         text-align: center;
     }
 }
+#card.editing #steps {
+    margin: 0;
 
-#steps li:not(:last-child) {
+    .adds {
+        margin: 0.3rem 0;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+    .adds button {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0.3rem;
+        border: none;
+        border-radius: 0.3rem;
+
+        text-align: center;
+        font-weight: bold;
+        background-color: transparent;
+    }
+    .adds button:hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+}
+#card.editing #steps {
+    li > div {
+        display: flex;
+        flex-direction: row;
+        gap: 0.3rem;
+    }
+    li > div > :first-child {
+        width: 100%;
+    }
+    li > div > :last-child {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    button {
+        border: none;
+        border-radius: 50%;
+        background-color: transparent;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    button[disabled] {
+        opacity: 0.5;
+    }
+    button:not([disabled]):hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        width: 1.4rem;
+        height: 1.4rem;
+        padding: 0.3rem
+    }
+}
+
+#card #steps li:not(:last-child) {
     margin-bottom: 0.5rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid color-mix(in srgb, var(--primary-color-5) 20%, transparent);

@@ -4,6 +4,15 @@ import * as Vue from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js';
 const LOADING_SPINNER_DELAY = 200;
 
 /**
+ * @typedef IngredientGroup
+ * @prop {string?} group_name
+ * @prop {string} text
+ * 
+ * @typedef Step
+ * @prop {string} text
+ * @prop {string?} tip
+ * @prop {string?} image_file_name
+ * 
  * @typedef Recipe
  * @prop {number} id
  * @prop {number} user_id
@@ -11,8 +20,8 @@ const LOADING_SPINNER_DELAY = 200;
  * @prop {string?} note
  * @prop {string[]} tags
  * @prop {string[]} image_file_names
- * @prop {{ group_name: string|null, text: string }[]} ingredients
- * @prop {{ text: string, tip: string|null, image_file_name: string|null }[]} steps
+ * @prop {IngredientGroup[]} ingredients
+ * @prop {Step[]} steps
  * @prop {number} time_created
  * @prop {number} time_changed
  */
@@ -23,6 +32,7 @@ Vue.createApp({
             recipes: [],
             loading_recipe: null,
             recipe: null,
+            recipe_edit: null,
             errors: [],
         }
     },
@@ -39,6 +49,19 @@ Vue.createApp({
                 hour: '2-digit',
                 minute: '2-digit',
             });
+        },
+        /**
+         * Trim empty lines, as well as whitespace from the start and end of each line.
+         * 
+         * @param {string} text text to trim
+         * @returns {string} trimmed text
+         */
+        trim(text) {
+            return text
+                .split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0)
+                .join('\n');
         },
         /** Update the list of recipes owned by the user. */
         async update_recipes() {
@@ -76,6 +99,7 @@ Vue.createApp({
                 const recipe_response = await fetch('/api/recipe/' + recipe_id);
                 const recipe = await recipe_response.json();
                 this.recipe = recipe;
+                this.recipe_edit = null;
                 return true;
             } catch (e) {
                 console.error(`Could not get recipe (ID: ${recipe_id}):`, e);
@@ -100,6 +124,49 @@ Vue.createApp({
                 window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
                 document.title = `${this.recipe.name} | Kokebok`;
             }
+        },
+        /**
+         * Start editing the selected recipe.
+         * 
+         * @param {Recipe} recipe recipe to clone and edit
+         */
+        edit_recipe(recipe) {
+            this.recipe_edit = JSON.parse(JSON.stringify(recipe));
+        },
+        /** Stop editing the selected recipe, discarding the changes. */
+        close_edit_recipe() {
+            this.recipe_edit = null;
+        },
+        /** Stop editing the selected recipe, saving the changes. */
+        async save_edit_recipe() {
+            this.loading_recipe = false;
+            setTimeout(() => { if (this.loading_recipe === false) {
+                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+                this.loading_recipe = true;
+            } }, LOADING_SPINNER_DELAY);
+            try {
+                if (this.recipe_edit.note === '') { this.recipe_edit.note = null; }
+                const recipe_response = await fetch('/api/recipe/' + this.recipe_edit.id, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(this.recipe_edit),
+                });
+                if (!recipe_response.ok) {
+                    throw new Error(`HTTP response is not OK`);
+                }
+            } catch (e) {
+                console.error(`Could not update recipe (ID: ${this.recipe_edit.id}):`, e);
+                this.errors.push({
+                    message: 'Klarte ikkje lagra oppskrift',
+                    error: e,
+                });
+                return;
+            } finally {
+                this.loading_recipe = null;
+                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+            }
+            await this.update_recipes();
+            await this.select_recipe(this.recipe.id);
         },
         async popstate_event_listener(e) {
             if (await this.select_recipe(e.state.recipe_id)) {
