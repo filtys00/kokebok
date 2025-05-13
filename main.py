@@ -95,7 +95,7 @@ def api_recipe_update(id: int):
     if recipe.id != id or recipe.user_id != user_id: # Treat missing permission as wrong id
         return 'Invalid id', 400
     update_recipe(g.conn, recipe)
-    return '', 200
+    return '', 204
 
 @app.route('/api/recipes', methods=['GET'])
 def api_recipes():
