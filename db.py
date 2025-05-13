@@ -1,5 +1,5 @@
 from time import time
-from typing import NamedTuple
+from typing import Any, Callable, NamedTuple, Self, TypeGuard, TypeVar
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlite3 import Connection, connect
 from os import getenv
@@ -37,6 +37,85 @@ class Recipe(NamedTuple):
     steps: list[Step]
     time_created: int
     time_changed: int
+
+    def to_json_dict(self) -> dict[str, Any]:
+        """Returns a dict that are meant to be serialized into JSON."""
+
+        def map_ingredients(ingredients: Ingredients) -> dict[str, Any]:
+            return {
+                'group_name': ingredients.group_name,
+                'text': ingredients.text,
+            }
+        def map_step(step: Step) -> dict[str, Any]:
+            return {
+                'text': step.text,
+                'tip': step.tip,
+                'image_file_name': step.image_file_name,
+            }
+        object: dict[str, Any] = {
+            'id': self.id,
+            'user_id': self.user_id,
+            'name': self.name,
+            'note': self.note,
+            'tags': list(self.tags),
+            'image_file_names': self.image_file_names,
+            'ingredients': list(map(map_ingredients, self.ingredients)),
+            'steps': list(map(map_step, self.steps)),
+            'time_created': self.time_created,
+            'time_changed': self.time_changed,
+        }
+        return object
+
+    class DeserializeError(RuntimeError): pass
+
+    @classmethod
+    def from_any(cls, object_any: Any) -> Self:
+        """Deserialize 'object_any' into 'Recipe', raising 'Recipe.DeserializeError' if it is invalid."""
+
+        if type(object_any) is not dict: raise cls.DeserializeError(f"Invalid value '{object_any}'")
+        object: dict[str, Any] = object_any
+
+        T = TypeVar('T')
+        def get(o: dict[str, Any], key: str, is_type: Callable[[Any], TypeGuard[T]]) -> T:
+            if key not in o: raise cls.DeserializeError(f"Missing key '{key}'")
+            value = o[key]
+            if not is_type(value): raise cls.DeserializeError(f"Invalid value at '{key}'")
+            return value
+
+        def is_str(o: Any) -> TypeGuard[str]: return type(o) is str and len(o.strip()) > 0
+        def is_str_or_none(o: Any) -> TypeGuard[str|None]: return is_str(o) or o is None
+        def is_int(o: Any) -> TypeGuard[int]: return type(o) is int
+        def is_list(o: Any) -> TypeGuard[list[Any]]: return type(o) is list
+        def is_str_list(o: Any) -> TypeGuard[list[str]]: return is_list(o) and all(map(is_str, o))
+
+        def get_list(o: dict[str, Any], key: str, mapping: Callable[[Any], T]) -> list[T]:
+            values = get(o, key, is_list)
+            return list(map(mapping, values))
+
+        def map_ingredients(o: Any) -> Ingredients:
+            return Ingredients(
+                group_name = get(o, 'group_name', is_str_or_none),
+                text = get(o, 'text', is_str),
+            )
+        def map_step(o: Any) -> Step:
+            return Step(
+                text = get(o, 'text', is_str),
+                tip = get(o, 'tip', is_str_or_none),
+                image_file_name = get(o, 'image_file_name', is_str_or_none),
+            )
+
+        return cls(
+            id = get(object, 'id', is_int),
+            user_id = get(object, 'user_id', is_int),
+            name = get(object, 'name', is_str),
+            note = get(object, 'note', is_str_or_none),
+            tags = set(get(object, 'tags', is_str_list)),
+            image_file_names = get(object, 'image_file_names', is_str_list),
+            ingredients = get_list(object, 'ingredients', map_ingredients),
+            steps = get_list(object, 'steps', map_step),
+            time_created = get(object, 'time_created', is_int),
+            time_changed = get(object, 'time_created', is_int),
+        )
 
 database_path = './database.sqlite'
 

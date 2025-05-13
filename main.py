@@ -7,7 +7,7 @@ load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 import simplejson
 
-from db import Ingredients, Recipe, Step, create_db_connection, get_recipe, get_recipe_names, get_user_id, update_recipe
+from db import Recipe, create_db_connection, get_recipe, get_recipe_names, get_user_id, update_recipe
 from parser import register
 
 
@@ -85,36 +85,22 @@ def api_recipe_get(id: int):
     recipe = get_recipe(g.conn, id, user_id)
     if recipe == None:
         return 'Recipe not found', 404
-    return simplejson.dumps(recipe, namedtuple_as_object = True, default = encode_set), 200, { 'Content-Type': 'application/json' }
+    return jsonify(recipe.to_json_dict())
 
 @app.route('/api/recipe/<int:id>', methods=['POST'])
 def api_recipe_update(id: int):
     if not 'user_id' in session:
         return 'Not logged in', 401
+    content: Any = request.get_json()
+    try:
+        recipe = Recipe.from_any(content)
+    except Recipe.DeserializeError as e:
+        return f'Invalid recipe: {e}', 400
     user_id = session['user_id']
-    content = request.get_json()
-    if not content['id'] == id:
-        return 'Wrong id', 400
-    recipe = Recipe(
-        id = id,
-        user_id = user_id,
-        name = content['name'],
-        note = content['note'],
-        tags = set(content['tags']),
-        image_file_names = content['image_file_names'],
-        ingredients = list(map(
-            lambda ingredients: Ingredients(ingredients['group_name'], ingredients['text']),
-            content['ingredients'],
-        )),
-        steps = list(map(
-            lambda step: Step(step['text'], step['tip'], step['image_file_name']),
-            content['steps']
-        )),
-        time_created = content['time_created'],
-        time_changed = content['time_changed'],
-    )
+    if recipe.id != id or recipe.user_id != user_id: # Treat missing permission as wrong id
+        return 'Invalid id', 400
     update_recipe(g.conn, recipe)
-    return simplejson.dumps(recipe, default=encode_set)
+    return '', 200
 
 @app.route('/api/recipes', methods=['GET'])
 def api_recipes():
