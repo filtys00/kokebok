@@ -129,12 +129,12 @@ def hash_password(password: str) -> str:
     password_hash = generate_password_hash(password+pepper)
     return password_hash
 
-RecipeName = NamedTuple('Recipe', [('id', str), ('name', str)])
+RecipeName = NamedTuple('Recipe', [('id', int), ('name', str)])
 def get_recipe_names(conn: Connection, user_id: int) -> list[RecipeName]:
     """Returns a list with the `name` and `id` of all the recipes owned by `user_id`."""
 
     rows = conn.execute('SELECT id, name FROM Recipes WHERE user_id = ?;', (user_id,)).fetchall()
-    recipe_names = map(lambda row: RecipeName(row[0], row[1]), rows)
+    recipe_names = map(lambda row: RecipeName(int(row[0]), row[1]), rows)
     return list(recipe_names)
 
 def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:

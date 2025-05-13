@@ -5,7 +5,6 @@ from typing import Any
 from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
-import simplejson
 
 from db import Recipe, create_db_connection, get_recipe, get_recipe_names, get_user_id, update_recipe
 from parser import register
@@ -73,10 +72,6 @@ def api_image(file_name: str):
     user_id = session['user_id']
     return send_from_directory('user_images', f"u{user_id}_{file_name}", download_name = file_name)
 
-def encode_set(o: Any) -> Any:
-    if isinstance(o, set): return list(o) # type: ignore
-    raise Exception(f'Type of value is not supported: {o}')
-
 @app.route('/api/recipe/<int:id>', methods=['GET'])
 def api_recipe_get(id: int):
     if not 'user_id' in session:
@@ -107,8 +102,13 @@ def api_recipes():
     if not 'user_id' in session:
         return 'Not logged in', 401
     user_id = session['user_id']
+
     recipe_names = get_recipe_names(g.conn, user_id)
-    return simplejson.dumps(recipe_names, namedtuple_as_object = True, default = encode_set), 200, { 'Content-Type': 'application/json' }
+    def recipe_name_to_dict(recipe_name: tuple[int, str]) -> dict[str, Any]:
+        return { 'id': recipe_name[0], 'name': recipe_name[1] }
+    recipe_names = list(map(recipe_name_to_dict, recipe_names))
+
+    return jsonify(recipe_names)
 
 if __name__ == "__main__":
     app.run(debug=True)
