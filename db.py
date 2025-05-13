@@ -215,8 +215,8 @@ def update_recipe(conn: Connection, recipe: Recipe) -> None:
 
     now = int(time())
     conn.execute(
-        'UPDATE Recipes SET name = ?, note = ?, time_changed = ? WHERE id = ?;',
-        (recipe.name, recipe.note, now, recipe.id),
+        'UPDATE Recipes SET name = ?, note = ?, time_changed = ? WHERE id = ? AND user_id = ?;',
+        (recipe.name, recipe.note, now, recipe.id, recipe.user_id),
     )
     conn.execute('DELETE FROM Tags WHERE recipe_id = ?', (recipe.id,))
     for i, tag in enumerate(recipe.tags):
