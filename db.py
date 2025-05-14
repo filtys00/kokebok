@@ -79,7 +79,7 @@ class Recipe(NamedTuple):
         def get(o: dict[str, Any], key: str, is_type: Callable[[Any], TypeGuard[T]]) -> T:
             if key not in o: raise cls.DeserializeError(f"Missing key '{key}'")
             value = o[key]
-            if not is_type(value): raise cls.DeserializeError(f"Invalid value at '{key}'")
+            if not is_type(value): raise cls.DeserializeError(f"Invalid value '{value}' at '{key}'")
             return value
 
         def is_str(o: Any) -> TypeGuard[str]: return type(o) is str and len(o.strip()) > 0
