@@ -88,16 +88,16 @@ class Recipe(NamedTuple):
         def is_list(o: Any) -> TypeGuard[list[Any]]: return type(o) is list
         def is_str_list(o: Any) -> TypeGuard[list[str]]: return is_list(o) and all(map(is_str, o))
 
-        def get_list(o: dict[str, Any], key: str, mapping: Callable[[Any], T]) -> list[T]:
+        def get_list(o: dict[str, Any], key: str, mapping: Callable[[Any, int], T]) -> list[T]:
             values = get(o, key, is_list)
-            return list(map(mapping, values))
+            return [mapping(o, i) for i, o in enumerate(values)]
 
-        def map_ingredient_group(o: Any) -> IngredientGroup:
+        def map_ingredient_group(o: Any, i: int) -> IngredientGroup:
             return IngredientGroup(
-                group_name = get(o, 'group_name', is_str_or_none),
+                group_name = get(o, 'group_name', is_str_or_none if i == 0 else is_str),
                 ingredients = get(o, 'ingredients', is_str),
             )
-        def map_step(o: Any) -> Step:
+        def map_step(o: Any, _: int) -> Step:
             return Step(
                 text = get(o, 'text', is_str),
                 tip = get(o, 'tip', is_str_or_none),
