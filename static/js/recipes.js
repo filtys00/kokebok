@@ -146,6 +146,9 @@ Vue.createApp({
             } }, LOADING_SPINNER_DELAY);
             try {
                 if (this.recipe_edit.note === '') { this.recipe_edit.note = null; }
+                for (const ingredients of this.recipe_edit.ingredients) {
+                    if (ingredients.group_name === '') { ingredients.group_name = null }
+                }
                 const recipe_response = await fetch('/api/recipe/' + this.recipe_edit.id, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
