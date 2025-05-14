@@ -9,9 +9,9 @@ class User(NamedTuple):
     username: str
     password: str
 
-class Ingredients(NamedTuple):
+class IngredientGroup(NamedTuple):
     group_name: str|None
-    text: str
+    ingredients: str
 
 class Step(NamedTuple):
     text: str
@@ -23,7 +23,7 @@ class NewRecipe(NamedTuple):
     note: str|None
     tags: set[str]
     image_file_names: list[str]
-    ingredients: list[Ingredients]
+    ingredient_groups: list[IngredientGroup]
     steps: list[Step]
 
 class Recipe(NamedTuple):
@@ -33,7 +33,7 @@ class Recipe(NamedTuple):
     note: str|None
     tags: set[str]
     image_file_names: list[str]
-    ingredients: list[Ingredients]
+    ingredient_groups: list[IngredientGroup]
     steps: list[Step]
     time_created: int
     time_changed: int
@@ -41,10 +41,10 @@ class Recipe(NamedTuple):
     def to_json_dict(self) -> dict[str, Any]:
         """Returns a dict that are meant to be serialized into JSON."""
 
-        def map_ingredients(ingredients: Ingredients) -> dict[str, Any]:
+        def map_ingredient_group(group: IngredientGroup) -> dict[str, Any]:
             return {
-                'group_name': ingredients.group_name,
-                'text': ingredients.text,
+                'group_name': group.group_name,
+                'ingredients': group.ingredients,
             }
         def map_step(step: Step) -> dict[str, Any]:
             return {
@@ -59,7 +59,7 @@ class Recipe(NamedTuple):
             'note': self.note,
             'tags': list(self.tags),
             'image_file_names': self.image_file_names,
-            'ingredients': list(map(map_ingredients, self.ingredients)),
+            'ingredient_groups': list(map(map_ingredient_group, self.ingredient_groups)),
             'steps': list(map(map_step, self.steps)),
             'time_created': self.time_created,
             'time_changed': self.time_changed,
@@ -92,10 +92,10 @@ class Recipe(NamedTuple):
             values = get(o, key, is_list)
             return list(map(mapping, values))
 
-        def map_ingredients(o: Any) -> Ingredients:
-            return Ingredients(
+        def map_ingredient_group(o: Any) -> IngredientGroup:
+            return IngredientGroup(
                 group_name = get(o, 'group_name', is_str_or_none),
-                text = get(o, 'text', is_str),
+                ingredients = get(o, 'ingredients', is_str),
             )
         def map_step(o: Any) -> Step:
             return Step(
@@ -111,7 +111,7 @@ class Recipe(NamedTuple):
             note = get(object, 'note', is_str_or_none),
             tags = set(get(object, 'tags', is_str_list)),
             image_file_names = get(object, 'image_file_names', is_str_list),
-            ingredients = get_list(object, 'ingredients', map_ingredients),
+            ingredient_groups = get_list(object, 'ingredient_groups', map_ingredient_group),
             steps = get_list(object, 'steps', map_step),
             time_created = get(object, 'time_created', is_int),
             time_changed = get(object, 'time_created', is_int),
@@ -155,8 +155,8 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
         'SELECT file_name FROM Images WHERE recipe_id = ? ORDER BY sort_by;',
         (recipe_id,)
     ).fetchall()
-    ingredient_rows = conn.execute(
-        'SELECT group_name, text FROM Ingredients WHERE recipe_id = ? ORDER BY sort_by;',
+    ingredient_group_rows = conn.execute(
+        'SELECT group_name, ingredients FROM IngredientGroups WHERE recipe_id = ? ORDER BY sort_by;',
         (recipe_id,)
     ).fetchall()
     step_rows = conn.execute(
@@ -171,7 +171,7 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
         note = recipe_row[1],
         tags = set(map(lambda row: row[0], tag_rows)),
         image_file_names = list(map(lambda row: row[0], image_file_name_rows)),
-        ingredients = list(map(lambda row: Ingredients(row[0], row[1]), ingredient_rows)),
+        ingredient_groups = list(map(lambda row: IngredientGroup(row[0], row[1]), ingredient_group_rows)),
         steps = list(map(lambda row: Step(row[0], row[1], row[2]), step_rows)),
         time_created = recipe_row[2],
         time_changed = recipe_row[3],
@@ -198,10 +198,10 @@ def add_recipe(conn: Connection, user: User, recipe: NewRecipe) -> None:
             'INSERT INTO Images(recipe_id, sort_by, file_name) VALUES (?, ?, ?);',
             (recipe_id, i, image_file_name),
         )
-    for i, (header, ingredients) in enumerate(recipe.ingredients):
+    for i, (group_name, ingredients) in enumerate(recipe.ingredient_groups):
         conn.execute(
-            'INSERT INTO Ingredients(recipe_id, sort_by, group_name, text) VALUES (?, ?, ?, ?);',
-            (recipe_id, i, header, ingredients),
+            'INSERT INTO IngredientGroups(recipe_id, sort_by, group_name, ingredients) VALUES (?, ?, ?, ?);',
+            (recipe_id, i, group_name, ingredients),
         )
     for i, step in enumerate(recipe.steps):
         conn.execute(
@@ -230,11 +230,11 @@ def update_recipe(conn: Connection, recipe: Recipe) -> None:
             'INSERT INTO Images(recipe_id, sort_by, file_name) VALUES (?, ?, ?);',
             (recipe.id, i, image_file_name),
         )
-    conn.execute('DELETE FROM Ingredients WHERE recipe_id = ?', (recipe.id,))
-    for i, (header, ingredients) in enumerate(recipe.ingredients):
+    conn.execute('DELETE FROM IngredientGroups WHERE recipe_id = ?', (recipe.id,))
+    for i, (group_name, ingredients) in enumerate(recipe.ingredient_groups):
         conn.execute(
-            'INSERT INTO Ingredients(recipe_id, sort_by, group_name, text) VALUES (?, ?, ?, ?);',
-            (recipe.id, i, header, ingredients),
+            'INSERT INTO IngredientGroups(recipe_id, sort_by, group_name, ingredients) VALUES (?, ?, ?, ?);',
+            (recipe.id, i, group_name, ingredients),
         )
     conn.execute('DELETE FROM Steps WHERE recipe_id = ?', (recipe.id,))
     for i, step in enumerate(recipe.steps):

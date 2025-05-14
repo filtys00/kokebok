@@ -2,7 +2,7 @@ import os
 from sqlite3 import Connection
 from dotenv import load_dotenv
 load_dotenv()
-from db import Ingredients, NewRecipe, Step, database_path, add_recipe, add_user, create_db_connection
+from db import IngredientGroup, NewRecipe, Step, database_path, add_recipe, add_user, create_db_connection
 
 def add_default_values(conn: Connection):
     """Add default users and recipes"""
@@ -15,12 +15,12 @@ def add_default_values(conn: Connection):
         note = None,
         tags = {'Dessert'},
         image_file_names = ['baerpai.jpg'],
-        ingredients = [
-Ingredients(None, '''400 g frosne bær
+        ingredient_groups = [
+IngredientGroup(None, '''400 g frosne bær
 1 ss sukker (hvis rabarbra: 1 dl)
 1 ss potetmel
 1 pk vaniljekrem'''),
-Ingredients('Deig', '''4 dl mel
+IngredientGroup('Deig', '''4 dl mel
 3 dl sukker
 1 egg
 2 ts bakepulver
@@ -40,8 +40,8 @@ Flytende smør''')
         note = None,
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''7 dl hvetemel
+        ingredient_groups = [
+IngredientGroup(None, '''7 dl hvetemel
 7,5 dl sukker
 2 ts vaniljesukker
 6 ss kakao
@@ -60,8 +60,8 @@ Ingredients(None, '''7 dl hvetemel
         note = 'Bør lage 1,4 porsjon for en stor skål.\nHusk tiden! Bland fort.',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''5 dl kremfløte
+        ingredient_groups = [
+IngredientGroup(None, '''5 dl kremfløte
 5 egg
 5 ss sukker
 5 plater gelatin
@@ -85,10 +85,10 @@ Ingredients(None, '''5 dl kremfløte
         note = 'https://www.detsoteliv.no/oppskrift/karamellisert-rabarbrapai-med-havre',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''500 g rabarbra
+        ingredient_groups = [
+IngredientGroup(None, '''500 g rabarbra
 2 ts sukker'''),
-Ingredients('Smuldredeig', '''150 g smør
+IngredientGroup('Smuldredeig', '''150 g smør
 0,5 dl mørk sirup
 1 dl kremfløte
 2 dl sukker
@@ -111,8 +111,8 @@ Ingredients('Smuldredeig', '''150 g smør
 https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''6 dl sukker
+        ingredient_groups = [
+IngredientGroup(None, '''6 dl sukker
 4,5 dl matolje
 6 egg
 7,5 dl hvetemel
@@ -120,7 +120,7 @@ Ingredients(None, '''6 dl sukker
 3 ts bakepulver
 3 ts kanel
 750 g skrelt gulrot'''),
-Ingredients('Glasur', '''250 g smør
+IngredientGroup('Glasur', '''250 g smør
 400 g kremost (f.eks. 2 pk Philadelfia)
 500 g melis
 3 ts vaniljesukker''')
@@ -138,11 +138,11 @@ Ingredients('Glasur', '''250 g smør
         note = 'https://www.tine.no/oppskrifter/kaker/frukt-og-barkaker/eplesmuldrepai',
         tags = {'Dessert'},
         image_file_names = ['eplepai.jpg'],
-        ingredients = [
-Ingredients(None, '''500+ g epler
+        ingredient_groups = [
+IngredientGroup(None, '''500+ g epler
 0,75 dl sukker
 1 ss potetmel'''),
-Ingredients('Smuldredeig', '''1,5 dl hvetemel
+IngredientGroup('Smuldredeig', '''1,5 dl hvetemel
 2 dl havregryn
 4 ss sukker
 100 g smør''')
@@ -161,8 +161,8 @@ Ingredients('Smuldredeig', '''1,5 dl hvetemel
         note = 'Husk: Ta ut egget så den vert romtemperert',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''1 egg
+        ingredient_groups = [
+IngredientGroup(None, '''1 egg
 ¾+ ts sitronsyre
 ¾+ kopp sukker (150+ gram)
 100 g smør
@@ -193,8 +193,8 @@ Du kan med fordel lage dagen dagen før du skal bake. Den holder seg fint i kjø
 https://www.matprat.no/oppskrifter/tradisjon/hvite-kakemenn/''',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''100 g smelta smør
+        ingredient_groups = [
+IngredientGroup(None, '''100 g smelta smør
 2 dl melk
 3 dl sukker
 1 ts hornsalt
@@ -217,8 +217,8 @@ Ingredients(None, '''100 g smelta smør
         note = '1 porsjon gir rundt 24 havreflarn\nhttps://www.matprat.no/oppskrifter/kos/havreflarn/',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients(None, '''75 g smør
+        ingredient_groups = [
+IngredientGroup(None, '''75 g smør
 100 g lettkokte havregryn
 1 egg
 125 g sukker
@@ -241,19 +241,19 @@ Husk: Ta ut rømmen og kremosten så dei vert romtempererte.
 https://www.matprat.no/oppskrifter/gjester/ostekake-med-gelelokk/''',
         tags = {'Dessert'},
         image_file_names = [],
-        ingredients = [
-Ingredients('Kjeksbotn', '''250 g Bixit
+        ingredient_groups = [
+IngredientGroup('Kjeksbotn', '''250 g Bixit
 100 g smør
 1 ss sukker
 0,5 ts malt kanel'''),
-Ingredients('Ostemasse', '''1 pk gelépulver med sitronsmak
+IngredientGroup('Ostemasse', '''1 pk gelépulver med sitronsmak
 2,5 dl vatn
 300 g seterrømme
 200 g kremost naturell
 100 g melis
 1 ts vaniljesukker
 3 dl kremfløyte'''),
-Ingredients('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt ein annan smak
+IngredientGroup('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt ein annan smak
 2,5 dl vatn''')
         ],
         steps = [
@@ -279,8 +279,8 @@ Smultringer smaker aller best helt nystekte. Den beste måten å oppbevare dem p
 https://www.detsoteliv.no/oppskrift/smultringer''',
         tags = {'Dessert'},
         image_file_names = ['smultringar.jpg'],
-        ingredients = [
-Ingredients(None, '''3 egg
+        ingredient_groups = [
+IngredientGroup(None, '''3 egg
 250 g sukker
 3 dl seterrømme
 2 dl kremfløyte
@@ -288,8 +288,8 @@ Ingredients(None, '''3 egg
 2 ts hornsalt
 1 ts bakepulver
 rundt 600 g kveitemjøl'''),
-Ingredients('Til utbaking', '''100-150 g kveitemjøl'''),
-Ingredients('Til steiking', '''Rapsolje, rundt 5 dl''')
+IngredientGroup('Til utbaking', '''100-150 g kveitemjøl'''),
+IngredientGroup('Til steiking', '''Rapsolje, rundt 5 dl''')
         ],
         steps = [
             Step("Pisk egg og sukker til tjukk eggedosis."),

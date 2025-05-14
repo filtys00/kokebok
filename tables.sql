@@ -14,11 +14,11 @@ CREATE TABLE Recipes (
     FOREIGN KEY (user_id) REFERENCES Users(id)
 );
 
-CREATE TABLE Ingredients (
+CREATE TABLE IngredientGroups (
     recipe_id INTEGER NOT NULL,
     sort_by INTEGER NOT NULL,
     group_name TEXT,
-    text TEXT NOT NULL,
+    ingredients TEXT NOT NULL,
     PRIMARY KEY (recipe_id, sort_by),
     UNIQUE (recipe_id, group_name),
     FOREIGN KEY (recipe_id) REFERENCES Recipes(id)

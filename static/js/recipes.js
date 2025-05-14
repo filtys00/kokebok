@@ -6,7 +6,7 @@ const LOADING_SPINNER_DELAY = 200;
 /**
  * @typedef IngredientGroup
  * @prop {string?} group_name
- * @prop {string} text
+ * @prop {string} ingredients
  * 
  * @typedef Step
  * @prop {string} text
@@ -20,7 +20,7 @@ const LOADING_SPINNER_DELAY = 200;
  * @prop {string?} note
  * @prop {string[]} tags
  * @prop {string[]} image_file_names
- * @prop {IngredientGroup[]} ingredients
+ * @prop {IngredientGroup[]} ingredient_groups
  * @prop {Step[]} steps
  * @prop {number} time_created
  * @prop {number} time_changed
@@ -146,8 +146,8 @@ Vue.createApp({
             } }, LOADING_SPINNER_DELAY);
             try {
                 if (this.recipe_edit.note === '') { this.recipe_edit.note = null; }
-                for (const ingredients of this.recipe_edit.ingredients) {
-                    if (ingredients.group_name === '') { ingredients.group_name = null }
+                for (const group of this.recipe_edit.ingredient_groups) {
+                    if (group.group_name === '') { group.group_name = null }
                 }
                 const recipe_response = await fetch('/api/recipe/' + this.recipe_edit.id, {
                     method: 'POST',

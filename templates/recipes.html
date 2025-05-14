@@ -37,31 +37,31 @@
 
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
-            <li v-for="(ingredients, i) in recipe_edit.ingredients"><div>
+            <li v-for="(group, i) in recipe_edit.ingredient_groups"><div>
                 <div>
                     <button type="button"
                             title="Fjern gruppe"
-                            :disabled="recipe_edit.ingredients.length === 1"
-                            @click="recipe_edit.ingredients.splice(i, 1)">
+                            :disabled="recipe_edit.ingredient_groups.length === 1"
+                            @click="recipe_edit.ingredient_groups.splice(i, 1)">
                         <img src="/static/icons/remove.svg">
                     </button>
                     <button type="button"
                             title="Legg til gruppe"
-                            @click="recipe_edit.ingredients.splice(i + 1, 0, { group_name: null, text: '' })">
+                            @click="recipe_edit.ingredient_groups.splice(i + 1, 0, { group_name: null, ingredients: '' })">
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>
                 <div>
-                    <input v-model="ingredients.group_name"
+                    <input v-model="group.group_name"
                            placeholder="Gruppenamn"
                            :required="i > 0"
-                           @blur="ingredients.group_name = trim(ingredients.group_name)">
-                    <div :data-textarea-value="ingredients.text">
-                        <textarea v-model="ingredients.text"
+                           @blur="group.group_name = trim(group.group_name)">
+                    <div :data-textarea-value="group.ingredients">
+                        <textarea v-model="group.ingredients"
                                 rows="1"
                                 placeholder="Ingrediensar"
                                 required
-                                @blur="ingredients.text = trim(ingredients.text)">
+                                @blur="group.ingredients = trim(group.ingredients)">
                         </textarea>
                     </div>
                 </div>
@@ -130,9 +130,9 @@
 
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
-            <template v-for="{ group_name, text } in recipe.ingredients">
+            <template v-for="{ group_name, ingredients } in recipe.ingredient_groups">
                 <li v-if="group_name"><h4>{{group_name}}:</h4></li>
-                <li v-for="ingredient in text.split('\n')">{{ingredient}}</li>
+                <li v-for="ingredient in ingredients.split('\n')">{{ingredient}}</li>
             </template>
         </ol>
 
