@@ -3,6 +3,9 @@ import * as Vue from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js';
 /** How many milliseconds to wait before showing the loading spinner. */
 const LOADING_SPINNER_DELAY = 200;
 
+/** The name of the website, to be used in the tab title. */
+const TAB_TITLE_NAME = 'Kokebok';
+
 /**
  * @typedef IngredientGroup
  * @prop {string?} group_name
@@ -32,11 +35,13 @@ Vue.createApp({
             recipes: [],
             loading_recipe: null,
             recipe: null,
-            recipe_edit: null,
+            pending_recipe: null,
             errors: [],
         }
     },
     methods: {
+        // Helpers
+
         /**
          * @param {number} seconds Unix time
          * @returns {string} the time formatted as a human-readable string
@@ -63,6 +68,17 @@ Vue.createApp({
                 .filter(line => line.length > 0)
                 .join('\n');
         },
+
+        // State changers
+
+        /** @param {Recipe} recipe the recipe to base the tab title on */
+        update_title(recipe) {
+            if (recipe) {
+                document.title = `${recipe.name} | ${TAB_TITLE_NAME}`;
+            } else {
+                document.title = TAB_TITLE_NAME;
+            }
+        },
         /** Update the list of recipes owned by the user. */
         async update_recipes() {
             try {
@@ -72,118 +88,116 @@ Vue.createApp({
                 recipes.sort(({ name: a }, { name: b }) => a.localeCompare(b, 'nn'));
                 this.recipes = recipes;
             } catch (e) {
-                this.errors.push({
-                    message: 'Klarte ikkje henta liste over oppskriftar',
-                    error: e,
-                });
-                throw e;
+                this.errors.push({ message: 'Klarte ikkje henta liste over oppskriftar', error: e });
+                throw new Error(`Could not get list of recipe`, { cause: e });
             }
         },
-        /**
-         * Update the selected recipe.
-         *
-         * @param {number} recipe_id the ID of the recipe to select
-         * @returns {Promise<boolean>} if the update were successful
-         */
-        async select_recipe(recipe_id) {
-            if (this.loading_recipe === null) {
-                this.loading_recipe = false;
-            } else {
-                return false;
-            }
-            setTimeout(() => { if (this.loading_recipe === false) {
-                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-                this.loading_recipe = true;
-            } }, LOADING_SPINNER_DELAY);
-            try {
-                const recipe_response = await fetch('/api/recipe/' + recipe_id);
-                const recipe = await recipe_response.json();
-                this.recipe = recipe;
-                this.recipe_edit = null;
-                return true;
-            } catch (e) {
-                console.error(`Could not get recipe (ID: ${recipe_id}):`, e);
-                this.errors.push({
-                    message: 'Klarte ikkje henta oppskrift',
-                    error: e,
-                });
-                return false;
-            } finally {
-                this.loading_recipe = null;
-                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-            }
-        },
-        /**
-         * Update the selected recipe, along with the tab title and history.
-         * @param {number} recipe_id the ID of the recipe to select
-         * @see select_recipe
-         */
-        async select_new_recipe(recipe_id) {
-            if (await this.select_recipe(recipe_id)) {
-                // Push new history state before changing window title
-                window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
-                document.title = `${this.recipe.name} | Kokebok`;
-            }
-        },
-        /**
-         * Start editing the selected recipe.
-         * 
-         * @param {Recipe} recipe recipe to clone and edit
-         */
-        edit_recipe(recipe) {
-            this.recipe_edit = JSON.parse(JSON.stringify(recipe));
-        },
-        /** Stop editing the selected recipe, discarding the changes. */
-        close_edit_recipe() {
-            this.recipe_edit = null;
-        },
-        /** Stop editing the selected recipe, saving the changes. */
-        async save_edit_recipe() {
+
+        /** @param {() => Promise<void>} run function to run while showing the loading spinner */
+        async while_loading(run) {
+            if (this.loading_recipe !== null) { return }
             this.loading_recipe = false;
             setTimeout(() => { if (this.loading_recipe === false) {
                 this.$refs.card.scroll({ top: 0, behavior: 'instant' });
                 this.loading_recipe = true;
             } }, LOADING_SPINNER_DELAY);
             try {
-                if (this.recipe_edit.note === '') { this.recipe_edit.note = null; }
-                for (const group of this.recipe_edit.ingredient_groups) {
+                await run();
+            } catch (e) {
+                console.error(e);
+            } finally {
+                this.loading_recipe = null;
+                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+            }
+        },
+        /** @param {number} recipe_id the ID of the recipe to select */
+        async select_recipe(recipe_id) {
+            try {
+                const recipe_response = await fetch('/api/recipe/' + recipe_id);
+                const recipe = await recipe_response.json();
+                this.recipe = recipe;
+                this.pending_recipe = null;
+            } catch (e) {
+                this.errors.push({ message: 'Klarte ikkje henta oppskrift', error: e });
+                throw new Error(`Could not get recipe (ID: ${recipe_id})`, { cause: e });
+            }
+        },
+        /** Save the pending recipe to the server. */
+        async upload_pending_recipe() {
+            try {
+                if (this.pending_recipe.note === '') { this.pending_recipe.note = null; }
+                for (const group of this.pending_recipe.ingredient_groups) {
                     if (group.group_name === '') { group.group_name = null }
                 }
-                const recipe_response = await fetch('/api/recipe/' + this.recipe_edit.id, {
+                const recipe_response = await fetch('/api/recipe/' + this.pending_recipe.id, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(this.recipe_edit),
+                    body: JSON.stringify(this.pending_recipe),
                 });
                 if (!recipe_response.ok) {
                     throw new Error(`HTTP response is not OK`);
                 }
             } catch (e) {
-                console.error(`Could not update recipe (ID: ${this.recipe_edit.id}):`, e);
-                this.errors.push({
-                    message: 'Klarte ikkje lagra oppskrift',
-                    error: e,
-                });
-                return;
-            } finally {
-                this.loading_recipe = null;
-                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+                this.errors.push({ message: 'Klarte ikkje lagra oppskrift', error: e });
+                throw new Error(`Could not update recipe (ID: ${this.pending_recipe.id})`, { cause: e });
             }
-            await this.update_recipes();
-            await this.select_recipe(this.recipe.id);
+        },
+
+        // Listeners
+
+        /**
+         * Update the selected recipe, along with the tab title and history.
+         * 
+         * @param {number} recipe_id the ID of the recipe to open
+         * @see select_recipe
+         */
+        async recipe_open(recipe_id) {
+            await this.while_loading(async () => {
+                const old_recipe = this.recipe;
+                await this.select_recipe(recipe_id);
+                // Push new history state with old tab title, to have the correct name in the log.
+                this.update_title(old_recipe);
+                window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
+                this.update_title(this.recipe);
+            });
+        },
+        /**
+         * Start editing the selected recipe.
+         * 
+         * @param {Recipe} recipe recipe to clone and edit
+         */
+        recipe_edit_open() {
+            this.pending_recipe = JSON.parse(JSON.stringify(this.recipe));
+        },
+        /** Stop editing the selected recipe, discarding the changes. */
+        recipe_edit_close() {
+            this.pending_recipe = null;
+        },
+        /** Stop editing the selected recipe, saving the changes. */
+        async recipe_edit_save() {
+            await this.while_loading(async () => {
+                await this.upload_pending_recipe();
+                await this.update_recipes();
+                await this.select_recipe(this.recipe.id);
+            });
         },
         async popstate_event_listener(e) {
-            if (await this.select_recipe(e.state.recipe_id)) {
-                document.title = this.recipe ? `${this.recipe.name} | Kokebok` : 'Kokebok';
-            }
+            await this.while_loading(async () => {
+                await this.select_recipe(e.state.recipe_id);
+            });
         },
+    },
+    watch: {
+        recipe(value) { this.update_title(value); }
     },
     async created() {
         await this.update_recipes();
 
         const params = new URLSearchParams(window.location.search);
         if (params.has('recipe')) {
-            await this.select_recipe(Number(params.get('recipe')));
-            document.title = this.recipe ? `${this.recipe.name} | Kokebok` : 'Kokebok';
+            await this.while_loading(async () => {
+                await this.select_recipe(Number(params.get('recipe')));
+            });
         }
 
         window.addEventListener('popstate', this.popstate_event_listener);

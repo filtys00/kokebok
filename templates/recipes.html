@@ -11,43 +11,43 @@
 
 <ol id="list">
     <li v-for="{ id, name } in recipes" :key="id">
-        <a :class="{ selected: recipe && recipe.id === id }" :href="`?recipe=${id}`" @click.prevent="select_new_recipe(id)">{{name}}</a>
+        <a :class="{ selected: recipe && recipe.id === id }" :href="`?recipe=${id}`" @click.prevent="recipe_open(id)">{{name}}</a>
     </li>
     <p v-if="!recipes.length" class="empty-label">Ingen oppskrifter</p>
 </ol>
 
-<div id="card" ref="card" :class="{ loading: loading_recipe, editing: recipe_edit }">
-    <form v-if="recipe_edit" @submit.prevent="save_edit_recipe">
+<div id="card" ref="card" :class="{ loading: loading_recipe, editing: pending_recipe }">
+    <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
-            <input v-model="recipe_edit.name"
+            <input v-model="pending_recipe.name"
                    placeholder="Namn"
                    required
-                   @blur="recipe_edit.name = trim(recipe_edit.name)">
+                   @blur="pending_recipe.name = trim(pending_recipe.name)">
             <button type="submit" title="Lagra">
                 <img src="/static/icons/save.svg">
             </button>
-            <button @click="close_edit_recipe" title="Lukk uten å lagra">
+            <button @click="recipe_edit_close" title="Lukk uten å lagra">
                 <img src="/static/icons/close.svg">
             </button>
         </div>
 
-        <div id="note" :data-textarea-value="recipe_edit.note ?? ''">
-            <textarea rows="1" placeholder="Notat" v-model="recipe_edit.note"></textarea>
+        <div id="note" :data-textarea-value="pending_recipe.note ?? ''">
+            <textarea rows="1" placeholder="Notat" v-model="pending_recipe.note"></textarea>
         </div>
 
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
-            <li v-for="(group, i) in recipe_edit.ingredient_groups"><div>
+            <li v-for="(group, i) in pending_recipe.ingredient_groups"><div>
                 <div>
                     <button type="button"
                             title="Fjern gruppe"
-                            :disabled="recipe_edit.ingredient_groups.length === 1"
-                            @click="recipe_edit.ingredient_groups.splice(i, 1)">
+                            :disabled="pending_recipe.ingredient_groups.length === 1"
+                            @click="pending_recipe.ingredient_groups.splice(i, 1)">
                         <img src="/static/icons/remove.svg">
                     </button>
                     <button type="button"
                             title="Legg til gruppe"
-                            @click="recipe_edit.ingredient_groups.splice(i + 1, 0, { group_name: null, ingredients: '' })">
+                            @click="pending_recipe.ingredient_groups.splice(i + 1, 0, { group_name: null, ingredients: '' })">
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>
@@ -69,8 +69,8 @@
         </ol>
 
         <h3>Framgangsmåte:</h3>
-        <ol id="steps" :style="{ 'padding-left': `${recipe_edit.steps.length.toString().length + 1}ch` }">
-            <li v-for="(step, i) in recipe_edit.steps"><div>
+        <ol id="steps" :style="{ 'padding-left': `${pending_recipe.steps.length.toString().length + 1}ch` }">
+            <li v-for="(step, i) in pending_recipe.steps"><div>
                 <div>
                     <div :data-textarea-value="step.text">
                         <textarea v-model="step.text"
@@ -96,13 +96,13 @@
                 <div>
                     <button type="button"
                             title="Fjern steg"
-                            :disabled="recipe_edit.steps.length === 1"
-                            @click="recipe_edit.steps.splice(i, 1)">
+                            :disabled="pending_recipe.steps.length === 1"
+                            @click="pending_recipe.steps.splice(i, 1)">
                         <img src="/static/icons/remove.svg">
                     </button>
                     <button type="button"
                             title="Legg til steg"
-                            @click="recipe_edit.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null })">
+                            @click="pending_recipe.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null })">
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>
@@ -117,7 +117,7 @@
                 <p>Laga den {{format_time(recipe.time_created)}}</p>
                 <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>
             </div>
-            <button @click="edit_recipe(recipe)" title="Rediger oppskrift">
+            <button @click="recipe_edit_open" title="Rediger oppskrift">
                 <img src="/static/icons/edit.svg">
             </button>
         </div>
