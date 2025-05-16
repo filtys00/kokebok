@@ -137,6 +137,12 @@ def get_recipe_names(conn: Connection, user_id: int) -> list[RecipeName]:
     recipe_names = map(lambda row: RecipeName(int(row[0]), row[1]), rows)
     return list(recipe_names)
 
+def has_recipe(conn: Connection, recipe_id: int, user_id: int) -> bool:
+    """Checks weather the recipe with id `recipe_id` exists and is owned by `user_id`."""
+
+    row = conn.execute('SELECT 1 FROM Recipes WHERE id = ? AND user_id = ?;', (recipe_id, user_id)).fetchone()
+    return False if row == None else True
+
 def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
     """Returns the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
 
@@ -242,6 +248,19 @@ def update_recipe(conn: Connection, recipe: Recipe) -> None:
             'INSERT INTO Steps(recipe_id, sort_by, text, tip, image_file_name) VALUES (?, ?, ?, ?, ?);',
             (recipe.id, i, step.text, step.tip, step.image_file_name),
         )
+    conn.commit()
+
+def delete_recipe(conn: Connection, recipe_id: int, user_id: int) -> None:
+    """Deletes the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
+
+    if not has_recipe(conn, recipe_id, user_id):
+        return None
+
+    conn.execute('DELETE FROM Tags WHERE recipe_id = ?;', (recipe_id,))
+    conn.execute('DELETE FROM Images WHERE recipe_id = ?;', (recipe_id,))
+    conn.execute('DELETE FROM IngredientGroups WHERE recipe_id = ?;', (recipe_id,))
+    conn.execute('DELETE FROM Steps WHERE recipe_id = ?;', (recipe_id,))
+    conn.execute('DELETE FROM Recipes WHERE id = ?;', (recipe_id,))
     conn.commit()
 
 def get_user_id(conn: Connection, username: str, password: str) -> int|None:

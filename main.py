@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 
-from db import Recipe, create_db_connection, get_recipe, get_recipe_names, get_user_id, update_recipe
+from db import Recipe, create_db_connection, delete_recipe, get_recipe, get_recipe_names, get_user_id, has_recipe, update_recipe
 from parser import register
 
 
@@ -95,6 +95,16 @@ def api_recipe_update(id: int):
     if recipe.id != id or recipe.user_id != user_id: # Treat missing permission as wrong id
         return 'Invalid id', 400
     update_recipe(g.conn, recipe)
+    return '', 204
+
+@app.route('/api/recipe/<int:id>', methods=['DELETE'])
+def api_recipe_delete(id: int):
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+    if not has_recipe(g.conn, id, user_id):
+        return 'Recipe not found', 404
+    delete_recipe(g.conn, id, user_id)
     return '', 204
 
 @app.route('/api/recipes', methods=['GET'])

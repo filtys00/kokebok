@@ -110,8 +110,13 @@ Vue.createApp({
                 this.$refs.card.scroll({ top: 0, behavior: 'instant' });
             }
         },
-        /** @param {number} recipe_id the ID of the recipe to select */
+        /** @param {number?} recipe_id the ID of the recipe to select */
         async select_recipe(recipe_id) {
+            if (recipe_id === null) {
+                this.recipe = null;
+                this.pending_recipe = null;
+                return;
+            }
             try {
                 const recipe_response = await fetch('/api/recipe/' + recipe_id);
                 const recipe = await recipe_response.json();
@@ -140,6 +145,18 @@ Vue.createApp({
             } catch (e) {
                 this.errors.push({ message: 'Klarte ikkje lagra oppskrift', error: e });
                 throw new Error(`Could not update recipe (ID: ${this.pending_recipe.id})`, { cause: e });
+            }
+        },
+        /** @param {number} recipe_id the ID of the recipe to delete from the server */
+        async delete_recipe(recipe_id) {
+            try {
+                const recipe_response = await fetch('/api/recipe/' + recipe_id, { method: 'DELETE' });
+                if (!recipe_response.ok) {
+                    throw new Error(`HTTP response is not OK`);
+                }
+            } catch (e) {
+                this.errors.push({ message: 'Klarte ikkje sletta oppskrift', error: e });
+                throw new Error(`Could not delete recipe (ID: ${recipe_id})`, { cause: e });
             }
         },
 
@@ -179,6 +196,25 @@ Vue.createApp({
                 await this.upload_pending_recipe();
                 await this.update_recipes();
                 await this.select_recipe(this.recipe.id);
+            });
+        },
+        /** Delete the selected recipe. */
+        async recipe_delete() {
+            await this.while_loading(async () => {
+                await this.delete_recipe(this.recipe.id);
+                const old_recipe_index = this.recipes.findIndex(({ id }) => this.recipe.id === id);
+                let new_recipe_id;
+                if (this.recipes.length === 1) {
+                    new_recipe_id = null;
+                } else if (old_recipe_index === -1) {
+                    new_recipe_id = this.recipes[0].id;
+                } else if (old_recipe_index === this.recipes.length - 1) {
+                    new_recipe_id = this.recipes[old_recipe_index - 1].id;
+                } else {
+                    new_recipe_id = this.recipes[old_recipe_index + 1].id;
+                }
+                await this.select_recipe(new_recipe_id);
+                await this.update_recipes();
             });
         },
         async popstate_event_listener(e) {

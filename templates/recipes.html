@@ -117,6 +117,9 @@
                 <p>Laga den {{format_time(recipe.time_created)}}</p>
                 <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>
             </div>
+            <button @click="recipe_delete" title="Slett oppskrift">
+                <img src="/static/icons/delete.svg">
+            </button>
             <button @click="recipe_edit_open" title="Rediger oppskrift">
                 <img src="/static/icons/edit.svg">
             </button>
