@@ -6,6 +6,15 @@ const LOADING_SPINNER_DELAY = 200;
 /** The name of the website, to be used in the tab title. */
 const TAB_TITLE_NAME = 'Kokebok';
 
+const NEW_RECIPE_TEMPLATE = {
+    name: '',
+    note: null,
+    tags: [],
+    image_file_names: [],
+    ingredient_groups: [{ group_name: null, ingredients: '' }],
+    steps: [{ text: '', tip: null, image_file_name: null }],
+}
+
 /**
  * @typedef IngredientGroup
  * @prop {string?} group_name
@@ -127,14 +136,18 @@ Vue.createApp({
                 throw new Error(`Could not get recipe (ID: ${recipe_id})`, { cause: e });
             }
         },
-        /** Save the pending recipe to the server. */
+        /**
+         * Save the pending recipe to the server.
+         * 
+         * @returns {number} the ID of the uploaded recipe
+         */
         async upload_pending_recipe() {
             try {
                 if (this.pending_recipe.note === '') { this.pending_recipe.note = null; }
                 for (const group of this.pending_recipe.ingredient_groups) {
                     if (group.group_name === '') { group.group_name = null }
                 }
-                const recipe_response = await fetch('/api/recipe/' + this.pending_recipe.id, {
+                const recipe_response = await fetch('/api/recipe/' + (this.pending_recipe.id ?? 'new'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(this.pending_recipe),
@@ -142,6 +155,7 @@ Vue.createApp({
                 if (!recipe_response.ok) {
                     throw new Error(`HTTP response is not OK`);
                 }
+                return this.pending_recipe.id ?? Number(await recipe_response.text());
             } catch (e) {
                 this.errors.push({ message: 'Klarte ikkje lagra oppskrift', error: e });
                 throw new Error(`Could not update recipe (ID: ${this.pending_recipe.id})`, { cause: e });
@@ -193,9 +207,9 @@ Vue.createApp({
         /** Stop editing the selected recipe, saving the changes. */
         async recipe_edit_save() {
             await this.while_loading(async () => {
-                await this.upload_pending_recipe();
+                const recipe_id = await this.upload_pending_recipe();
                 await this.update_recipes();
-                await this.select_recipe(this.recipe.id);
+                await this.select_recipe(recipe_id);
             });
         },
         /** Delete the selected recipe. */
@@ -216,6 +230,10 @@ Vue.createApp({
                 await this.select_recipe(new_recipe_id);
                 await this.update_recipes();
             });
+        },
+        /** Start editing a new recipe. */
+        async recipe_new() {
+            this.pending_recipe = structuredClone(NEW_RECIPE_TEMPLATE);
         },
         async popstate_event_listener(e) {
             await this.while_loading(async () => {

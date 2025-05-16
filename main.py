@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 
-from db import Recipe, create_db_connection, delete_recipe, get_recipe, get_recipe_names, get_user_id, has_recipe, update_recipe
+from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_user_id, has_recipe, update_recipe
 from parser import register
 
 
@@ -86,16 +86,29 @@ def api_recipe_get(id: int):
 def api_recipe_update(id: int):
     if not 'user_id' in session:
         return 'Not logged in', 401
+    user_id = session['user_id']
+    if not has_recipe(g.conn, id, user_id):
+        return 'Recipe not found', 404
     content: Any = request.get_json()
     try:
-        recipe = Recipe.from_any(content)
-    except Recipe.DeserializeError as e:
+        recipe = NewRecipe.from_any(content)
+    except NewRecipe.DeserializeError as e:
+        return f'Invalid recipe: {e}', 400
+    update_recipe(g.conn, id, user_id, recipe)
+    return '', 204
+
+@app.route('/api/recipe/new', methods=['POST'])
+def api_recipe_new():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    content: Any = request.get_json()
+    try:
+        new_recipe = NewRecipe.from_any(content)
+    except NewRecipe.DeserializeError as e:
         return f'Invalid recipe: {e}', 400
     user_id = session['user_id']
-    if recipe.id != id or recipe.user_id != user_id: # Treat missing permission as wrong id
-        return 'Invalid id', 400
-    update_recipe(g.conn, recipe)
-    return '', 204
+    recipe_id = add_recipe(g.conn, user_id, new_recipe)
+    return str(recipe_id), 200
 
 @app.route('/api/recipe/<int:id>', methods=['DELETE'])
 def api_recipe_delete(id: int):

@@ -72,10 +72,17 @@ body {
 /* List */
 
 #list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
     width: 18ch;
-    margin: 0;
-    padding: 0;
     font-size: 1.2rem;
+}
+#list ol {
+    margin: 0;
+    margin-bottom: auto;
+    padding: 0;
     list-style-type: none;
 }
 #list a {
@@ -92,6 +99,21 @@ body {
 }
 #list a:is(:hover, .selected) {
     background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+}
+#list button {
+    border: none;
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.2rem 0 0 0;
+    height: fit-content;
+
+    img {
+        height: 2.4rem;
+    }
+}
+#list button:hover {
+    background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
 }
 
 /* Card */

@@ -7,10 +7,10 @@ from db import IngredientGroup, NewRecipe, Step, database_path, add_recipe, add_
 def add_default_values(conn: Connection):
     """Add default users and recipes"""
 
-    filtys00 = add_user(conn, 'filtys00', 'passord')
-    Jorgen_10 = add_user(conn, 'Jorgen_10', 'passord')
+    filtys00_id = add_user(conn, 'filtys00', 'passord')
+    Jorgen_10_id = add_user(conn, 'Jorgen_10', 'passord')
 
-    add_recipe(conn, filtys00, NewRecipe( # Bærpai
+    add_recipe(conn, filtys00_id, NewRecipe( # Bærpai
         name = 'Bærpai',
         note = None,
         tags = {'Dessert'},
@@ -35,7 +35,7 @@ Flytende smør''')
             Step("Stekes i en form på 27 cm diameter i 30 minutter på 200 grader."),
         ],
     ))
-    add_recipe(conn, Jorgen_10, NewRecipe( # Flytende brownies
+    add_recipe(conn, Jorgen_10_id, NewRecipe( # Flytende brownies
         name = 'Flytende brownies',
         note = None,
         tags = {'Dessert'},
@@ -55,7 +55,7 @@ IngredientGroup(None, '''7 dl hvetemel
             Step("Stekes i 15 minutter på 220 grader."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Dronning Maud
+    add_recipe(conn, filtys00_id, NewRecipe( # Dronning Maud
         name = 'Dronning Maud',
         note = 'Bør lage 1,4 porsjon for en stor skål.\nHusk tiden! Bland fort.',
         tags = {'Dessert'},
@@ -80,7 +80,7 @@ IngredientGroup(None, '''5 dl kremfløte
             Step("Hvis desserten skal stå til dagen etter, må ikke sjokoladen legges på toppen før rett før den skal serverdagen", tip = "Kan fryses noen dager."),
         ],
     ))
-    add_recipe(conn, Jorgen_10, NewRecipe( # Karamellisert rabarbrapai med havre
+    add_recipe(conn, Jorgen_10_id, NewRecipe( # Karamellisert rabarbrapai med havre
         name = 'Karamellisert rabarbrapai med havre',
         note = 'https://www.detsoteliv.no/oppskrift/karamellisert-rabarbrapai-med-havre',
         tags = {'Dessert'},
@@ -105,7 +105,7 @@ IngredientGroup('Smuldredeig', '''150 g smør
             Step("Stekes midt i ovnen ved 175°C i 40 min."),
         ],
     ))
-    add_recipe(conn, Jorgen_10, NewRecipe( # Gulrotkake
+    add_recipe(conn, Jorgen_10_id, NewRecipe( # Gulrotkake
         name = 'Gulrotkake',
         note = '''Kaken er kjempefin å fryse, også med ostekrem. Ostekremen gjør kaken litt klissete med det samme. Jeg pleier å dele kaken forsiktig i biter og så sette kakestykkene i kjøleskapet til ostekremen har stivnet noe. Så har jeg stykkene forsiktig i en fryseboks (ikke oppå hverandre) eller i fryseposer. Når kaken er frossen kan du stable kakestykkene oppå hverandre som du ønsker.
 https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
@@ -133,7 +133,7 @@ IngredientGroup('Glasur', '''250 g smør
             Step("Bre ostekremen i et tykt lag over kaken. Lag gjerne riflete mønster i ostekremen med en gaffel. Del kaken i passe store firkanter."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Eplepai
+    add_recipe(conn, filtys00_id, NewRecipe( # Eplepai
         name = 'Eplepai',
         note = 'https://www.tine.no/oppskrifter/kaker/frukt-og-barkaker/eplesmuldrepai',
         tags = {'Dessert'},
@@ -156,7 +156,7 @@ IngredientGroup('Smuldredeig', '''1,5 dl hvetemel
             Step("Stekes midt i ovnen ved 200°C i 45 minutt."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Snickerdoodles
+    add_recipe(conn, filtys00_id, NewRecipe( # Snickerdoodles
         name = 'Snickerdoodles',
         note = 'Husk: Ta ut egget så den vert romtemperert',
         tags = {'Dessert'},
@@ -186,7 +186,7 @@ Kanel''')
             Step("Steik i varmluft på 400°F (200°C) i 3-4 minutt og 150°F (180°C) heilt til dei sprekk og deigen inni sprekkane såvidt tørkar (ca. 12 minutt)."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Kakemenn
+    add_recipe(conn, filtys00_id, NewRecipe( # Kakemenn
         name = 'Kakemenn',
         note = '''1 porsjon gir rundt 45 kakemenn.
 Du kan med fordel lage dagen dagen før du skal bake. Den holder seg fint i kjøleskapet i to-tre dager.
@@ -212,7 +212,7 @@ IngredientGroup(None, '''100 g smelta smør
             Step("Oppbevar kakemenna i ein tett boks."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Havreflarn
+    add_recipe(conn, filtys00_id, NewRecipe( # Havreflarn
         name = 'Havreflarn',
         note = '1 porsjon gir rundt 24 havreflarn\nhttps://www.matprat.no/oppskrifter/kos/havreflarn/',
         tags = {'Dessert'},
@@ -234,7 +234,7 @@ IngredientGroup(None, '''75 g smør
             Step("Oppbevar havreflarn i ein tett boks."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Ostekake
+    add_recipe(conn, filtys00_id, NewRecipe( # Ostekake
         name = 'Ostekake',
         note = '''Merk: Ostemassa i denne kaka blir litt gul grunna sitrongeléen.
 Husk: Ta ut rømmen og kremosten så dei vert romtempererte.
@@ -272,7 +272,7 @@ IngredientGroup('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt e
             Step("Bruk ein liten, spiss kniv og skjær langs kanten av springforma. Mens kaka er kald, kan du òg enkelt flytta den frå botnen av springforma over på eit kakefat. Bruk gjerne ein kakespade til hjelp."),
         ],
     ))
-    add_recipe(conn, filtys00, NewRecipe( # Smultringar
+    add_recipe(conn, filtys00_id, NewRecipe( # Smultringar
         name = 'Smultringar',
         note = '''NB NB NB! Dersom smulten tar fyr, må du ALDRI ha på vann! Legg på lokket og slå av platen og la kjelen stå til smulten av avkjølt.
 Smultringer smaker aller best helt nystekte. Den beste måten å oppbevare dem på er faktisk å fryse dem ned rett etter at de er avkjølte. De tiner raskt og smaker da nesten som ferske!

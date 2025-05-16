@@ -9,12 +9,19 @@
 
 <main id="app" v-cloak>
 
-<ol id="list">
-    <li v-for="{ id, name } in recipes" :key="id">
-        <a :class="{ selected: recipe && recipe.id === id }" :href="`?recipe=${id}`" @click.prevent="recipe_open(id)">{{name}}</a>
-    </li>
-    <p v-if="!recipes.length" class="empty-label">Ingen oppskrifter</p>
-</ol>
+<div id="list">
+    <ol>
+        <li v-for="{ id, name } in recipes" :key="id">
+            <a :class="{ selected: pending_recipe ? pending_recipe.id === id : recipe && recipe.id === id }"
+               :href="`?recipe=${id}`"
+               @click.prevent="recipe_open(id)">{{name}}</a>
+        </li>
+        <p v-if="!recipes.length" class="empty-label">Ingen oppskrifter</p>
+    </ol>
+    <button @click="recipe_new" title="Lag ny oppskrift">
+        <img src="/static/icons/add.svg">
+    </button>
+</div>
 
 <div id="card" ref="card" :class="{ loading: loading_recipe, editing: pending_recipe }">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">

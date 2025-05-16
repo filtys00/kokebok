@@ -4,11 +4,6 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from sqlite3 import Connection, connect
 from os import getenv
 
-class User(NamedTuple):
-    id: int
-    username: str
-    password: str
-
 class IngredientGroup(NamedTuple):
     group_name: str|None
     ingredients: str
@@ -25,6 +20,52 @@ class NewRecipe(NamedTuple):
     image_file_names: list[str]
     ingredient_groups: list[IngredientGroup]
     steps: list[Step]
+
+    class DeserializeError(RuntimeError): pass
+
+    @classmethod
+    def from_any(cls, object_any: Any) -> Self:
+        """Deserialize 'object_any' into 'NewRecipe', raising 'NewRecipe.DeserializeError' if it is invalid."""
+
+        if type(object_any) is not dict: raise cls.DeserializeError(f"Invalid value '{object_any}'")
+        object: dict[str, Any] = object_any
+
+        T = TypeVar('T')
+        def get(o: dict[str, Any], key: str, is_type: Callable[[Any], TypeGuard[T]]) -> T:
+            if key not in o: raise cls.DeserializeError(f"Missing key '{key}'")
+            value = o[key]
+            if not is_type(value): raise cls.DeserializeError(f"Invalid value '{value}' at '{key}'")
+            return value
+
+        def is_str(o: Any) -> TypeGuard[str]: return type(o) is str and len(o.strip()) > 0
+        def is_str_or_none(o: Any) -> TypeGuard[str|None]: return is_str(o) or o is None
+        def is_list(o: Any) -> TypeGuard[list[Any]]: return type(o) is list
+        def is_str_list(o: Any) -> TypeGuard[list[str]]: return is_list(o) and all(map(is_str, o))
+
+        def get_list(o: dict[str, Any], key: str, mapping: Callable[[Any, int], T]) -> list[T]:
+            values = get(o, key, is_list)
+            return [mapping(o, i) for i, o in enumerate(values)]
+
+        def map_ingredient_group(o: Any, i: int) -> IngredientGroup:
+            return IngredientGroup(
+                group_name = get(o, 'group_name', is_str_or_none if i == 0 else is_str),
+                ingredients = get(o, 'ingredients', is_str),
+            )
+        def map_step(o: Any, _: int) -> Step:
+            return Step(
+                text = get(o, 'text', is_str),
+                tip = get(o, 'tip', is_str_or_none),
+                image_file_name = get(o, 'image_file_name', is_str_or_none),
+            )
+
+        return cls(
+            name = get(object, 'name', is_str),
+            note = get(object, 'note', is_str_or_none),
+            tags = set(get(object, 'tags', is_str_list)),
+            image_file_names = get(object, 'image_file_names', is_str_list),
+            ingredient_groups = get_list(object, 'ingredient_groups', map_ingredient_group),
+            steps = get_list(object, 'steps', map_step),
+        )
 
 class Recipe(NamedTuple):
     id: int
@@ -65,57 +106,6 @@ class Recipe(NamedTuple):
             'time_changed': self.time_changed,
         }
         return object
-
-    class DeserializeError(RuntimeError): pass
-
-    @classmethod
-    def from_any(cls, object_any: Any) -> Self:
-        """Deserialize 'object_any' into 'Recipe', raising 'Recipe.DeserializeError' if it is invalid."""
-
-        if type(object_any) is not dict: raise cls.DeserializeError(f"Invalid value '{object_any}'")
-        object: dict[str, Any] = object_any
-
-        T = TypeVar('T')
-        def get(o: dict[str, Any], key: str, is_type: Callable[[Any], TypeGuard[T]]) -> T:
-            if key not in o: raise cls.DeserializeError(f"Missing key '{key}'")
-            value = o[key]
-            if not is_type(value): raise cls.DeserializeError(f"Invalid value '{value}' at '{key}'")
-            return value
-
-        def is_str(o: Any) -> TypeGuard[str]: return type(o) is str and len(o.strip()) > 0
-        def is_str_or_none(o: Any) -> TypeGuard[str|None]: return is_str(o) or o is None
-        def is_int(o: Any) -> TypeGuard[int]: return type(o) is int
-        def is_list(o: Any) -> TypeGuard[list[Any]]: return type(o) is list
-        def is_str_list(o: Any) -> TypeGuard[list[str]]: return is_list(o) and all(map(is_str, o))
-
-        def get_list(o: dict[str, Any], key: str, mapping: Callable[[Any, int], T]) -> list[T]:
-            values = get(o, key, is_list)
-            return [mapping(o, i) for i, o in enumerate(values)]
-
-        def map_ingredient_group(o: Any, i: int) -> IngredientGroup:
-            return IngredientGroup(
-                group_name = get(o, 'group_name', is_str_or_none if i == 0 else is_str),
-                ingredients = get(o, 'ingredients', is_str),
-            )
-        def map_step(o: Any, _: int) -> Step:
-            return Step(
-                text = get(o, 'text', is_str),
-                tip = get(o, 'tip', is_str_or_none),
-                image_file_name = get(o, 'image_file_name', is_str_or_none),
-            )
-
-        return cls(
-            id = get(object, 'id', is_int),
-            user_id = get(object, 'user_id', is_int),
-            name = get(object, 'name', is_str),
-            note = get(object, 'note', is_str_or_none),
-            tags = set(get(object, 'tags', is_str_list)),
-            image_file_names = get(object, 'image_file_names', is_str_list),
-            ingredient_groups = get_list(object, 'ingredient_groups', map_ingredient_group),
-            steps = get_list(object, 'steps', map_step),
-            time_created = get(object, 'time_created', is_int),
-            time_changed = get(object, 'time_created', is_int),
-        )
 
 database_path = './database.sqlite'
 
@@ -183,18 +173,22 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
         time_changed = recipe_row[3],
     )
 
-def add_user(conn: Connection, username: str, password: str) -> User:
+def add_user(conn: Connection, username: str, password: str) -> int:
+    """Create a new user with `username` and `password` (will be hashed).\\\nReturns the id of the new user."""
+
     password_hash = hash_password(password)
     conn.execute('INSERT INTO Users(username, password_hash) VALUES (?, ?);', (username, password_hash))
     id: int = conn.execute('SELECT last_insert_rowid();').fetchone()[0]
     conn.commit()
-    return User(id, username, password_hash)
+    return id
 
-def add_recipe(conn: Connection, user: User, recipe: NewRecipe) -> None:
+def add_recipe(conn: Connection, user_id: int, recipe: NewRecipe) -> int:
+    """Save `recipe` as a new recipe owned by `user_id`.\\\nReturns the id of the new recipe."""
+
     now = int(time())
     conn.execute(
         'INSERT INTO Recipes(user_id, name, note, time_created, time_changed) VALUES (?, ?, ?, ?, ?);',
-        (user.id, recipe.name, recipe.note, now, now),
+        (user_id, recipe.name, recipe.note, now, now),
     )
     recipe_id: int = conn.execute('SELECT last_insert_rowid();').fetchone()[0]
     for i, tag in enumerate(recipe.tags):
@@ -215,38 +209,42 @@ def add_recipe(conn: Connection, user: User, recipe: NewRecipe) -> None:
             (recipe_id, i, step.text, step.tip, step.image_file_name),
         )
     conn.commit()
+    return recipe_id
 
-def update_recipe(conn: Connection, recipe: Recipe) -> None:
-    """Update `recipe` in the database. The recipe ID is taken from `recipe.id`."""
+def update_recipe(conn: Connection, recipe_id: int, user_id: int, recipe: NewRecipe) -> None:
+    """Save `recipe` as `recipe_id`, if it exists and is owned by `user_id`."""
+
+    if not has_recipe(conn, recipe_id, user_id):
+        return None
 
     now = int(time())
     conn.execute(
         'UPDATE Recipes SET name = ?, note = ?, time_changed = ? WHERE id = ? AND user_id = ?;',
-        (recipe.name, recipe.note, now, recipe.id, recipe.user_id),
+        (recipe.name, recipe.note, now, recipe_id, user_id),
     )
-    conn.execute('DELETE FROM Tags WHERE recipe_id = ?', (recipe.id,))
+    conn.execute('DELETE FROM Tags WHERE recipe_id = ?', (recipe_id,))
     for i, tag in enumerate(recipe.tags):
         conn.execute(
             'INSERT INTO Tags(recipe_id, name) VALUES (?, ?);',
-            (recipe.id, tag)
+            (recipe_id, tag)
         )
-    conn.execute('DELETE FROM Images WHERE recipe_id = ?', (recipe.id,))
+    conn.execute('DELETE FROM Images WHERE recipe_id = ?', (recipe_id,))
     for i, image_file_name in enumerate(recipe.image_file_names):
         conn.execute(
             'INSERT INTO Images(recipe_id, sort_by, file_name) VALUES (?, ?, ?);',
-            (recipe.id, i, image_file_name),
+            (recipe_id, i, image_file_name),
         )
-    conn.execute('DELETE FROM IngredientGroups WHERE recipe_id = ?', (recipe.id,))
+    conn.execute('DELETE FROM IngredientGroups WHERE recipe_id = ?', (recipe_id,))
     for i, (group_name, ingredients) in enumerate(recipe.ingredient_groups):
         conn.execute(
             'INSERT INTO IngredientGroups(recipe_id, sort_by, group_name, ingredients) VALUES (?, ?, ?, ?);',
-            (recipe.id, i, group_name, ingredients),
+            (recipe_id, i, group_name, ingredients),
         )
-    conn.execute('DELETE FROM Steps WHERE recipe_id = ?', (recipe.id,))
+    conn.execute('DELETE FROM Steps WHERE recipe_id = ?', (recipe_id,))
     for i, step in enumerate(recipe.steps):
         conn.execute(
             'INSERT INTO Steps(recipe_id, sort_by, text, tip, image_file_name) VALUES (?, ?, ?, ?, ?);',
-            (recipe.id, i, step.text, step.tip, step.image_file_name),
+            (recipe_id, i, step.text, step.tip, step.image_file_name),
         )
     conn.commit()
 
