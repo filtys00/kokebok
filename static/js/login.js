@@ -21,8 +21,7 @@ function login(username, password) {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            // FIXME : Fix default return spot
-            window.location.href = '/';
+            window.location.href = data.redirect;
         } else {
             errorDiv.textContent = data.message;
             errorDiv.style.display = 'block';

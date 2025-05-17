@@ -4,8 +4,21 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="/static/css/default.css">
     <link rel="icon" href="/static/icons/menu_book.svg" type="image/svg+xml">
+    <script src="/static/js/logout.js" defer></script>
     {% block head %}{% endblock %}
 </head>
 <body>
+    <nav>
+        <div id="nav-container">
+            <div><a class="nav-link" href="/">Hjem</a></div>
+            {% if user_id != None %}
+                <div><a class="nav-link" id="logout-url" href="/logout">Logg ut</a></div>
+                <div><a class="nav-link" href="/recipes">Oppskrifter</a></div>
+            {% else %}
+                <div><a class="nav-link" href="/login">Logg inn</a></div>
+                <div><a class="nav-link" href="/register">Registrer</a></div>
+            {% endif %}
+        </div>
+    </nav>
     {% block content %}{% endblock %}
 </html>

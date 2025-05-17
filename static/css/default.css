@@ -15,6 +15,32 @@ body {
     background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
 }
 
+/* # Navigation bar */
+
+#nav-container {
+    margin: 0.5rem;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    border: black 1px solid;
+    border-radius: 0.5rem;
+    height: 3rem;
+}
+
+div > .nav-link {
+    border: black solid 1px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: black;
+    cursor: pointer;
+    font-size: larger;
+    padding: 0.2rem;
+    margin-left: 0.4rem;
+    border-radius: 0.5rem;
+}
+
 /* # Login and register pages */
 
 .error {
