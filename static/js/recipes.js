@@ -43,6 +43,7 @@ Vue.createApp({
         return {
             recipes: [],
             loading_recipe: null,
+            confirm_recipe: null,
             recipe: null,
             pending_recipe: null,
             errors: [],
@@ -100,6 +101,20 @@ Vue.createApp({
                 this.errors.push({ message: 'Klarte ikkje henta liste over oppskriftar', error: e });
                 throw new Error(`Could not get list of recipe`, { cause: e });
             }
+        },
+
+        /**
+         * Ask the user to confirm something.
+         * 
+         * @param {string} question what to confirm
+         * @param {() => Promise<void>} action what to run if they answear yes
+         */
+        open_confirm_dialog(question, action) {
+            this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+            this.confirm_recipe = { question, action: async () => {
+                await action();
+                this.confirm_recipe = null;
+            } };
         },
 
         /** @param {() => Promise<void>} run function to run while showing the loading spinner */
@@ -202,7 +217,15 @@ Vue.createApp({
         },
         /** Stop editing the selected recipe, discarding the changes. */
         recipe_edit_close() {
-            this.pending_recipe = null;
+            // Skip confirmation if recipe has not changed. May have false negatives.
+            if (JSON.stringify(this.recipe) === JSON.stringify(this.pending_recipe)) {
+                this.pending_recipe = null;
+                return;
+            }
+
+            this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
+                this.pending_recipe = null;
+            });
         },
         /** Stop editing the selected recipe, saving the changes. */
         async recipe_edit_save() {
@@ -214,21 +237,23 @@ Vue.createApp({
         },
         /** Delete the selected recipe. */
         async recipe_delete() {
-            await this.while_loading(async () => {
-                await this.delete_recipe(this.recipe.id);
-                const old_recipe_index = this.recipes.findIndex(({ id }) => this.recipe.id === id);
-                let new_recipe_id;
-                if (this.recipes.length === 1) {
-                    new_recipe_id = null;
-                } else if (old_recipe_index === -1) {
-                    new_recipe_id = this.recipes[0].id;
-                } else if (old_recipe_index === this.recipes.length - 1) {
-                    new_recipe_id = this.recipes[old_recipe_index - 1].id;
-                } else {
-                    new_recipe_id = this.recipes[old_recipe_index + 1].id;
-                }
-                await this.select_recipe(new_recipe_id);
-                await this.update_recipes();
+            this.open_confirm_dialog(`Vil du sletta «${this.recipe.name}»?`, async () => {
+                await this.while_loading(async () => {
+                    await this.delete_recipe(this.recipe.id);
+                    const old_recipe_index = this.recipes.findIndex(({ id }) => this.recipe.id === id);
+                    let new_recipe_id;
+                    if (this.recipes.length === 1) {
+                        new_recipe_id = null;
+                    } else if (old_recipe_index === -1) {
+                        new_recipe_id = this.recipes[0].id;
+                    } else if (old_recipe_index === this.recipes.length - 1) {
+                        new_recipe_id = this.recipes[old_recipe_index - 1].id;
+                    } else {
+                        new_recipe_id = this.recipes[old_recipe_index + 1].id;
+                    }
+                    await this.select_recipe(new_recipe_id);
+                    await this.update_recipes();
+                });
             });
         },
         /** Start editing a new recipe. */
@@ -259,5 +284,12 @@ Vue.createApp({
     destroyed() {
         window.removeEventListener('popstate', this.popstate_event_listener);
     },
+})
+.directive('dialog-show', (el, { value, oldValue }) => {
+    if (value && !oldValue) {
+        el.show();
+    } else if (!value && oldValue) {
+        el.close();
+    }
 })
 .mount('#app');

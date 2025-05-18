@@ -23,7 +23,7 @@
     </button>
 </div>
 
-<div id="card" ref="card" :class="{ loading: loading_recipe, editing: pending_recipe }">
+<div id="card" ref="card" :class="{ loading: loading_recipe, editing: pending_recipe, confirming: confirm_recipe }">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
             <input v-model="pending_recipe.name"
@@ -33,7 +33,7 @@
             <button type="submit" title="Lagra">
                 <img src="/static/icons/save.svg">
             </button>
-            <button @click="recipe_edit_close" title="Lukk uten å lagra">
+            <button type="button" @click="recipe_edit_close" title="Lukk uten å lagra">
                 <img src="/static/icons/close.svg">
             </button>
         </div>
@@ -165,6 +165,17 @@
     <div id="spinner">
         <img src="/static/icons/progress_activity.svg">
     </div>
+    <dialog v-dialog-show="confirm_recipe" id="dialog">
+        <div v-if="confirm_recipe">
+            <div>
+                <p>{{confirm_recipe.question}}</p>
+                <span>
+                    <button @click="confirm_recipe.action">Ja</button>
+                    <button @click="confirm_recipe = null">Nei</button>
+                </span>
+            </div>
+        </div>
+    </dialog>
 </div>
 
 <ul id="errors">
