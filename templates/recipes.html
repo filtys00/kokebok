@@ -10,20 +10,25 @@
 <main id="app" v-cloak>
 
 <div id="list">
-    <ol>
+    <ol :class="{ center: !recipes.length }">
         <li v-for="{ id, name } in recipes" :key="id">
             <a :class="{ selected: pending_recipe ? pending_recipe.id === id : recipe && recipe.id === id }"
                :href="`?recipe=${id}`"
                @click.prevent="recipe_open(id)">{{name}}</a>
         </li>
-        <p v-if="!recipes.length" class="empty-label">Ingen oppskrifter</p>
+        <p v-if="!recipes.length">Ingen oppskrifter</p>
     </ol>
     <button @click="recipe_new" title="Lag ny oppskrift">
         <img src="/static/icons/add.svg">
     </button>
 </div>
 
-<div id="card" ref="card" :class="{ loading: loading_recipe, editing: pending_recipe, confirming: confirm_recipe }">
+<div id="card" ref="card" :class="{
+     loading: loading_recipe,
+     editing: pending_recipe,
+     confirming: confirm_recipe,
+     center: !recipe && !pending_recipe,
+}">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
             <input v-model="pending_recipe.name"
@@ -45,7 +50,7 @@
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
             <li v-for="(group, i) in pending_recipe.ingredient_groups"><div>
-                <div>
+                <div class="side-buttons">
                     <button type="button"
                             title="Fjern gruppe"
                             :disabled="pending_recipe.ingredient_groups.length === 1"
@@ -58,7 +63,7 @@
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>
-                <div>
+                <div class="content">
                     <input v-model="group.group_name"
                            placeholder="Gruppenamn"
                            :required="i > 0"
@@ -78,7 +83,7 @@
         <h3>Framgangsmåte:</h3>
         <ol id="steps" :style="{ 'padding-left': `${pending_recipe.steps.length.toString().length + 1}ch` }">
             <li v-for="(step, i) in pending_recipe.steps"><div>
-                <div>
+                <div class="content">
                     <div :data-textarea-value="step.text">
                         <textarea v-model="step.text"
                                 rows="1"
@@ -87,7 +92,7 @@
                                 @blur="step.text = trim(step.text)">
                         </textarea>
                     </div>
-                    <div class="adds">
+                    <div class="content-buttons">
                         <button v-if="step.tip === null" type="button" @click="step.tip = ''">Legg til råd</button>
                         <button v-else                   type="button" @click="step.tip = null">Fjern råd</button>
                     </div>
@@ -100,7 +105,7 @@
                         </textarea>
                     </div>
                 </div>
-                <div>
+                <div class="side-buttons">
                     <button type="button"
                             title="Fjern steg"
                             :disabled="pending_recipe.steps.length === 1"
@@ -162,17 +167,17 @@
         <p class="empty-label">Ingen oppskrift er vald</p>
     </template>
 
-    <div id="spinner">
+    <div id="spinner" class="center">
         <img src="/static/icons/progress_activity.svg">
     </div>
     <dialog v-dialog-show="confirm_recipe" id="dialog">
-        <div v-if="confirm_recipe">
-            <div>
+        <div v-if="confirm_recipe" class="center">
+            <div id="dialog-center">
                 <p>{{confirm_recipe.question}}</p>
-                <span>
+                <div class="buttons">
                     <button @click="confirm_recipe.action">Ja</button>
                     <button @click="confirm_recipe = null">Nei</button>
-                </span>
+                </div>
             </div>
         </div>
     </dialog>

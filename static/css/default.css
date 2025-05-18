@@ -15,6 +15,29 @@ body {
     background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
 }
 
+p, h2, h3, h4 {
+    margin: 0;
+}
+ol, ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+button {
+    border: none;
+    padding: 0;
+    background: none;
+}
+input:not([type]) {
+    border: none;
+    background: none;
+}
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 /* # Navigation bar */
 
 #nav-container {
@@ -64,7 +87,6 @@ div > .nav-link {
 
 #app {
     display: flex;
-    flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 1rem;
@@ -81,21 +103,12 @@ div > .nav-link {
     background-color: white;
 }
 
-.empty-label {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 #card .empty-label {
     font-size: 2rem;
 }
 
 
-/* List */
+/* ## List */
 
 #list {
     display: flex;
@@ -106,10 +119,7 @@ div > .nav-link {
     font-size: 1.2rem;
 }
 #list ol {
-    margin: 0;
-    padding: 0;
     height: 100%;
-    list-style-type: none;
 }
 #list a {
     display: block;
@@ -127,12 +137,8 @@ div > .nav-link {
     background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
 }
 #list button {
-    border: none;
+    padding-top: 0.2rem;
     background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0.2rem 0 0 0;
-    height: fit-content;
 
     img {
         height: 2.4rem;
@@ -142,7 +148,28 @@ div > .nav-link {
     background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
 }
 
-/* Card */
+/* ## Card */
+
+#card {
+    position: relative;
+    box-sizing: border-box;
+    width: 65ch; /* Recommended line width is about 60-70 characters. */
+    padding: 1rem;
+    font-size: 1.1rem;
+}
+#card:not(.editing)  > :not(ol, :first-child),
+#card.editing > form > :not(ol, :first-child) {
+    margin-top: 1rem;
+}
+#card h3 {
+    width: fit-content;
+    border-bottom: 1px solid var(--primary-color-1);
+}
+#card ol {
+    margin-top: 0.5rem;
+}
+
+/* Dynamically sized textareas */
 
 /* Trick from https://css-tricks.com/the-cleanest-trick-for-autogrowing-textareas */
 [data-textarea-value] {
@@ -166,18 +193,10 @@ div > .nav-link {
     border: none;
 }
 
-#card {
-    position: relative;
-    box-sizing: border-box;
-    width: 65ch; /* Recommended line width is about 60-70 characters. */
-    padding: 1rem;
-    font-size: 1.1rem;
-}
+/* Header */
 
-#card.editing #header,
-#card:not(.editing) h2 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
+#card:not(.editing) h2,
+#card.editing #header {
     padding-bottom: 0.5rem;
     border-bottom: 1.5px solid var(--primary-color-1);
     font-size: 2rem;
@@ -185,58 +204,44 @@ div > .nav-link {
 }
 #card.editing #header {
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 0.5rem;
 
     input {
-        font-size: inherit;
-        text-align: inherit;
+        padding-top: 0;
+        padding-bottom: 0;
         width: 100%;
+        font-size: inherit;
         font-weight: bold;
-        border: none;
-        background-color: transparent;
+        text-align: inherit;
     }
     button {
-        border: none;
         border-radius: 0.3rem;
-        background-color: transparent;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+        aspect-ratio: 1 / 1;
     }
     button:hover {
         background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
     }
     img {
-        width: 2rem;
-        height: 2rem;
-        padding: 0.3rem
+        width: 1.8rem;
+        height: 1.8rem;
+        padding: 0.2rem
     }
 }
 
+/* Metadata, note and images */
+
 #metadata {
     display: flex;
-    flex-direction: row;
-    margin: 1rem 0;
 
-    > div {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
+    div {
         margin-right: auto;
     }
-    p {
-        margin: 0;
+    p:last-child {
+        margin-top: 0.5rem;
     }
     button {
-        border: none;
         border-radius: 0.3rem;
-        background-color: transparent;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        height: fit-content;
     }
     button:hover {
         background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
@@ -248,65 +253,34 @@ div > .nav-link {
     }
 }
 
-#card:not(.editing) :is(#images, #steps) img {
-    height: 20ch;
-    border-radius: 0.5rem;
-}
-
-#card.editing #note > textarea,
-#card.editing #note::after,
-#card.editing .tip > textarea,
-#card.editing .tip::after,
+#card.editing #note > textarea, #card.editing #note::after,
+#card.editing .tip > textarea,  #card.editing .tip::after,
 #card:not(.editing) :is(#note, .tip) {
     padding: 0.5rem;
     border-radius: 0.5rem;
     white-space: pre-wrap;
     background-color: color-mix(in srgb, var(--primary-color-1) 12%, transparent);
 }
-#card #note {
-    margin: 1rem 0;
+
+#card:not(.editing) :is(#images, #steps) img {
+    height: 20ch;
+    border-radius: 0.5rem;
 }
 
-#card h3 {
-    width: fit-content;
-    margin-bottom: 0.5rem;
-    border-bottom: 1px solid var(--primary-color-1);
+/* Ingredients and steps */
+
+#card.editing li > div {
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.3rem;
 }
+#card.editing .side-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
-#card #ingredients {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-
-    li > div {
-        display: flex;
-        flex-direction: row;
-        gap: 0.3rem;
-    }
-    li > div > :first-child {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    li > div > :last-child > input {
-        box-sizing: border-box;
-        width: 100%;
-    }
-    li > div > :last-child > div {
-        width: 30ch;
-    }
-    li > div > :last-child > input,
-    li > div > :last-child > div > textarea,
-    li > div > :last-child > div::after {
-        padding-left: 0.1rem;
-    }
     button {
-        border: none;
         border-radius: 50%;
-        background-color: transparent;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
     }
     button[disabled] {
         opacity: 0.5;
@@ -319,21 +293,34 @@ div > .nav-link {
         height: 1.4rem;
         padding: 0.3rem
     }
-    h4, li > div {
+}
+
+#card #ingredients {
+    h4 {
         margin-top: 0.5rem;
-        margin-bottom: 0;
+    }
+    [data-textarea-value] {
+        width: 30ch;
     }
     input {
+        box-sizing: border-box;
+        padding-left: 0.2rem;
         margin-bottom: 1px;
-        border: none;
+        width: 100%;
         font-weight: bold;
-        background-color: transparent;
     }
 }
 
-#card:not(.editing) #steps {
-    margin: 0;
+#card #steps {
+    list-style-type: decimal;
 
+    li:not(:last-child) {
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--primary-color-5) 20%, transparent);
+    }
+}
+#card:not(.editing) #steps {
     img, .tip {
         display: block;
         margin-top: 0.5rem;
@@ -348,69 +335,24 @@ div > .nav-link {
         text-align: center;
     }
 }
-#card.editing #steps {
-    margin: 0;
+#card.editing #steps .content {
+    flex-grow: 1;
+}
+#card.editing #steps .content-buttons {
+    margin: 0.3rem 0;
+    display: flex;
+    justify-content: center;
 
-    .adds {
-        margin: 0.3rem 0;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-    }
-    .adds button {
-        box-sizing: border-box;
-        margin: 0;
+    button {
         padding: 0.3rem;
-        border: none;
         border-radius: 0.3rem;
 
         text-align: center;
         font-weight: bold;
-        background-color: transparent;
     }
-    .adds button:hover {
+    button:hover {
         background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
     }
-}
-#card.editing #steps {
-    li > div {
-        display: flex;
-        flex-direction: row;
-        gap: 0.3rem;
-    }
-    li > div > :first-child {
-        width: 100%;
-    }
-    li > div > :last-child {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-    button {
-        border: none;
-        border-radius: 50%;
-        background-color: transparent;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-    button[disabled] {
-        opacity: 0.5;
-    }
-    button:not([disabled]):hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
-    }
-    img {
-        width: 1.4rem;
-        height: 1.4rem;
-        padding: 0.3rem
-    }
-}
-
-#card #steps li:not(:last-child) {
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--primary-color-5) 20%, transparent);
 }
 
 /* Loading spinner and confirm dialog */
@@ -432,35 +374,29 @@ div > .nav-link {
 
     background-color: color-mix(in srgb, var(--primary-color-5) 10%, transparent);
 }
-#card #spinner, #card #dialog > div {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
 #card #dialog {
     margin: 0;
     padding: 0;
     border: none;
+
+    .center {
+        height: 100%;
+    }
 }
-#card #dialog > div {
-    height: 100%;
-}
-#card #dialog > div > div {
-    background-color: white;
+#card #dialog-center {
     border-radius: 0.5rem;
     overflow: hidden;
+    background-color: white;
 
     p {
         margin: 0.7rem;
         font-size: 1.5rem;
     }
-    span {
+    .buttons {
         display: flex;
     }
     button {
         flex-grow: 1;
-        border: none;
-        background-color: transparent;
         padding: 0.5rem;
         font-size: 1.2rem;
     }
@@ -521,9 +457,7 @@ div > .nav-link {
         display: flex;
         justify-content: center;
         align-items: center;
-        border: none;
         padding: 0.2rem;
-        background-color: transparent;
     }
     button img {
         filter: invert(1);
