@@ -107,8 +107,8 @@ div > .nav-link {
 }
 #list ol {
     margin: 0;
-    margin-bottom: auto;
     padding: 0;
+    height: 100%;
     list-style-type: none;
 }
 #list a {
