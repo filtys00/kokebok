@@ -24,27 +24,25 @@ class NewRecipe(NamedTuple):
     class DeserializeError(RuntimeError): pass
 
     @classmethod
-    def from_any(cls, object_any: Any) -> Self:
-        """Deserialize 'object_any' into 'NewRecipe', raising 'NewRecipe.DeserializeError' if it is invalid."""
-
-        if type(object_any) is not dict: raise cls.DeserializeError(f"Invalid value '{object_any}'")
-        object: dict[str, Any] = object_any
+    def from_any(cls, object: Any) -> Self:
+        """Deserialize 'object' into 'NewRecipe', raising 'NewRecipe.DeserializeError' if it is invalid."""
 
         T = TypeVar('T')
-        def get(o: dict[str, Any], key: str, is_type: Callable[[Any], TypeGuard[T]]) -> T:
+        def get(o: Any, key: str, is_type: Callable[[Any], TypeGuard[T]]) -> T:
+            if not isinstance(o, dict): raise cls.DeserializeError(f"Invalid value '{o}'")
             if key not in o: raise cls.DeserializeError(f"Missing key '{key}'")
-            value = o[key]
+            value = o[key] # type: ignore
             if not is_type(value): raise cls.DeserializeError(f"Invalid value '{value}' at '{key}'")
             return value
 
-        def is_str(o: Any) -> TypeGuard[str]: return type(o) is str and len(o.strip()) > 0
+        def is_str(o: Any) -> TypeGuard[str]: return isinstance(o, str) and len(o.strip()) > 0
         def is_str_or_none(o: Any) -> TypeGuard[str|None]: return is_str(o) or o is None
-        def is_list(o: Any) -> TypeGuard[list[Any]]: return type(o) is list
+        def is_list(o: Any) -> TypeGuard[list[Any]]: return isinstance(o, list)
         def is_str_list(o: Any) -> TypeGuard[list[str]]: return is_list(o) and all(map(is_str, o))
 
-        def get_list(o: dict[str, Any], key: str, mapping: Callable[[Any, int], T]) -> list[T]:
+        def get_list(o: Any, key: str, mapping: Callable[[Any, int], T]) -> list[T]:
             values = get(o, key, is_list)
-            return [mapping(o, i) for i, o in enumerate(values)]
+            return [mapping(value, i) for i, value in enumerate(values)]
 
         def map_ingredient_group(o: Any, i: int) -> IngredientGroup:
             return IngredientGroup(

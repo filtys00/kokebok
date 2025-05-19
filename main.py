@@ -15,7 +15,7 @@ app.permanent_session_lifetime = datetime.timedelta(days=30)
 app.secret_key = os.getenv('SECRET_KEY')
 
 # Injects the userID into the templates (to remove login button when logged in (opposite of logout))
-def render_template_with_username(template_name, **kwargs):
+def render_template_with_username(template_name: str, **kwargs: Any):
     if 'user_id' in session:
         kwargs['user_id'] = session.get('user_id')
     else:
