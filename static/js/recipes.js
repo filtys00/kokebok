@@ -42,6 +42,7 @@ Vue.createApp({
     data() {
         return {
             recipes: [],
+            tags: [],
             loading_recipe: null,
             confirm_recipe: null,
             recipe: null,
@@ -100,6 +101,18 @@ Vue.createApp({
             } catch (e) {
                 this.errors.push({ message: 'Klarte ikkje henta liste over oppskriftar', error: e });
                 throw new Error(`Could not get list of recipe`, { cause: e });
+            }
+        },
+        /** Update the list of tags previously used by the user. */
+        async update_tags() {
+            try {
+                const response = await fetch('/api/tags');
+                /** @type {string[]} */
+                const tags = await response.json();
+                this.tags = tags;
+            } catch (e) {
+                this.errors.push({ message: 'Klarte ikkje henta liste over etikettar', error: e });
+                throw new Error(`Could not get list of tags`, { cause: e });
             }
         },
 
@@ -233,6 +246,7 @@ Vue.createApp({
                 const recipe_id = await this.upload_pending_recipe();
                 await this.update_recipes();
                 await this.select_recipe(recipe_id);
+                await this.update_tags();
             });
         },
         /** Delete the selected recipe. */
@@ -253,6 +267,7 @@ Vue.createApp({
                     }
                     await this.select_recipe(new_recipe_id);
                     await this.update_recipes();
+                    await this.update_tags();
                 });
             });
         },
@@ -271,6 +286,7 @@ Vue.createApp({
     },
     async created() {
         await this.update_recipes();
+        await this.update_tags();
 
         const params = new URLSearchParams(window.location.search);
         if (params.has('recipe')) {

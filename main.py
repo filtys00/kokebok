@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 
-from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_user_id, has_recipe, update_recipe
+from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_tags, get_user_id, has_recipe, update_recipe
 from parser import register
 
 
@@ -140,6 +140,16 @@ def api_recipes():
     recipe_names = list(map(recipe_name_to_dict, recipe_names))
 
     return jsonify(recipe_names)
+
+@app.route('/api/tags', methods=['GET'])
+def api_tags():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+
+    tags = get_tags(g.conn, user_id)
+
+    return jsonify(tags)
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -231,14 +231,15 @@ div > .nav-link {
 
 /* Metadata, note and images */
 
-#metadata {
+#card #metadata {
     display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
 
-    div {
-        margin-right: auto;
-    }
-    p:last-child {
-        margin-top: 0.5rem;
+    .info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
     }
     button {
         border-radius: 0.3rem;
@@ -250,6 +251,45 @@ div > .nav-link {
         width: 1.4rem;
         height: 1.4rem;
         padding: 0.3rem
+    }
+}
+#card #tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    font-size: 1rem;
+
+    li {
+        border-radius: 2rem; 
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    input {
+        flex-grow: 1;
+        padding: 0.2rem;
+    }
+}
+#card:not(.editing) #tags li {
+    padding: 0.1rem 0.6rem;
+}
+#card.editing #tags li {
+    display: flex;
+    align-items: center;
+
+    span {
+        padding: 0.1rem 0.1rem 0.1rem 0.6rem;
+    }
+    button {
+        box-sizing: content-box;
+        padding: 0.1rem;
+        border-radius: 50%;
+        height: 1lh;
+        font-size: inherit;
+    }
+    button:hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        height: 100%;
     }
 }
 

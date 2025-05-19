@@ -43,6 +43,33 @@
             </button>
         </div>
 
+        <ul id="tags">
+            <li v-for="([i, tag]) in Array.from(pending_recipe.tags.entries()).toSorted((a, b) => a[1].localeCompare(b[1], 'nn'))">
+                <span>{{tag}}</span>
+                <button type="button" title="Fjern etikett" @click="pending_recipe.tags.splice(i, 1)">
+                    <img src="/static/icons/close.svg">
+                </button>
+            </li>
+            <input list="all-tags" form placeholder="Ny etikett"
+                   @blur="e => {
+                       const value = trim(e.target.value);
+                       if (value && !pending_recipe.tags.includes(value)) { pending_recipe.tags.push(value); }
+                       e.target.value = '';
+                   }"
+                   @keypress.enter="e => {
+                       if (e.target.value === '') {
+                           recipe_edit_save();
+                           return;
+                       }
+                       const value = trim(e.target.value);
+                       if (value && !pending_recipe.tags.includes(value)) { pending_recipe.tags.push(value); }
+                       e.target.value = '';
+                   }">
+            <datalist id="all-tags">
+                <option v-for="tag in tags.filter(tag => !pending_recipe.tags.includes(tag))" :value="tag"></option>
+            </datalist>
+        </ul>
+
         <div id="note" :data-textarea-value="pending_recipe.note ?? ''">
             <textarea rows="1" placeholder="Notat" v-model="pending_recipe.note"></textarea>
         </div>
@@ -125,16 +152,21 @@
         <h2>{{recipe.name}}</h2>
 
         <div id="metadata">
-            <div>
+            <div class="info">
+                <ul id="tags">
+                    <li v-for="tag in recipe.tags.toSorted((a, b) => a.localeCompare(b, 'nn'))">{{tag}}</li>
+                </ul>
                 <p>Laga den {{format_time(recipe.time_created)}}</p>
                 <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>
             </div>
-            <button @click="recipe_delete" title="Slett oppskrift">
-                <img src="/static/icons/delete.svg">
-            </button>
-            <button @click="recipe_edit_open" title="Rediger oppskrift">
-                <img src="/static/icons/edit.svg">
-            </button>
+            <div class="buttons">
+                <button @click="recipe_delete" title="Slett oppskrift">
+                    <img src="/static/icons/delete.svg">
+                </button>
+                <button @click="recipe_edit_open" title="Rediger oppskrift">
+                    <img src="/static/icons/edit.svg">
+                </button>
+            </div>
         </div>
 
         <p v-if="recipe.note" id="note">{{recipe.note}}</p>

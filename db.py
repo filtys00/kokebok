@@ -127,6 +127,17 @@ def get_recipe_names(conn: Connection, user_id: int) -> list[RecipeName]:
     recipe_names = map(lambda row: RecipeName(int(row[0]), row[1]), rows)
     return list(recipe_names)
 
+def get_tags(conn: Connection, user_id: int) -> list[str]:
+    """Returns a list of all the different tags used on the recipes owned by `user_id`."""
+
+    rows = conn.execute(
+        'SELECT DISTINCT Tags.name FROM Tags JOIN Recipes on Tags.recipe_id = Recipes.id WHERE user_id = ?;',
+        (user_id,)
+    ).fetchall()
+    tags = map(lambda row: row[0], rows)
+
+    return list(tags)
+
 def has_recipe(conn: Connection, recipe_id: int, user_id: int) -> bool:
     """Checks weather the recipe with id `recipe_id` exists and is owned by `user_id`."""
 
