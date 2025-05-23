@@ -25,7 +25,11 @@ def render_template_with_username(template_name: str, **kwargs: Any):
 
 @app.before_request
 def before_request():
-    g.conn = create_db_connection()
+    if not hasattr(g, 'conn'):
+        g.conn = create_db_connection()
+
+
+    
 
 @app.route('/', methods=['GET'])
 def routeIndex():
