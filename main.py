@@ -6,8 +6,8 @@ from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 
-from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_tags, get_user_id, has_recipe, update_recipe
-from parser import register, delete_user, delete_user_recipes
+from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
+from parser import register, delete_user
 
 
 app = Flask(__name__)
@@ -171,7 +171,7 @@ def api_user_delete():
     if response[1] == 200:
         session.pop('user_id', None)
         session.pop('username', None)
-        delete_user_recipes(g.conn, user_id)
+        delete_all_user_recipes(g.conn, user_id)
         return response
     else:
         return response

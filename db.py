@@ -287,3 +287,16 @@ def get_user_id(conn: Connection, username: str, password: str) -> int|None:
         return user_id
 
     return None
+
+def delete_all_user_recipes(conn: Connection, user_id: int):
+    recipe_ids = conn.execute(
+        'SELECT id FROM Recipes WHERE user_id = ?;',
+        (str(user_id))).fetchall()
+    conn.commit()
+    print(recipe_ids)
+    for recipe_id in recipe_ids:
+        delete_recipe(conn, recipe_id[0], user_id)
+    
+    #conn.execute('DELETE FROM Recipes WHERE user_id = ?;', (str(user_id)))
+    #conn.commit()
+    
