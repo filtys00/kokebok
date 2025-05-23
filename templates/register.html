@@ -11,24 +11,24 @@
     <div>
         <form id="register-form">
             <div>
-                <label for="username">Username</label>
-                <input type="text" name="username" id="username">
+                <label for="username">Brukernamn</label>
+                <input type="text" name="username" id="username" required>
             </div>
             <div>
-                <label for="password">Password</label>
-                <input type="password" name="password" id="password">
+                <label for="password">Passord</label>
+                <input type="password" name="password" id="password" onchange="validatePassword(this.value)" required>
             </div>
             <div>
-                <label for="confirm-password">Confirm Password</label>
-                <input type="password" name="confirm-password" id="confirm-password">
+                <label for="confirm-password">Bekreft passord</label>
+                <input type="password" name="confirm-password" id="confirm-password" required>
             </div>
             <div id="password-requirements">
-                Password must:
+                Passord må:
                 <ul>
-                    <li>Be at least 8 characters long</li>
-                    <li>Contain at least one number</li>
-                    <li>Contain at least one lowercase letter</li>
-                    <li>Contain at least one uppercase letter</li>
+                    <li>Vera minst 8 tegn langt</li>
+                    <li>Minst innehalda eit tal</li>
+                    <li>Minst innehalda ein liten bokstav</li>
+                    <li>Minst innehalda ein stor bokstav</li>
                 </ul>
             </div>
             <div>
