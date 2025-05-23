@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Profil</title>
+    <script src="/static/js/profile.js" defer></script>
+{% endblock %}
+
+{% block content %}
+    <main>
+        <div id="profile">
+            <h1>Profil</h1>
+            <p>Brukernavn: {{ username }}</p>
+        </div>
+        <div id="actions">
+            <form id="delete-user-form">
+                <input id="user-id" type="hidden" value="{{ user_id }}">
+                <input type="submit" value="Slett bruker">
+            </form>
+        </div>
+    </main>
+{% endblock %}

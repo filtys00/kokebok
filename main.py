@@ -7,7 +7,7 @@ load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
 
 from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_tags, get_user_id, has_recipe, update_recipe
-from parser import register
+from parser import register, delete_user, delete_user_recipes
 
 
 app = Flask(__name__)
@@ -18,6 +18,7 @@ app.secret_key = os.getenv('SECRET_KEY')
 def render_template_with_username(template_name: str, **kwargs: Any):
     if 'user_id' in session:
         kwargs['user_id'] = session.get('user_id')
+        kwargs['username'] = session.get('username')
     else:
         kwargs['user_id'] = None
     return render_template(template_name, **kwargs)
@@ -28,7 +29,6 @@ def before_request():
 
 @app.route('/', methods=['GET'])
 def routeIndex():
-    print(session.get('username'))
     return render_template_with_username('index.html')
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -47,6 +47,7 @@ def routeLogin():
             return jsonify(success=False, message='Invalid username or password'), 200
         else:
             session['user_id'] = user_id
+            session['username'] = username
             return jsonify(success=True, redirect=url_for('route_recipes')), 200
 
 @app.route('/logout', methods=['POST'])
@@ -66,6 +67,12 @@ def routeRegister():
         response = register(g.conn, username, password)
         
         return response
+
+@app.route('/profile', methods=['GET'])
+def routeProfile():
+    if not 'user_id' in session:
+        return redirect(url_for('routeLogin'))
+    return render_template_with_username('profile.html')
 
 @app.route('/recipes', methods=['GET'])
 def route_recipes():
@@ -150,6 +157,20 @@ def api_tags():
     tags = get_tags(g.conn, user_id)
 
     return jsonify(tags)
+
+@app.route('/api/user/delete', methods=['DELETE'])
+def api_user_delete():
+    if not 'user_id' in session:
+        return jsonify(success=False, message="Not logged in"), 401
+    user_id = session['user_id']
+    response = delete_user(g.conn, user_id)
+    if response[1] == 200:
+        session.pop('user_id', None)
+        session.pop('username', None)
+        delete_user_recipes(g.conn, user_id)
+        return response
+    else:
+        return response
 
 if __name__ == "__main__":
     app.run(debug=True)

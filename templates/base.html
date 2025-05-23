@@ -10,10 +10,11 @@
 <body>
     <nav>
         <div id="nav-container">
-            <div><a class="nav-link" href="/">Hjem</a></div>
+            <div><a class="nav-link" href="/">Heim</a></div>
             {% if user_id != None %}
                 <div><a class="nav-link" id="logout-url" href="/logout">Logg ut</a></div>
                 <div><a class="nav-link" href="/recipes">Oppskrifter</a></div>
+                <div id="profile-modal"><a class="nav-link" href="/profile">Profil</a></div>
             {% else %}
                 <div><a class="nav-link" href="/login">Logg inn</a></div>
                 <div><a class="nav-link" href="/register">Registrer</a></div>
