@@ -20,10 +20,6 @@ def delete_user(conn: Connection, user_id: int) -> tuple[Response, int]:
         return jsonify(success=True), 200
     except IntegrityError:
         return jsonify(success=False, message="User id doesn't match current user"), 404
-    
-def delete_user_recipes(conn: Connection,user_id: int):
-    conn.execute('DELETE FROM Recipes WHERE user_id = ?;', (str(user_id)))
-    conn.commit()
 
 def check_valid_password(password: str) -> bool:
     if len(password) < 8:

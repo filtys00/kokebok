@@ -2,7 +2,7 @@ from time import time
 from typing import Any, Callable, NamedTuple, Self, TypeGuard, TypeVar
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlite3 import Connection, connect
-from os import getenv
+from os import getenv, listdir, path, remove
 
 class IngredientGroup(NamedTuple):
     group_name: str|None
@@ -293,10 +293,11 @@ def delete_all_user_recipes(conn: Connection, user_id: int):
         'SELECT id FROM Recipes WHERE user_id = ?;',
         (str(user_id))).fetchall()
     conn.commit()
-    print(recipe_ids)
     for recipe_id in recipe_ids:
         delete_recipe(conn, recipe_id[0], user_id)
     
-    #conn.execute('DELETE FROM Recipes WHERE user_id = ?;', (str(user_id)))
-    #conn.commit()
+    for file_name in listdir('user_images'):
+        if file_name.startswith(f'u{user_id}_'):
+            remove(path.join('user_images', file_name))
+    
     
