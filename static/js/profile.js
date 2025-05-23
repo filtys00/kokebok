@@ -1,5 +1,4 @@
 const deletionForm = document.getElementById('delete-user-form');
-const user_id = document.getElementById('user-id').value;
 
 deletionForm.addEventListener('submit', async (event) => {
     event.preventDefault();

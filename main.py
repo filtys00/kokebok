@@ -4,10 +4,10 @@ from typing import Any
 
 from dotenv import load_dotenv
 load_dotenv()
-from flask import Flask, g, request, session, jsonify, redirect, render_template, send_from_directory, url_for
+from flask import Flask, g, request, session, jsonify, redirect, render_template, send_file, send_from_directory, url_for
 
 from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
-from parser import register, delete_user
+from parser import register, delete_user, get_user_data
 
 
 app = Flask(__name__)
@@ -175,6 +175,14 @@ def api_user_delete():
         return response
     else:
         return response
+
+@app.route('/api/user/data', methods=['GET'])
+def api_user_data():
+    if not 'user_id' in session:
+        return jsonify(success=False, message="Not logged in"), 401
+    user_id = session['user_id']
+    file = get_user_data(g.conn, user_id)
+    return send_file(file, download_name=f"{session['username']}.zip", as_attachment=True)
 
 if __name__ == "__main__":
     app.run(debug=True)

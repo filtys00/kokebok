@@ -10,11 +10,11 @@
             <h1>Profil</h1>
             <p>Brukernavn: {{ username }}</p>
         </div>
-        <div id="actions">
+        <div>
             <form id="delete-user-form">
-                <input id="user-id" type="hidden" value="{{ user_id }}">
                 <input type="submit" value="Slett bruker">
             </form>
         </div>
+        <a href="/api/user/data">Hent brukerdata</a>
     </main>
 {% endblock %}
