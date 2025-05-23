@@ -7,7 +7,7 @@
 
 Me vil laga ei kokebok kor du kan laga ein brukar, som kan se, laga, redigera og sletta matoppskrifter.
 
-Kokeboka skal ha la deg:
+Kokeboka skal la deg:
 - Laga og sletta ein brukar
 - Logga inn og ut av ein brukar
 - Laga, redigera og sletta ei oppskrift\
