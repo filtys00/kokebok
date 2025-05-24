@@ -1,8 +1,13 @@
+import os
+from uuid import uuid4 as uuid
 from time import time
-from typing import Any, Callable, NamedTuple, Self, TypeGuard, TypeVar
-from werkzeug.security import generate_password_hash, check_password_hash
+from typing import Any, Callable, NamedTuple, Self, TypeGuard, TypeVar, cast
+
+import filetype # type: ignore
 from sqlite3 import Connection, connect
-from os import getenv, listdir, path, remove
+from werkzeug.datastructures import FileStorage, ImmutableMultiDict
+from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 
 class IngredientGroup(NamedTuple):
     group_name: str|None
@@ -65,6 +70,51 @@ class NewRecipe(NamedTuple):
             steps = get_list(object, 'steps', map_step),
         )
 
+    class MissingImageError(RuntimeError): pass
+
+    def ensure_image_file_names(self, user_id: int, request_files: ImmutableMultiDict[str, FileStorage]) -> Self:
+        """
+        Returns a `NewRecipe` where all image files are saved in `user_images`,
+        filling in any missing image files from `request_files`.
+        """
+
+        files = cast(dict[str, FileStorage|None], request_files.to_dict())
+
+        def ensure_image_file_name(image_file_name: str) -> str:
+            key = f'newimage_{image_file_name}'
+            if key in files:
+                file_storage = files.get(key)
+                if file_storage == None:
+                    raise self.MissingImageError(f"Image '{image_file_name}' has already been consumed")
+                files[key] = None
+
+                try:
+                    new_image_file_name = save_image_file(file_storage, user_id)
+                except ValueError as e:
+                    raise self.MissingImageError(e)
+
+                return new_image_file_name
+            else:
+                if not has_image_file(image_file_name, user_id):
+                    raise self.MissingImageError(f"Missing image '{image_file_name}'")
+                return image_file_name
+
+        def ensure_step(step: Step) -> Step:
+            return Step(
+                text = step.text,
+                tip = step.tip,
+                image_file_name = ensure_image_file_name(step.image_file_name) if step.image_file_name else None,
+            )
+
+        return self.__class__(
+            name = self.name,
+            note = self.note,
+            tags = self.tags,
+            image_file_names = list(map(ensure_image_file_name, self.image_file_names)),
+            ingredient_groups = self.ingredient_groups,
+            steps = list(map(ensure_step, self.steps)),
+        )
+
 class Recipe(NamedTuple):
     id: int
     user_id: int
@@ -111,7 +161,7 @@ def create_db_connection() -> Connection:
     return connect(database_path)
 
 def hash_password(password: str) -> str:
-    pepper = getenv('PEPPER')
+    pepper = os.getenv('PEPPER')
     if not pepper:
         raise Exception('PEPPER environment variable is not set')
     password_hash = generate_password_hash(password+pepper)
@@ -273,7 +323,7 @@ def delete_recipe(conn: Connection, recipe_id: int, user_id: int) -> None:
 def get_user_id(conn: Connection, username: str, password: str) -> int|None:
     """Returns the id of the user with `username` and `password`, if it exists."""
 
-    pepper = getenv('PEPPER')
+    pepper = os.getenv('PEPPER')
     if not pepper:
         raise Exception('PEPPER environment variable is not set')
 
@@ -296,8 +346,45 @@ def delete_all_user_recipes(conn: Connection, user_id: int):
     for recipe_id in recipe_ids:
         delete_recipe(conn, recipe_id[0], user_id)
     
-    for file_name in listdir('user_images'):
+    for file_name in os.listdir('user_images'):
         if file_name.startswith(f'u{user_id}_'):
-            remove(path.join('user_images', file_name))
-    
-    
+            os.remove(os.path.join('user_images', file_name))
+
+def save_image_file(file_storage: FileStorage, user_id: int) -> str:
+    """
+    Save `file_storage` in the `user_images` folder, and return the new file name.\n
+    Raises `ValueError` if `file_storage` is not an image.
+    """
+
+    base_name = secure_filename(file_storage.filename) if file_storage.filename else str(uuid())
+    base_name = base_name.rsplit('.', maxsplit = 1)[0].strip()
+
+    kind = filetype.image_match(file_storage.stream) # type: ignore
+    if kind == None:
+        raise ValueError('File is not a supported image')
+
+    file_name = None
+    for i in range(0, 20):
+        if i == 0:
+            file_name = f'{base_name}.{kind.EXTENSION}'
+        elif i < 10:
+            file_name = f'{base_name}_{i}.{kind.EXTENSION}'
+        else:
+            file_name = f'{str(uuid())}.{kind.EXTENSION}'
+        try:
+            with open(os.path.join('./user_images', f'u{user_id}_{file_name}'), mode = 'xb') as file:
+                file_storage.save(file)
+            break
+        except FileExistsError:
+            file_name = None
+            continue
+
+    if file_name == None: # Give up after 10 uuid attempts
+        raise RuntimeError('Could not decide new image file name')
+
+    return file_name
+
+def has_image_file(file_name: str, user_id: int) -> bool:
+    """Returns weather `file_name` exists in the `user_images` folder."""
+
+    return os.path.exists(os.path.join('./user_images', f'u{user_id}_{file_name}'))

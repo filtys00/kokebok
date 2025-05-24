@@ -1,4 +1,5 @@
 import datetime
+import json
 import os
 from typing import Any
 
@@ -106,27 +107,49 @@ def api_recipe_update(id: int):
     if not 'user_id' in session:
         return 'Not logged in', 401
     user_id = session['user_id']
+
     if not has_recipe(g.conn, id, user_id):
         return 'Recipe not found', 404
-    content: Any = request.get_json()
+    recipe = request.form.get('recipe', type = str)
+    if recipe == None:
+        return 'No recipe', 400
     try:
-        recipe = NewRecipe.from_any(content)
+        recipe = json.loads(recipe)
+        recipe = NewRecipe.from_any(recipe)
+        recipe = recipe.ensure_image_file_names(user_id, request.files)
+    except json.JSONDecodeError as e:
+        return f'Invalid recipe: {e}', 400
     except NewRecipe.DeserializeError as e:
         return f'Invalid recipe: {e}', 400
+    except NewRecipe.MissingImageError as e:
+        return f'Invalid recipe: {e}', 400
+
     update_recipe(g.conn, id, user_id, recipe)
+
     return '', 204
 
 @app.route('/api/recipe/new', methods=['POST'])
 def api_recipe_new():
     if not 'user_id' in session:
         return 'Not logged in', 401
-    content: Any = request.get_json()
+    user_id = session['user_id']
+
+    recipe = request.form.get('recipe', type = str)
+    if recipe == None:
+        return 'No recipe', 400
     try:
-        new_recipe = NewRecipe.from_any(content)
+        recipe = json.loads(recipe)
+        recipe = NewRecipe.from_any(recipe)
+        recipe = recipe.ensure_image_file_names(user_id, request.files)
+    except json.JSONDecodeError as e:
+        return f'Invalid recipe: {e}', 400
     except NewRecipe.DeserializeError as e:
         return f'Invalid recipe: {e}', 400
-    user_id = session['user_id']
-    recipe_id = add_recipe(g.conn, user_id, new_recipe)
+    except NewRecipe.MissingImageError as e:
+        return f'Invalid recipe: {e}', 400
+
+    recipe_id = add_recipe(g.conn, user_id, recipe)
+
     return str(recipe_id), 200
 
 @app.route('/api/recipe/<int:id>', methods=['DELETE'])

@@ -171,14 +171,16 @@ Vue.createApp({
          */
         async upload_pending_recipe() {
             try {
+                const form_data = new FormData();
                 if (this.pending_recipe.note === '') { this.pending_recipe.note = null; }
                 for (const group of this.pending_recipe.ingredient_groups) {
                     if (group.group_name === '') { group.group_name = null }
                 }
+                form_data.set('recipe', JSON.stringify(this.pending_recipe));
+
                 const recipe_response = await fetch('/api/recipe/' + (this.pending_recipe.id ?? 'new'), {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(this.pending_recipe),
+                    body: form_data,
                 });
                 if (!recipe_response.ok) {
                     throw new Error(`HTTP response is not OK`);
