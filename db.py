@@ -232,6 +232,20 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
         time_changed = recipe_row[3],
     )
 
+def get_image_file_names(conn: Connection, recipe_id: int) -> list[str]:
+    """Returns a list of all the image file names under `recipe_id`."""
+
+    rows = conn.execute(
+        '''
+        SELECT file_name FROM Images WHERE recipe_id = ?
+        UNION
+        SELECT image_file_name FROM Steps WHERE recipe_id = ? AND image_file_name IS NOT NULL;
+        ''',
+        (recipe_id, recipe_id)
+    ).fetchall()
+
+    return [row[0] for row in rows]
+
 def add_user(conn: Connection, username: str, password: str) -> int:
     """Create a new user with `username` and `password` (will be hashed).\\\nReturns the id of the new user."""
 
@@ -276,6 +290,8 @@ def update_recipe(conn: Connection, recipe_id: int, user_id: int, recipe: NewRec
     if not has_recipe(conn, recipe_id, user_id):
         return None
 
+    old_file_names = get_image_file_names(conn, recipe_id)
+
     now = int(time())
     conn.execute(
         'UPDATE Recipes SET name = ?, note = ?, time_changed = ? WHERE id = ? AND user_id = ?;',
@@ -307,11 +323,17 @@ def update_recipe(conn: Connection, recipe_id: int, user_id: int, recipe: NewRec
         )
     conn.commit()
 
+    for file_name in set(old_file_names) - set(get_image_file_names(conn, recipe_id)):
+        delete_image_file(file_name, user_id)
+
 def delete_recipe(conn: Connection, recipe_id: int, user_id: int) -> None:
     """Deletes the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
 
     if not has_recipe(conn, recipe_id, user_id):
         return None
+
+    for file_name in get_image_file_names(conn, recipe_id):
+        delete_image_file(file_name, user_id)
 
     conn.execute('DELETE FROM Tags WHERE recipe_id = ?;', (recipe_id,))
     conn.execute('DELETE FROM Images WHERE recipe_id = ?;', (recipe_id,))
@@ -383,6 +405,11 @@ def save_image_file(file_storage: FileStorage, user_id: int) -> str:
         raise RuntimeError('Could not decide new image file name')
 
     return file_name
+
+def delete_image_file(file_name: str, user_id: int) -> None:
+    """Delete `file_name` from the `user_images` folder."""
+
+    os.remove(os.path.join('./user_images', f'u{user_id}_{file_name}'))
 
 def has_image_file(file_name: str, user_id: int) -> bool:
     """Returns weather `file_name` exists in the `user_images` folder."""
