@@ -278,6 +278,14 @@ Vue.createApp({
          * @see select_recipe
          */
         async recipe_open(recipe_id) {
+            if (this.pending_recipe && JSON.stringify(this.recipe) !== JSON.stringify(this.pending_recipe)) {
+                this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
+                    this.remove_pending_recipe();
+                    await this.recipe_open(recipe_id);
+                });
+                return
+            }
+
             await this.while_loading(async () => {
                 const old_recipe = this.recipe;
                 await this.select_recipe(recipe_id);
