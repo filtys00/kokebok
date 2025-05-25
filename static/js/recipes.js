@@ -174,6 +174,47 @@ Vue.createApp({
                 .forEach(step => URL.revokeObjectURL(step.image_url));
             this.pending_recipe = null;
         },
+        /** Check if the content of `pending_recipe` has changed from `recipe`. */
+        has_pending_recipe_changed() {
+            const recipe = this.recipe;
+            const pending_recipe = this.pending_recipe;
+
+            // Name, note and tags
+            if (recipe.name !== pending_recipe.name) { console.log('name'); return true; }
+            if ((recipe.note ?? '') !== pending_recipe.note) { console.log('note'); return true; }
+            if (new Set(recipe.tags).symmetricDifference(new Set(pending_recipe.tags)).size) {
+                console.log('tags'); return true;
+            }
+
+            // Image file names
+            if (pending_recipe.images.some(image => image.image_file)) { console.log('image in images'); return true; }
+            const pending_image_file_names = pending_recipe.images.map(image => image.image_file_name);
+            if (JSON.stringify(recipe.image_file_names) !== JSON.stringify(pending_image_file_names)) {
+                console.log('images'); return true;
+            }
+
+            // Ingredient groups
+            if (recipe.ingredient_groups.length !== pending_recipe.ingredient_groups.length) { console.log('ingredients length'); return true; }
+            for (let i = 0; i < recipe.ingredient_groups.length; i++) {
+                if (recipe.ingredient_groups[i].group_name !== pending_recipe.ingredient_groups[i].group_name) {
+                    console.log('group name'); return true;
+                }
+                if (recipe.ingredient_groups[i].ingredients !== pending_recipe.ingredient_groups[i].ingredients) {
+                    console.log('group ingredients'); return true;
+                }
+            }
+
+            // Steps
+            if (recipe.steps.length !== pending_recipe.steps.length) { console.log('steps length'); return true; }
+            for (let i = 0; i < recipe.steps.length; i++) {
+                if (pending_recipe.steps[i].image_file) { console.log('image in steps'); return true; }
+                if (recipe.steps[i].text !== pending_recipe.steps[i].text) { console.log('step text'); return true; }
+                if ((recipe.steps[i].tip ?? '') !== (pending_recipe.steps[i].tip ?? '')) { console.log('step tip'); return true; }
+                if (recipe.steps[i].image_file_name !== pending_recipe.steps[i].image_file_name) { console.log('step image'); return true; }
+            }
+
+            return false;
+        },
         /** @param {number?} recipe_id the ID of the recipe to select */
         async select_recipe(recipe_id) {
             if (recipe_id === null) {
@@ -278,7 +319,7 @@ Vue.createApp({
          * @see select_recipe
          */
         async recipe_open(recipe_id) {
-            if (this.pending_recipe && JSON.stringify(this.recipe) !== JSON.stringify(this.pending_recipe)) {
+            if (this.pending_recipe && this.has_pending_recipe_changed()) {
                 this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
                     this.remove_pending_recipe();
                     await this.recipe_open(recipe_id);
@@ -301,8 +342,7 @@ Vue.createApp({
         },
         /** Stop editing the selected recipe, discarding the changes. */
         recipe_edit_close() {
-            // Skip confirmation if recipe has not changed. May have false negatives.
-            if (JSON.stringify(this.recipe) === JSON.stringify(this.pending_recipe)) {
+            if (!this.has_pending_recipe_changed()) {
                 this.remove_pending_recipe();
                 return;
             }
