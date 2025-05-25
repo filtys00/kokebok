@@ -74,6 +74,57 @@
             <textarea rows="1" placeholder="Notat" v-model="pending_recipe.note"></textarea>
         </div>
 
+        <ol id="images">
+            <li v-for="(image, i) in pending_recipe.images" :class="{ single: pending_recipe.images.length === 1 }">
+                <div class="content">
+                    <img :src="image.image_url ?? `/api/image/${image.image_file_name}`">
+                </div>
+                <div class="buttons">
+                    <label title="Byt bilete">
+                        <input type="file" accept="image/*" @input="e => set_image_file(image, e.target.files[0])">
+                        <img src="/static/icons/upload_file.svg">
+                    </label>
+                    <button type="button" title="Slett bilete" @click="() => {
+                        set_image_file(image, null);
+                        pending_recipe.images.splice(i, 1);
+                    }">
+                        <img src="/static/icons/delete.svg">
+                    </button>
+                    <button type="button" title="Flytt bilete til venstre" :disabled="i === 0" @click="() => {
+                        pending_recipe.images = [
+                            ...pending_recipe.images.slice(0, i - 1),
+                            pending_recipe.images[i],
+                            pending_recipe.images[i - 1],
+                            ...pending_recipe.images.slice(i + 1),
+                        ]
+                    }">
+                        <img src="/static/icons/arrow_back.svg">
+                    </button>
+                    <button type="button" title="Flytt bilete til høgre" :disabled="i === pending_recipe.images.length - 1" @click="() => {
+                        pending_recipe.images = [
+                            ...pending_recipe.images.slice(0, i),
+                            pending_recipe.images[i + 1],
+                            pending_recipe.images[i],
+                            ...pending_recipe.images.slice(i + 2),
+                        ]
+                    }">
+                        <img src="/static/icons/arrow_forward.svg">
+                    </button>
+                </div>
+            </li>
+            <li>
+                <label id="add-image" title="Legg til bilete">
+                    <input type="file" accept="image/*" @input="e => {
+                        const image = {};
+                        set_image_file(image, e.target.files[0]);
+                        pending_recipe.images.push(image);
+                    }">
+                    <img src="/static/icons/add_photo_alternate.svg">
+                    Legg til bilete
+                </label>
+            </li>
+        </ol>
+
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
             <li v-for="(group, i) in pending_recipe.ingredient_groups"><div>
@@ -119,7 +170,25 @@
                                 @blur="step.text = trim(step.text)">
                         </textarea>
                     </div>
+                    <div v-if="step.image_file_name" class="image">
+                        <div class="content">
+                            <img :src="step.image_url ?? `/api/image/${step.image_file_name}`">
+                        </div>
+                        <div class="buttons">
+                            <label title="Byt bilete">
+                                <input type="file" accept="image/*" @input="e => set_image_file(step, e.target.files[0])">
+                                <img src="/static/icons/upload_file.svg">
+                            </label>
+                            <button type="button" title="Slett bilete" @click="set_image_file(step, null)">
+                                <img src="/static/icons/delete.svg">
+                            </button>
+                        </div>
+                    </div>
                     <div class="content-buttons">
+                        <label v-if="!step.image_file_name">
+                            <input type="file" accept="image/*" @input="e => set_image_file(step, e.target.files[0])">
+                            Legg til bilete
+                        </label>
                         <button v-if="step.tip === null" type="button" @click="step.tip = ''">Legg til råd</button>
                         <button v-else                   type="button" @click="step.tip = null">Fjern råd</button>
                     </div>
@@ -171,9 +240,11 @@
 
         <p v-if="recipe.note" id="note">{{recipe.note}}</p>
 
-        <div id="images">
-            <img v-for="image_file_name in recipe.image_file_names" :src="`/api/image/${image_file_name}`">
-        </div>
+        <ol id="images" v-if="recipe.image_file_names.length > 0">
+            <li v-for="image_file_name in recipe.image_file_names">
+                <img :src="`/api/image/${image_file_name}`">
+            </li>
+        </ol>
 
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">

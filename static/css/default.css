@@ -25,6 +25,7 @@ ol, ul {
     padding: 0;
 }
 button {
+    box-sizing: content-box;
     border: none;
     padding: 0;
     background: none;
@@ -32,6 +33,12 @@ button {
 input:not([type]) {
     border: none;
     background: none;
+}
+label {
+    user-select: none;
+}
+label > input[type="file"] {
+    display: none;
 }
 .center {
     display: flex;
@@ -172,7 +179,7 @@ div > .nav-link {
     width: fit-content;
     border-bottom: 1px solid var(--primary-color-1);
 }
-#card ol {
+#card h3 + ol {
     margin-top: 0.5rem;
 }
 
@@ -236,7 +243,7 @@ div > .nav-link {
     }
 }
 
-/* Metadata, note and images */
+/* Metadata and note */
 
 #card #metadata {
     display: flex;
@@ -286,7 +293,6 @@ div > .nav-link {
         padding: 0.1rem 0.1rem 0.1rem 0.6rem;
     }
     button {
-        box-sizing: content-box;
         padding: 0.1rem;
         border-radius: 50%;
         height: 1lh;
@@ -309,19 +315,124 @@ div > .nav-link {
     background-color: color-mix(in srgb, var(--primary-color-1) 12%, transparent);
 }
 
-#card:not(.editing) :is(#images, #steps) img {
+/* Images */
+
+#card #images {
+    margin-top: 1rem;
+
+    display: flex;
+    gap: 0.5rem;
+
+    scroll-snap-type: x mandatory;
+    transform: rotateX(180deg);
+    overflow-x: auto;
+}
+#card #images > li {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    transform: rotateX(180deg);
+}
+#card:not(.editing) :is(#images, #steps) img,
+#card.editing #images > li,
+#card.editing #steps .image {
+    width: fit-content;
     height: 20ch;
     border-radius: 0.5rem;
+    overflow-x: hidden;
+}
+
+#card.editing #images > li,
+#card.editing #steps .image {
+    display: grid;
+    background-color: rgba(0, 0, 0, 0.1);
+    min-width: 20ch;
+    max-width: 35ch;
+
+    img {
+        max-width: 35ch;
+        max-height: 20ch;
+    }
+    .content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+#card.editing #images > li,
+#card.editing #steps .image {
+    .content, .buttons {
+        grid-area: 1 / 1;
+    }
+}
+#card.editing #images > li .buttons,
+#card.editing #steps .image .buttons {
+    opacity: 0;
+    display: grid;
+    grid-template: auto 7ch 7ch auto / auto 7ch 7ch auto;
+    gap: 1rem;
+    background-color: rgba(0, 0, 0, 0.3);
+
+    transition: opacity 50ms ease-in;
+
+    > :nth-child(1) { grid-area: 2 / 2; }
+    > :nth-child(2) { grid-area: 2 / 3; }
+    > :nth-child(3) { grid-area: 3 / 2; }
+    > :nth-child(4) { grid-area: 3 / 3; }
+
+    img {
+        width: 100%;
+        filter: invert(1);
+    }
+    label, button {
+        font-size: inherit;
+        padding: 0.5rem;
+        border-radius: 50%;
+        border: 0.3ch solid white;
+    }
+    label:hover, button:hover {
+        opacity: 0.5;
+    }
+    button[disabled] {
+        display: none;
+    }
+}
+#card.editing #images > li:hover .buttons,
+#card.editing #steps .image:hover .buttons {
+    opacity: 1;
+}
+#card.editing #images > li.single .buttons,
+#card.editing #steps .image .buttons {
+    grid-template: auto 7ch auto / auto 7ch 7ch auto;
+}
+#card #add-image {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--primary-color-3) 25%, white);
+
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+
+    img {
+        width: 70%;
+        height: 70%;
+        filter: invert(1);
+    }
+}
+#card #add-image:hover {
+    background-color: color-mix(in srgb, var(--primary-color-3) 30%, white);
 }
 
 /* Ingredients and steps */
 
-#card.editing li > div {
+#card.editing :is(#ingredients, #steps) li > div {
     margin-top: 0.5rem;
     display: flex;
     gap: 0.3rem;
 }
-#card.editing .side-buttons {
+#card.editing :is(#ingredients, #steps) .side-buttons {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -369,18 +480,15 @@ div > .nav-link {
 }
 #card:not(.editing) #steps {
     img, .tip {
-        display: block;
         margin-top: 0.5rem;
-        margin-bottom: 0;
-    }
-    p {
-        margin: 0;
     }
     h4 {
-        margin-top: 0;
         margin-bottom: 0.2rem;
         text-align: center;
     }
+}
+#card.editing #steps .image {
+    margin-top: 0.5rem;
 }
 #card.editing #steps .content {
     flex-grow: 1;
@@ -389,15 +497,17 @@ div > .nav-link {
     margin: 0.3rem 0;
     display: flex;
     justify-content: center;
+    gap: 0.3rem;
 
-    button {
+    button, label {
         padding: 0.3rem;
         border-radius: 0.3rem;
+        font-size: 0.8rem;
 
         text-align: center;
         font-weight: bold;
     }
-    button:hover {
+    button:hover, label:hover {
         background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
     }
 }

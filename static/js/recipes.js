@@ -36,6 +36,15 @@ const NEW_RECIPE_TEMPLATE = {
  * @prop {Step[]} steps
  * @prop {number} time_created
  * @prop {number} time_changed
+ * 
+ * @typedef PendingImage
+ * @prop {string?} image_file_name
+ * @prop {string?} image_url
+ * @prop {string?} image_file
+ * 
+ * @typedef {Recipe} PendingRecipe
+ * @prop {PendingImage[]} images
+ * @prop {(Step & PendingImage)[]} steps
  */
 
 Vue.createApp({
@@ -147,18 +156,36 @@ Vue.createApp({
                 this.$refs.card.scroll({ top: 0, behavior: 'instant' });
             }
         },
+        /** Set `pending_recipe` to a modified copy of `recipe`. */
+        set_pending_recipe() {
+            this.pending_recipe = JSON.parse(JSON.stringify(this.recipe));
+            this.pending_recipe.images = this.recipe.image_file_names.map(image_file_name => {
+                return { image_file_name }
+            });
+        },
+        /** Set `pending_recipe` to `null`; cleans up all object URLs. */
+        remove_pending_recipe() {
+            if (this.pending_recipe === null) { return; }
+            this.pending_recipe.images
+                .filter(step => step.image_url)
+                .forEach(step => URL.revokeObjectURL(step.image_url));
+            this.pending_recipe.steps
+                .filter(step => step.image_url)
+                .forEach(step => URL.revokeObjectURL(step.image_url));
+            this.pending_recipe = null;
+        },
         /** @param {number?} recipe_id the ID of the recipe to select */
         async select_recipe(recipe_id) {
             if (recipe_id === null) {
                 this.recipe = null;
-                this.pending_recipe = null;
+                this.remove_pending_recipe();
                 return;
             }
             try {
                 const recipe_response = await fetch('/api/recipe/' + recipe_id);
                 const recipe = await recipe_response.json();
                 this.recipe = recipe;
-                this.pending_recipe = null;
+                this.remove_pending_recipe();
             } catch (e) {
                 this.errors.push({ message: 'Klarte ikkje henta oppskrift', error: e });
                 throw new Error(`Could not get recipe (ID: ${recipe_id})`, { cause: e });
@@ -172,11 +199,30 @@ Vue.createApp({
         async upload_pending_recipe() {
             try {
                 const form_data = new FormData();
-                if (this.pending_recipe.note === '') { this.pending_recipe.note = null; }
-                for (const group of this.pending_recipe.ingredient_groups) {
-                    if (group.group_name === '') { group.group_name = null }
-                }
-                form_data.set('recipe', JSON.stringify(this.pending_recipe));
+                const recipe = JSON.parse(JSON.stringify(this.pending_recipe));
+                delete recipe.images;
+                if (recipe.note === '') { recipe.note = null; }
+                recipe.ingredient_groups
+                    .filter(group => group.group_name === '')
+                    .forEach(group => group.group_name = null);
+                recipe.image_file_names = Object.entries(this.pending_recipe.images).map(([i, image]) => {
+                    if (!image.image_file) { return image.image_file_name }
+                    let image_id = `i${i}`;
+                    form_data.set(`newimage_${image_id}`, image.image_file);
+                    return image_id;
+                });
+                recipe.steps = Object.entries(this.pending_recipe.steps).map(([i, step]) => {
+                    step = { ...step };
+                    if (step.image_file) {
+                        let image_id = `s${i}`;
+                        form_data.set(`newimage_${image_id}`, step.image_file);
+                        step.image_file_name = image_id;
+                    }
+                    delete step.image_url;
+                    delete step.image_file;
+                    return step;
+                });
+                form_data.set('recipe', JSON.stringify(recipe));
 
                 const recipe_response = await fetch('/api/recipe/' + (this.pending_recipe.id ?? 'new'), {
                     method: 'POST',
@@ -207,6 +253,25 @@ Vue.createApp({
         // Listeners
 
         /**
+         * @param {object} object
+         * @param {File?} file
+         */
+        set_image_file(object, file) {
+            if (object.image_url) {
+                URL.revokeObjectURL(object.image_url);
+            }
+            if (file) {
+                object.image_file_name = file.name;
+                object.image_url = URL.createObjectURL(file);
+                object.image_file = file;
+            } else {
+                object.image_file_name = null;
+                delete object.image_url;
+                delete object.image_file;
+            }
+        },
+
+        /**
          * Update the selected recipe, along with the tab title and history.
          * 
          * @param {number} recipe_id the ID of the recipe to open
@@ -222,24 +287,20 @@ Vue.createApp({
                 this.update_title(this.recipe);
             });
         },
-        /**
-         * Start editing the selected recipe.
-         * 
-         * @param {Recipe} recipe recipe to clone and edit
-         */
+        /** Start editing the selected recipe. */
         recipe_edit_open() {
-            this.pending_recipe = JSON.parse(JSON.stringify(this.recipe));
+            this.set_pending_recipe();
         },
         /** Stop editing the selected recipe, discarding the changes. */
         recipe_edit_close() {
             // Skip confirmation if recipe has not changed. May have false negatives.
             if (JSON.stringify(this.recipe) === JSON.stringify(this.pending_recipe)) {
-                this.pending_recipe = null;
+                this.remove_pending_recipe();
                 return;
             }
 
             this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
-                this.pending_recipe = null;
+                this.remove_pending_recipe();
             });
         },
         /** Stop editing the selected recipe, saving the changes. */
