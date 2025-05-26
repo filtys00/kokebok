@@ -156,10 +156,14 @@ Vue.createApp({
                 this.$refs.card.scroll({ top: 0, behavior: 'instant' });
             }
         },
-        /** Set `pending_recipe` to a modified copy of `recipe`. */
-        set_pending_recipe() {
-            this.pending_recipe = JSON.parse(JSON.stringify(this.recipe));
-            this.pending_recipe.images = this.recipe.image_file_names.map(image_file_name => {
+        /**
+         * Set `pending_recipe` to a modified copy of `recipe`.
+         * 
+         * @param {Recipe} recipe
+         */
+        set_pending_recipe(recipe) {
+            this.pending_recipe = JSON.parse(JSON.stringify(recipe));
+            this.pending_recipe.images = recipe.image_file_names.map(image_file_name => {
                 return { image_file_name }
             });
         },
@@ -338,7 +342,7 @@ Vue.createApp({
         },
         /** Start editing the selected recipe. */
         recipe_edit_open() {
-            this.set_pending_recipe();
+            this.set_pending_recipe(this.recipe);
         },
         /** Stop editing the selected recipe, discarding the changes. */
         recipe_edit_close() {
@@ -384,7 +388,7 @@ Vue.createApp({
         },
         /** Start editing a new recipe. */
         async recipe_new() {
-            this.pending_recipe = structuredClone(NEW_RECIPE_TEMPLATE);
+            this.set_pending_recipe(NEW_RECIPE_TEMPLATE);
         },
         async popstate_event_listener(e) {
             await this.while_loading(async () => {
