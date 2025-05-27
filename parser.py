@@ -7,6 +7,7 @@ import os
 import json as json_lib
 import shutil
 import zipfile
+import io
 
 def register(conn: Connection, username: str, password: str) -> tuple[Response, int]:
     if check_valid_password(password):
@@ -57,31 +58,35 @@ def get_user_data(conn: Connection, user_id: int):
         'username': conn.execute('SELECT username FROM Users WHERE id = ?;', (str(user_id))).fetchone()[0],
     }
 
+    # Creates the temp directory
     temp_dir = os.path.join('temp', str(user_id))
     if not os.path.exists(temp_dir):
         os.makedirs(temp_dir)
-        
+    
+    # Creates the images folder
     images_dir = os.path.join(temp_dir, 'images')
     if not os.path.exists(images_dir):
         os.makedirs(images_dir)
-        
+    
+    # Copies the image files
     for file_name in os.listdir('user_images'):
         if file_name.startswith(f'u{user_id}_'):
             image_file_name = file_name[len(f'u{user_id}_'):]
             shutil.copyfile(f'user_images/{file_name}', f'{images_dir}/{image_file_name}')
-            
+
+    # Creates a json file       
     json_file = os.path.join(temp_dir, 'data.json')
     with open(json_file, 'w') as file:
         json_lib.dump(json, file, indent=4)
-    
-    zip_file = os.path.join(temp_dir, 'data.zip')
-    with zipfile.ZipFile(zip_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
+
+    # Zips the files in memory and deletes the temp directory
+    memory_file = io.BytesIO()
+    with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
         for root, _, files in os.walk(temp_dir):
             for file in files:
-                if file != os.path.basename(zip_file):
-                    zipf.write(os.path.join(root, file), 
-                               os.path.relpath(os.path.join(root, file), 
-                               temp_dir))
-    
-    return zip_file
-    
+                zipf.write(os.path.join(root, file), 
+                           os.path.relpath(os.path.join(root, file), 
+                           temp_dir))
+                
+    shutil.rmtree(temp_dir)
+    return memory_file.getvalue()
