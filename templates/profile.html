@@ -7,14 +7,13 @@
 {% block content %}
     <main>
         <div id="profile">
-            <h1>Profil</h1>
-            <p>Brukernavn: {{ username }}</p>
+            <h1 id="profile-username">Profil</h1>
+            <div id="profile-options">
+                <form id="delete-user-form">
+                    <input type="submit" value="Slett bruker">
+                </form>
+            </div>
+            <a id="download-user-data" href="/api/user/data">Klikk her for å laste ned brukerdata</a>
         </div>
-        <div>
-            <form id="delete-user-form">
-                <input type="submit" value="Slett bruker">
-            </form>
-        </div>
-        <a href="/api/user/data">Hent brukerdata</a>
     </main>
 {% endblock %}

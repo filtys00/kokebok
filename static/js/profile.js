@@ -2,7 +2,12 @@ const deletionForm = document.getElementById('delete-user-form');
 
 deletionForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const response = await fetch('/api/user/delete', {
+
+    if (!confirm('Er du sikker på at du vil slette brukeren?')) {
+        return;
+    }
+
+    await fetch('/api/user/delete', {
         method: 'DELETE'
     })
     .then(response => response.json())
