@@ -271,6 +271,11 @@ a#download-user-data:hover {
     height: 100%;
     overflow-y: auto;
     
+    h3, a {
+        overflow-x: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
     h3 {
         margin: 0.4rem;
         padding-bottom: 0.1rem;
@@ -284,12 +289,7 @@ a#download-user-data:hover {
     a {
         display: block;
         padding: 0.4rem;
-
         text-decoration: none;
-        text-overflow: ellipsis;
-        overflow-x: hidden;
-        white-space: nowrap;
-
         color: currentColor;
         cursor: default;
     }
