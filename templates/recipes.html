@@ -10,15 +10,33 @@
 <main id="app" v-cloak>
 
 <div id="list">
+    <div id="search">
+        <input placeholder="Søk" v-model.trim="search">
+        <button title="Endra rekkefølge" popovertarget="list-menu"><img src="/static/icons/sort.svg"></button>
+    </div>
+    <div id="list-menu" popover>
+        <h3>Sorter etter</h3>
+        <button :class="{ selected: sort_by === 'name' }"         @click="sort_by = 'name'"        >Namn</button>
+        <button :class="{ selected: sort_by === 'time_created' }" @click="sort_by = 'time_created'">Først laga</button>
+        <button :class="{ selected: sort_by === 'time_changed' }" @click="sort_by = 'time_changed'">Sist endra</button>
+        <hr>
+        <button :class="{ selected: sort_order === 'desc' }" @click="sort_order = 'desc'">Først til sist</button>
+        <button :class="{ selected: sort_order === 'asc' }"  @click="sort_order = 'asc'" >Sist til først</button>
+        <hr>
+        <label><input type="checkbox" v-model="group_by_tag">Grupper etter etikett</label>
+    </div>
+
     <ol :class="{ center: !recipes.length }">
-        <li v-for="{ id, name } in recipes" :key="id">
-            <a :class="{ selected: pending_recipe ? pending_recipe.id === id : recipe && recipe.id === id }"
+        <li v-for="{ tag, id, name } in recipes_sorted()">
+            <h3 v-if="tag">{{tag}}</h3>
+            <a v-else
+               :class="{ selected: pending_recipe ? pending_recipe.id === id : recipe && recipe.id === id }"
                :href="`?recipe=${id}`"
                @click.prevent="recipe_open(id)">{{name}}</a>
         </li>
         <p v-if="!recipes.length">Ingen oppskrifter</p>
     </ol>
-    <button @click="recipe_new" title="Lag ny oppskrift">
+    <button id="add-recipe" @click="recipe_new" title="Lag ny oppskrift">
         <img src="/static/icons/add.svg">
     </button>
 </div>

@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_file, send_from_directory, url_for
 
-from db import NewRecipe, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_names, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
+from db import NewRecipe, RecipeSummary, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_summaries, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
 from parser import register, delete_user, get_user_data
 
 
@@ -168,12 +168,18 @@ def api_recipes():
         return 'Not logged in', 401
     user_id = session['user_id']
 
-    recipe_names = get_recipe_names(g.conn, user_id)
-    def recipe_name_to_dict(recipe_name: tuple[int, str]) -> dict[str, Any]:
-        return { 'id': recipe_name[0], 'name': recipe_name[1] }
-    recipe_names = list(map(recipe_name_to_dict, recipe_names))
+    def recipe_summary_to_dict(recipe: RecipeSummary) -> dict[str, Any]:
+        return {
+            'id': recipe.id,
+            'name': recipe.name,
+            'tags': recipe.tags,
+            'time_created': recipe.time_created,
+            'time_changed': recipe.time_changed,
+        }
 
-    return jsonify(recipe_names)
+    recipe_summaries = get_recipe_summaries(g.conn, user_id)
+    recipe_summaries = [recipe_summary_to_dict(recipe) for recipe in recipe_summaries]
+    return jsonify(recipe_summaries)
 
 @app.route('/api/tags', methods=['GET'])
 def api_tags():

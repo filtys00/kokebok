@@ -167,13 +167,33 @@ def hash_password(password: str) -> str:
     password_hash = generate_password_hash(password+pepper)
     return password_hash
 
-RecipeName = NamedTuple('Recipe', [('id', int), ('name', str)])
-def get_recipe_names(conn: Connection, user_id: int) -> list[RecipeName]:
-    """Returns a list with the `name` and `id` of all the recipes owned by `user_id`."""
+class RecipeSummary(NamedTuple):
+    id: int
+    name: str
+    tags: list[str]
+    time_created: int
+    time_changed: int
+def get_recipe_summaries(conn: Connection, user_id: int) -> list[RecipeSummary]:
+    """Returns a summarized list of all the recipes owned by `user_id`."""
 
-    rows = conn.execute('SELECT id, name FROM Recipes WHERE user_id = ?;', (user_id,)).fetchall()
-    recipe_names = map(lambda row: RecipeName(int(row[0]), row[1]), rows)
-    return list(recipe_names)
+    recipe_rows = conn.execute(
+        'SELECT id, name, time_created, time_changed FROM Recipes WHERE user_id = ?;',
+        (user_id,)
+    ).fetchall()
+
+    recipes: list[RecipeSummary] = list()
+    for recipe_row in recipe_rows:
+        recipe_id = int(recipe_row[0])
+        tag_rows = conn.execute('SELECT name FROM Tags WHERE recipe_id = ?;', (recipe_id,)).fetchall()
+        recipes.append(RecipeSummary(
+            id = recipe_id,
+            name = recipe_row[1],
+            tags = [row[0] for row in tag_rows],
+            time_created = recipe_row[2],
+            time_changed = recipe_row[3],
+        ))
+
+    return recipes
 
 def get_tags(conn: Connection, user_id: int) -> list[str]:
     """Returns a list of all the different tags used on the recipes owned by `user_id`."""

@@ -57,6 +57,10 @@ Vue.createApp({
             recipe: null,
             pending_recipe: null,
             errors: [],
+            search: '',
+            sort_by: localStorage.getItem('sort_by') ?? 'name', // name, time_created, time_changed
+            sort_order: localStorage.getItem('sort_order') ?? 'desc', // asc, desc
+            group_by_tag: localStorage.getItem('group_by_tag') === 'true',
         }
     },
     methods: {
@@ -90,6 +94,44 @@ Vue.createApp({
         },
 
         // State changers
+
+        /**
+         * Returns `recipes` sorted according to the settings.
+         * 
+         * @returns {({ tag: string }|{ id: number, name: string })[]}
+         */
+        recipes_sorted() {
+            const search_lowercase = this.search.toLowerCase();
+            let recipes = this.recipes.filter(recipe => recipe.name.toLowerCase().includes(search_lowercase));
+
+            if (this.sort_by === 'name') {
+                // Recipes is already sorted by name in 'update_recipes'
+            } else if (this.sort_by === 'time_created') {
+                recipes.sort((a, b) => b.time_created - a.time_created)
+            } else if (this.sort_by === 'time_changed') {
+                recipes.sort((a, b) => b.time_changed - a.time_changed)
+            }
+            if (this.sort_order === 'asc') {
+                recipes.reverse();
+            }
+
+            if (this.group_by_tag) {
+                const tag_groups = [];
+                for (const recipe of recipes) {
+                    for (const tag of recipe.tags.length > 0 ? recipe.tags : ['Utan etikett']) {
+                        let group = tag_groups.find(group => group.tag === tag);
+                        if (!group) {
+                            group = { tag, recipes: [] };
+                            tag_groups.push(group);
+                        }
+                        group.recipes.push(recipe);
+                    }
+                }
+                recipes = tag_groups.flatMap(group => [{ tag: group.tag }, ...group.recipes]);
+            }
+
+            return recipes;
+        },
 
         /** @param {Recipe} recipe the recipe to base the tab title on */
         update_title(recipe) {
@@ -397,7 +439,10 @@ Vue.createApp({
         },
     },
     watch: {
-        recipe(value) { this.update_title(value); }
+        recipe(value) { this.update_title(value); },
+        sort_by(value)      { localStorage.setItem('sort_by',      value); },
+        sort_order(value)   { localStorage.setItem('sort_order',   value); },
+        group_by_tag(value) { localStorage.setItem('group_by_tag', value); },
     },
     async created() {
         await this.update_recipes();

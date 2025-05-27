@@ -132,25 +132,106 @@ div > .nav-link {
     width: 18ch;
     font-size: 1.2rem;
 }
+#list #search {
+    padding: 0.2rem 0.2rem 0.2rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    input {
+        width: 100%;
+        font-size: 1rem;
+        padding: 0.2rem;
+    }
+    button {
+        border-radius: 0.3rem;
+    }
+    button:hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        width: 1.4rem;
+        height: 1.4rem;
+        padding: 0.3rem
+    }
+}
+#list #list-menu:popover-open {
+    position: absolute;
+    inset: unset;
+    transform: translateX(calc(18ch - 2rem)) translateY(2rem); /* List width = 18ch, button width = 2rem */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    
+    padding: 0 0 0.5rem 0;
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    background-color: white;
+
+    button, label, h3 {
+        font-size: 1.1rem;
+        padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+    }
+    hr, h3 {
+        box-sizing: border-box;
+        width: calc(100% - 1rem);
+        margin: 0.2rem 0.5rem;
+        border: none;
+        border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color-1) 50%, white);
+    }
+    button {
+        padding-left: calc(0.4rem + 0.8rlh + 0.3rem); /* Padding + checkbox width + checkbox gap */
+        width: 100%;
+        box-sizing: border-box;
+        text-align: start;
+    }
+    label {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+    input[type="checkbox"] {
+        margin: 0;
+        width: 0.8rlh;
+        height: 0.8rlh;
+    }
+    label:hover, button:hover, button.selected {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+}
 #list ol {
     height: 100%;
-}
-#list a {
-    display: block;
-    padding: 0.4rem;
+    overflow-y: auto;
+    
+    h3 {
+        margin: 0.4rem;
+        padding-bottom: 0.1rem;
+        border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color-1) 50%, white);
+        font-size: 1rem;
+        text-align: center;
+    }
+    li:first-child h3 {
+        margin-top: 0;
+    }
+    a {
+        display: block;
+        padding: 0.4rem;
 
-    text-decoration: none;
-    text-overflow: ellipsis;
-    overflow-x: hidden;
-    white-space: nowrap;
+        text-decoration: none;
+        text-overflow: ellipsis;
+        overflow-x: hidden;
+        white-space: nowrap;
 
-    color: currentColor;
-    cursor: default;
+        color: currentColor;
+        cursor: default;
+    }
+    a:hover, a.selected {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
 }
-#list a:is(:hover, .selected) {
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
-}
-#list button {
+#list #add-recipe {
     padding-top: 0.2rem;
     background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
 
@@ -158,7 +239,7 @@ div > .nav-link {
         height: 2.4rem;
     }
 }
-#list button:hover {
+#list #add-recipe:hover {
     background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
 }
 
