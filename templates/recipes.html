@@ -12,9 +12,15 @@
 <div id="list">
     <div id="search">
         <input placeholder="Søk" v-model.trim="search">
-        <button title="Endra rekkefølge" popovertarget="list-menu"><img src="/static/icons/sort.svg"></button>
+        <button title="Endra rekkefølge" popovertarget="list-menu" @click="e => {
+            const { top, left } = e.target.getBoundingClientRect();
+            this.$refs['list-menu'].style.top = `${top + e.target.offsetHeight}px`;
+            this.$refs['list-menu'].style.left = `${left}px`;
+        }">
+            <img src="/static/icons/sort.svg">
+        </button>
     </div>
-    <div id="list-menu" popover>
+    <div ref="list-menu" id="list-menu" popover>
         <h3>Sorter etter</h3>
         <button :class="{ selected: sort_by === 'name' }"         @click="sort_by = 'name'"        >Namn</button>
         <button :class="{ selected: sort_by === 'time_created' }" @click="sort_by = 'time_created'">Først laga</button>

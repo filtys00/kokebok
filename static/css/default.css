@@ -225,10 +225,7 @@ a#download-user-data:hover {
     }
 }
 #list #list-menu:popover-open {
-    position: absolute;
     inset: unset;
-    transform: translateX(calc(18ch - 2rem)) translateY(2rem); /* List width = 18ch, button width = 2rem */
-    
     display: flex;
     flex-direction: column;
     align-items: start;
