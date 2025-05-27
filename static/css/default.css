@@ -308,6 +308,44 @@ a#download-user-data:hover {
 #list #add-recipe:hover {
     background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
 }
+#list #selected-tag {
+    margin: 0 0.2rem 0.2rem 0.2rem;
+    padding-left: 0.2rem;
+    border-radius: 0.3rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+
+    p {
+        padding: 0.2rem;
+        overflow-x: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    span:first-child {
+        font-size: 0.9rem;
+    }
+    span:last-child {
+        font-size: 1.2rem;
+    }
+
+    button {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        border-radius: inherit;
+    }
+    button:hover {
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    }
+    img {
+        height: 2rem;
+    }
+}
 
 /* ## Card */
 
@@ -402,6 +440,8 @@ a#download-user-data:hover {
         flex-direction: column;
         gap: 0.5rem;
     }
+}
+#card #metadata .buttons {
     button {
         border-radius: 0.3rem;
     }
@@ -430,7 +470,13 @@ a#download-user-data:hover {
     }
 }
 #card:not(.editing) #tags li {
-    padding: 0.1rem 0.6rem;
+    button {
+        padding: 0.1rem 0.6rem;
+    }
+    button:hover {
+        text-decoration: underline;
+        cursor: pointer;
+    }
 }
 #card.editing #tags li {
     display: flex;

@@ -31,6 +31,14 @@
         <hr>
         <label><input type="checkbox" v-model="group_by_tag">Grupper etter etikett</label>
     </div>
+    <div id="selected-tag" v-if="selected_tag">
+        <p>
+            <span>Kun med etikett</span>
+            <br>
+            <span :title="selected_tag">{{selected_tag}}</span>
+        </p>
+        <button title="Fjern filter" @click="selected_tag = null"><img src="/static/icons/close.svg"></button>
+    </div>
 
     <ol :class="{ center: !recipes.length }">
         <li v-for="{ tag, id, name } in recipes_sorted()">
@@ -247,7 +255,9 @@
         <div id="metadata">
             <div class="info">
                 <ul id="tags">
-                    <li v-for="tag in recipe.tags.toSorted((a, b) => a.localeCompare(b, 'nn'))">{{tag}}</li>
+                    <li v-for="tag in recipe.tags.toSorted((a, b) => a.localeCompare(b, 'nn'))">
+                        <button @click="selected_tag = tag">{{tag}}</button>
+                    </li>
                 </ul>
                 <p>Laga den {{format_time(recipe.time_created)}}</p>
                 <p v-if="recipe.time_created !== recipe.time_changed">Sist endra den {{format_time(recipe.time_changed)}}</p>

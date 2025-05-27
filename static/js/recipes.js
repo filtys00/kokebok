@@ -61,6 +61,7 @@ Vue.createApp({
             sort_by: localStorage.getItem('sort_by') ?? 'name', // name, time_created, time_changed
             sort_order: localStorage.getItem('sort_order') ?? 'desc', // asc, desc
             group_by_tag: localStorage.getItem('group_by_tag') === 'true',
+            selected_tag: null,
         }
     },
     methods: {
@@ -103,6 +104,10 @@ Vue.createApp({
         recipes_sorted() {
             const search_lowercase = this.search.toLowerCase();
             let recipes = this.recipes.filter(recipe => recipe.name.toLowerCase().includes(search_lowercase));
+
+            if (this.selected_tag) {
+                recipes = recipes.filter(recipe => recipe.tags.includes(this.selected_tag));
+            }
 
             if (this.sort_by === 'name') {
                 // Recipes is already sorted by name in 'update_recipes'
