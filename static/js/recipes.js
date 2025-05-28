@@ -446,6 +446,11 @@ Vue.createApp({
                 await this.select_recipe(e.state.recipe_id);
             });
         },
+        async beforeunload_event_listener(e) {
+            if (this.pending_recipe && this.has_pending_recipe_changed()) {
+                e.preventDefault();
+            }
+        },
     },
     watch: {
         recipe(value) { this.update_title(value); },
@@ -465,9 +470,11 @@ Vue.createApp({
         }
 
         window.addEventListener('popstate', this.popstate_event_listener);
+        window.addEventListener('beforeunload', this.beforeunload_event_listener);
     },
     destroyed() {
         window.removeEventListener('popstate', this.popstate_event_listener);
+        window.removeEventListener('beforeunload', this.beforeunload_event_listener);
     },
 })
 .directive('dialog-show', (el, { value, oldValue }) => {
