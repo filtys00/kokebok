@@ -78,6 +78,22 @@ div > .nav-link {
     margin-right: 0.4rem;
 }
 
+/* # Home page */
+
+#home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: auto;
+    margin-top: 1rem;
+    width: 700px;
+    background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
+    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    padding-bottom: 0.4rem;
+}
+
 /* # Login and register pages */
 
 .error {
