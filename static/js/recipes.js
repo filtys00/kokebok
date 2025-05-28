@@ -433,6 +433,10 @@ Vue.createApp({
                 });
             });
         },
+        /** Prompt to print the page. */
+        recipe_print() {
+            window.print();
+        },
         /** Start editing a new recipe. */
         async recipe_new() {
             this.set_pending_recipe(NEW_RECIPE_TEMPLATE);

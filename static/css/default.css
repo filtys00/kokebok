@@ -168,6 +168,30 @@ a#download-user-data:hover {
 
 /* # Recipes page */
 
+@media print {
+    nav, #list {
+        display: none !important;
+    }
+    #app {
+        margin: 0 !important;
+    }
+    #card {
+        width: 100vw !important;
+        height: unset !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+    #card #tags, #card #note, #card .tip {
+        print-color-adjust: exact;
+    }
+    #card #metadata .buttons {
+        display: none;
+    }
+    #card #images {
+        flex-wrap: wrap-reverse;
+    }
+}
+
 #app {
     display: flex;
     justify-content: center;
