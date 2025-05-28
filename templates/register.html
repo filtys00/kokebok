@@ -6,34 +6,36 @@
 
 
 {% block content %}
-    <h1>Register</h1>
-    <div id="error" class="error"></div>
-    <div>
-        <form id="register-form">
-            <div>
-                <label for="username">Brukernamn</label>
-                <input type="text" name="username" id="username" required>
-            </div>
-            <div>
-                <label for="password">Passord</label>
-                <input type="password" name="password" id="password" onchange="validatePassword(this.value)" required>
-            </div>
-            <div>
-                <label for="confirm-password">Bekreft passord</label>
-                <input type="password" name="confirm-password" id="confirm-password" required>
-            </div>
-            <div id="password-requirements">
-                Passord må:
-                <ul>
-                    <li>Vera minst 8 tegn langt</li>
-                    <li>Minst innehalda eit tal</li>
-                    <li>Minst innehalda ein liten bokstav</li>
-                    <li>Minst innehalda ein stor bokstav</li>
-                </ul>
-            </div>
-            <div>
-                <input type="submit" value="Register">
-            </div>
-        </form>
+    <div id="register">
+        <h1>Register</h1>
+        <div id="error" class="error"></div>
+        <div>
+            <form id="register-form">
+                <div class="form-input">
+                    <label for="username">Brukernamn</label>
+                    <input type="text" name="username" id="username" required>
+                </div>
+                <div class="form-input">
+                    <label for="password">Passord</label>
+                    <input type="password" name="password" id="password" onchange="validatePassword(this.value)" required>
+                </div>
+                <div class="form-input">
+                    <label for="confirm-password">Bekreft passord</label>
+                    <input type="password" name="confirm-password" id="confirm-password" required>
+                </div>
+                <div id="password-requirements">
+                    Passord må:
+                    <ul>
+                        <li>Vera minst 8 tegn langt</li>
+                        <li>Minst innehalda eit tal</li>
+                        <li>Minst innehalda ein liten bokstav</li>
+                        <li>Minst innehalda ein stor bokstav</li>
+                    </ul>
+                </div>
+                <div>
+                    <input type="submit" value="Register">
+                </div>
+            </form>
+        </div>
     </div>
 {% endblock %}

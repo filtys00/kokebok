@@ -6,21 +6,23 @@
 
 
 {% block content %}
-    <h1>Login</h1>
-    <div id="error" class="error"></div>
-    <div>
-        <form id="login-form">
-            <div>
-                <label for="username">Username</label>
-                <input type="text" name="username" id="username">
-            </div>
-            <div>
-                <label for="password">Password</label>
-                <input type="password" name="password" id="password">
-            </div>
-            <div>
-                <input type="submit" value="Login">
-            </div>
-        </form>
+    <div id="login">
+        <h1>Login</h1>
+        <div id="error" class="error"></div>
+        <div>
+            <form id="login-form">
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username">
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password">
+                </div>
+                <div>
+                    <input type="submit" value="Login">
+                </div>
+            </form>
+        </div>
     </div>
 {% endblock %}
