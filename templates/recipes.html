@@ -120,22 +120,14 @@
                         <img src="/static/icons/delete.svg">
                     </button>
                     <button type="button" title="Flytt bilete til venstre" :disabled="i === 0" @click="() => {
-                        pending_recipe.images = [
-                            ...pending_recipe.images.slice(0, i - 1),
-                            pending_recipe.images[i],
-                            pending_recipe.images[i - 1],
-                            ...pending_recipe.images.slice(i + 1),
-                        ]
+                        const image = this.pending_recipe.images.splice(i, 1)[0];
+                        this.pending_recipe.images.splice(i - 1, 0, image);
                     }">
                         <img src="/static/icons/arrow_back.svg">
                     </button>
                     <button type="button" title="Flytt bilete til høgre" :disabled="i === pending_recipe.images.length - 1" @click="() => {
-                        pending_recipe.images = [
-                            ...pending_recipe.images.slice(0, i),
-                            pending_recipe.images[i + 1],
-                            pending_recipe.images[i],
-                            ...pending_recipe.images.slice(i + 2),
-                        ]
+                        const image = this.pending_recipe.images.splice(i, 1)[0];
+                        this.pending_recipe.images.splice(i + 1, 0, image);
                     }">
                         <img src="/static/icons/arrow_forward.svg">
                     </button>
