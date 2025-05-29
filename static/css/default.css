@@ -504,6 +504,7 @@ div > .nav-link {
 #card:not(.editing) #tags li {
     button {
         padding: 0.1rem 0.6rem;
+        font-size: inherit;
     }
     button:hover {
         text-decoration: underline;
