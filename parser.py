@@ -50,12 +50,14 @@ def get_user_data(conn: Connection, user_id: int):
             recipes.append(recipe.to_json_dict())
     for recipe in recipes:
         del recipe['user_id']
+        
+    username = conn.execute('SELECT username FROM Users WHERE id = ?;', (str(user_id))).fetchone()[0]
     
     json: dict[str, Any] = {
         'user_id': user_id,
         'recipes': recipes,
         'tags': get_tags(conn, user_id),
-        'username': conn.execute('SELECT username FROM Users WHERE id = ?;', (str(user_id))).fetchone()[0],
+        'username': username,
     }
 
     # Creates the temp directory
@@ -79,14 +81,22 @@ def get_user_data(conn: Connection, user_id: int):
     with open(json_file, 'w') as file:
         json_lib.dump(json, file, indent=4)
 
-    # Zips the files in memory and deletes the temp directory
+    # Creates a zip file
     memory_file = io.BytesIO()
-    with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
-        for root, _, files in os.walk(temp_dir):
-            for file in files:
-                zipf.write(os.path.join(root, file), 
-                           os.path.relpath(os.path.join(root, file), 
-                           temp_dir))
-                
-    shutil.rmtree(temp_dir)
-    return memory_file.getvalue()
+    try:
+        with zipfile.ZipFile(memory_file, 'w', zipfile.ZIP_DEFLATED) as zipf:
+            for root, _, files in os.walk(temp_dir):
+                for file in files:
+                    file_path = os.path.join(root, file)
+                    arc_path = os.path.relpath(file_path, temp_dir)
+                    with open(file_path, 'rb') as f:
+                        zipf.writestr(arc_path, f.read())
+
+        # Reset the file pointer to the beginning
+        memory_file.seek(0)
+
+        # Send the file as a response
+        return memory_file
+    finally:
+        # Delete the temp directory regardless of whether an exception is thrown
+        shutil.rmtree(temp_dir)

@@ -211,7 +211,7 @@ def api_user_data():
         return jsonify(success=False, message="Not logged in"), 401
     user_id = session['user_id']
     file = get_user_data(g.conn, user_id)
-    return send_file(file, download_name=f"{session['username']}.zip", as_attachment=True)
+    return send_file(file, as_attachment=True, download_name=f"{session['username']}.zip", mimetype='application/zip')
 
 if __name__ == "__main__":
     app.run(debug=True)
