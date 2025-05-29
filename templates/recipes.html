@@ -60,10 +60,7 @@
 <div id="card" ref="card" :class="{ loading, confirm, editing: pending_recipe, center: !recipe && !pending_recipe }">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
-            <input v-model="pending_recipe.name"
-                   placeholder="Namn"
-                   required
-                   @blur="pending_recipe.name = trim(pending_recipe.name)">
+            <input placeholder="Namn" required v-model.trim="pending_recipe.name">
             <button type="submit" title="Lagra">
                 <img src="/static/icons/save.svg">
             </button>
@@ -81,7 +78,7 @@
             </li>
             <input list="all-tags" form placeholder="Ny etikett"
                    @blur="e => {
-                       const value = trim(e.target.value);
+                       const value = e.target.value.trim();
                        if (value && !pending_recipe.tags.includes(value)) { pending_recipe.tags.push(value); }
                        e.target.value = '';
                    }"
@@ -90,7 +87,7 @@
                            recipe_edit_save();
                            return;
                        }
-                       const value = trim(e.target.value);
+                       const value = e.target.value.trim();
                        if (value && !pending_recipe.tags.includes(value)) { pending_recipe.tags.push(value); }
                        e.target.value = '';
                    }">
@@ -163,16 +160,13 @@
                     </button>
                 </div>
                 <div class="content">
-                    <input v-model="group.group_name"
-                           placeholder="Gruppenamn"
-                           :required="i > 0"
-                           @blur="group.group_name = trim(group.group_name)">
+                    <input placeholder="Gruppenamn" :required="i > 0" v-model.trim="group.group_name">
                     <div :data-textarea-value="group.ingredients">
                         <textarea v-model="group.ingredients"
                                 rows="1"
                                 placeholder="Ingrediensar"
                                 required
-                                @blur="group.ingredients = trim(group.ingredients)">
+                                @blur="group.ingredients = trim_lines(group.ingredients)">
                         </textarea>
                     </div>
                 </div>
@@ -188,7 +182,7 @@
                                 rows="1"
                                 required
                                 placeholder="Tekst"
-                                @blur="step.text = trim(step.text)">
+                                @blur="step.text = trim_lines(step.text)">
                         </textarea>
                     </div>
                     <div v-if="step.image_file_name" class="image">
@@ -218,7 +212,7 @@
                                 rows="1"
                                 required
                                 placeholder="Råd"
-                                @blur="step.tip = trim(step.tip)">
+                                @blur="step.tip = trim_lines(step.tip)">
                         </textarea>
                     </div>
                 </div>

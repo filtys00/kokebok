@@ -383,7 +383,7 @@ Vue.createApp({
         /** Trim empty lines, as well as whitespace from the start and end of each line.
          * @param {string} text
          * @returns {string} */
-        trim(text) {
+        trim_lines(text) {
             return text
                 .split('\n')
                 .map(line => line.trim())
