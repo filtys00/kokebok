@@ -132,6 +132,22 @@ Vue.createApp({
             } };
         },
 
+        /** Run `action`, ensuring that pending recipe and confirm are cleared.
+         * @param {() => Promise<void>} action */
+        async ensure_dialogs_are_closed(action) {
+            if (this.pending_recipe && this.has_pending_recipe_changed()) {
+                this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
+                    this.remove_pending_recipe();
+                    this.confirm = null;
+                    await action();
+                });
+                return;
+            }
+            this.remove_pending_recipe();
+            this.confirm = null;
+            await action();
+        },
+
         // Update values
         
         /** Update the window title based on `recipe`.
@@ -172,18 +188,12 @@ Vue.createApp({
         },
 
         /** Update the selected recipe to the one with `recipe_id`.
-         * @param {number?} recipe_id */
+         * @param {number} recipe_id */
         async update_recipe(recipe_id) {
-            if (recipe_id === null) {
-                this.recipe = null;
-                this.remove_pending_recipe();
-                return;
-            }
             try {
                 const recipe_response = await fetch('/api/recipe/' + recipe_id);
                 const recipe = await recipe_response.json();
                 this.recipe = recipe;
-                this.remove_pending_recipe();
             } catch (e) {
                 this.errors.push({ message: 'Klarte ikkje henta oppskrift', error: e });
                 throw new Error(`Could not get recipe (ID: ${recipe_id})`, { cause: e });
@@ -386,27 +396,23 @@ Vue.createApp({
         /** Open `recipe_id`.
          * @param {number} recipe_id */
         async recipe_open(recipe_id) {
-            if (this.pending_recipe && this.has_pending_recipe_changed()) {
-                this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
-                    this.remove_pending_recipe();
-                    await this.recipe_open(recipe_id);
+            await this.ensure_dialogs_are_closed(async () => {
+                await this.while_loading(async () => {
+                    const old_recipe = this.recipe;
+                    await this.update_recipe(recipe_id);
+                    // Push new history state with old tab title, to have the correct name in the log.
+                    this.update_title(old_recipe);
+                    window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
+                    this.update_title(this.recipe);
                 });
-                return
-            }
-
-            await this.while_loading(async () => {
-                const old_recipe = this.recipe;
-                await this.update_recipe(recipe_id);
-                // Push new history state with old tab title, to have the correct name in the log.
-                this.update_title(old_recipe);
-                window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
-                this.update_title(this.recipe);
             });
         },
 
         /** Start editing a new recipe. */
         async recipe_new() {
-            this.set_pending_recipe(NEW_RECIPE_TEMPLATE);
+            await this.ensure_dialogs_are_closed(async () => {
+                this.set_pending_recipe(NEW_RECIPE_TEMPLATE);
+            });
         },
 
         /** Delete the selected recipe. */
@@ -446,20 +452,14 @@ Vue.createApp({
 
         /** Stop editing whitout saving the changes. */
         recipe_edit_close() {
-            if (!this.has_pending_recipe_changed()) {
-                this.remove_pending_recipe();
-                return;
-            }
-
-            this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
-                this.remove_pending_recipe();
-            });
+            this.ensure_dialogs_are_closed(async () => {});
         },
 
         /** Stop editing and save the changes. */
         async recipe_edit_save() {
             await this.while_loading(async () => {
                 const recipe_id = await this.upload_pending_recipe();
+                this.remove_pending_recipe();
                 await this.update_recipes();
                 await this.update_recipe(recipe_id);
                 await this.update_tags();
