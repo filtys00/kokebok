@@ -10,10 +10,11 @@
             <h1 id="profile-username">Profil</h1>
             <div id="profile-options">
                 <form id="delete-user-form">
-                    <input type="submit" value="Slett bruker">
+                    <input class="text-button" type="submit" value="Slett bruker">
                 </form>
             </div>
-            <a id="download-user-data" href="/api/user/data">Klikk her for å laste ned brukerdata</a>
+            <button class="text-button" onclick="downloadUserData()">Last ned brukerdata</button>
+            <button class="text-button" onclick="logout()" id="logout-button">Logg ut</button>
         </div>
     </main>
 {% endblock %}

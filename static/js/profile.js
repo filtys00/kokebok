@@ -20,3 +20,19 @@ deletionForm.addEventListener('submit', async (event) => {
     });
     window.location.href = '/';
 });
+
+function downloadUserData() {
+    window.location.href = '/api/user/data';
+}
+
+function logout() {
+    fetch('/logout', {
+        method: 'POST'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            window.location.href = '/login';
+        }
+    });
+}

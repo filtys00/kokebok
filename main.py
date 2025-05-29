@@ -49,7 +49,7 @@ def routeLogin():
         print(user_id)
 
         if user_id == None:
-            return jsonify(success=False, message='Invalid username or password'), 200
+            return jsonify(success=False, message='Feil brukernamn eller passord'), 200
         else:
             session['user_id'] = user_id
             session['username'] = username

@@ -45,6 +45,26 @@ label > input[type="file"] {
     justify-content: center;
     align-items: center;
 }
+.text-button {
+    padding: 0.3rem;
+    border-radius: 0.3rem;
+    font-size: 0.8rem;
+    text-align: center;
+    font-weight: bold;
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+}
+
+.text-button:hover {
+    background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
+}
+
+input[type="submit"].text-button {
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    border: none;
+}
+input[type="submit"].text-button:hover {
+    background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
+}
 
 /* # Navigation bar */
 
@@ -91,7 +111,7 @@ div > .nav-link {
     width: 700px;
     background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
     box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
-    padding-bottom: 0.4rem;
+    padding: 1rem;
 }
 
 /* # Login and register pages */
@@ -124,7 +144,8 @@ div > .nav-link {
     width: 400px;
     background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
     box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
-    padding-bottom: 0.4rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
 }
 
 /* # Profile page */
@@ -140,6 +161,8 @@ div > .nav-link {
     width: 400px;
     background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
     box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    padding: 1rem;
 }
 
 #profile-options {
@@ -150,21 +173,6 @@ div > .nav-link {
     gap: 1rem;
 }
 
-a#download-user-data {
-    text-decoration: none;
-    color: black;
-    cursor: pointer;
-    font-size: larger;
-    padding: 0.2rem;
-    margin-left: 0.4rem;
-    border-radius: 0.5rem;
-    border-radius: 0;
-    
-}
-
-a#download-user-data:hover {
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
-}
 
 /* # Recipes page */
 
