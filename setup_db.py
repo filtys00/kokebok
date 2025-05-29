@@ -59,7 +59,7 @@ IngredientGroup(None, '''7 dl hvetemel
         name = 'Dronning Maud',
         note = 'Bør lage 1,4 porsjon for en stor skål.\nHusk tiden! Bland fort.',
         tags = {'Dessert'},
-        image_file_names = [],
+        image_file_names = ['dronning_maud_1.jpg', 'dronning_maud_2.jpg', 'dronning_maud_3.jpg'],
         ingredient_groups = [
 IngredientGroup(None, '''5 dl kremfløte
 5 egg
@@ -240,7 +240,7 @@ IngredientGroup(None, '''75 g smør
 Husk: Ta ut rømmen og kremosten så dei vert romtempererte.
 https://www.matprat.no/oppskrifter/gjester/ostekake-med-gelelokk/''',
         tags = {'Dessert'},
-        image_file_names = [],
+        image_file_names = ['ostekake_1.jpg', 'ostekake_2.jpg', 'ostekake_3.jpg', 'ostekake_4.jpg'],
         ingredient_groups = [
 IngredientGroup('Kjeksbotn', '''250 g Bixit
 100 g smør
