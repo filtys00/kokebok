@@ -9,7 +9,7 @@ Me vil laga ei kokebok kor du kan laga ein brukar, som kan se, laga, redigera og
 
 Kokeboka skal la deg:
 - Laga og sletta ein brukar
-- Henta ut brukerdata
+- Lasta ned brukerdata
 - Logga inn og ut av ein brukar
 - Laga, redigera og sletta ei oppskrift\
   [Se kva ei oppskrift kan innehalda nedanfor](#databasen)
