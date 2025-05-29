@@ -739,7 +739,7 @@ div > .nav-link {
 
 /* Loading spinner and confirm dialog */
 
-#card.loading, #card.confirming {
+#card.loading, #card.confirm {
     overflow: hidden;
 }
 

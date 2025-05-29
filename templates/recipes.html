@@ -42,7 +42,7 @@
     </div>
 
     <ol :class="{ center: !recipes.length }">
-        <li v-for="{ tag, id, name } in recipes_sorted()">
+        <li v-for="{ tag, id, name } in filtered_recipes()">
             <h3 v-if="tag" :title="tag">{{tag}}</h3>
             <a v-else
                :title="name"
@@ -57,12 +57,7 @@
     </button>
 </div>
 
-<div id="card" ref="card" :class="{
-     loading: loading_recipe,
-     editing: pending_recipe,
-     confirming: confirm_recipe,
-     center: !recipe && !pending_recipe,
-}">
+<div id="card" ref="card" :class="{ loading, confirm, editing: pending_recipe, center: !recipe && !pending_recipe }">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
             <input v-model="pending_recipe.name"
@@ -312,13 +307,13 @@
     <div id="spinner" class="center">
         <img src="/static/icons/progress_activity.svg">
     </div>
-    <dialog v-dialog-show="confirm_recipe" id="dialog">
-        <div v-if="confirm_recipe" class="center">
+    <dialog v-dialog-show="confirm" id="dialog">
+        <div v-if="confirm" class="center">
             <div id="dialog-center">
-                <p>{{confirm_recipe.question}}</p>
+                <p>{{confirm.question}}</p>
                 <div class="buttons">
-                    <button @click="confirm_recipe.action">Ja</button>
-                    <button @click="confirm_recipe = null">Nei</button>
+                    <button @click="confirm.action">Ja</button>
+                    <button @click="confirm = null">Nei</button>
                 </div>
             </div>
         </div>

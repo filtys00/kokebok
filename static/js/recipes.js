@@ -37,6 +37,13 @@ const NEW_RECIPE_TEMPLATE = {
  * @prop {number} time_created
  * @prop {number} time_changed
  * 
+ * @typedef RecipeSummary
+ * @prop {number} id
+ * @prop {string} name
+ * @prop {string[]} tags
+ * @prop {number} time_created
+ * @prop {number} time_changed
+ * 
  * @typedef PendingImage
  * @prop {string?} image_file_name
  * @prop {string?} image_url
@@ -50,95 +57,85 @@ const NEW_RECIPE_TEMPLATE = {
 Vue.createApp({
     data() {
         return {
+            /** Weather the loading spinner is visible.
+             * @type {null|false|true} */
+            loading: null,
+            /** Confirmation request for the user.
+             * @type {{ question: string, action: () => Promise<void> }?} */
+            confirm: null,
+
+            /** List of all recipes owned by the logged in user.
+             * @type {RecipeSummary[]} */
             recipes: [],
+            /** List of all tags used by logged in user.
+             * @type {string[]} */
             tags: [],
-            loading_recipe: null,
-            confirm_recipe: null,
+            /** Selected recipe.
+             * @type {Recipe} */
             recipe: null,
+
+            /** Recipe that is pending to be uploaded to the server.
+             * @type {PendingRecipe} */
             pending_recipe: null,
-            errors: [],
+
+            /** Search string for the recipe list.
+             * @type {string} */
             search: '',
-            sort_by: localStorage.getItem('sort_by') ?? 'name', // name, time_created, time_changed
-            sort_order: localStorage.getItem('sort_order') ?? 'desc', // asc, desc
+            /** What value to sort recipes in the recipe list by.
+             * @type {'name'|'time_created'|'time_changed'} */
+            sort_by: localStorage.getItem('sort_by') ?? 'name',
+            /** What direction to sort the recipe list in.
+             * @type {'asc'|'desc'} */
+            sort_order: localStorage.getItem('sort_order') ?? 'desc',
+            /** Weather to group recipes in the recipe list by tags.
+             * @type {boolean} */
             group_by_tag: localStorage.getItem('group_by_tag') === 'true',
+            /** Only show recipes in the recipe list that is tagged with a certain tag.
+             * @type {string?} */
             selected_tag: null,
+
+            /** List of error messages.
+             * @type {{ message: string, error: Error }[]} */
+            errors: [],
         }
     },
     methods: {
-        // Helpers
+        // Dialog helpers
 
-        /**
-         * @param {number} seconds Unix time
-         * @returns {string} the time formatted as a human-readable string
-         */
-        format_time(seconds) {
-            return new Date(seconds * 1000).toLocaleString('nn', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit',
-            });
-        },
-        /**
-         * Trim empty lines, as well as whitespace from the start and end of each line.
-         * 
-         * @param {string} text text to trim
-         * @returns {string} trimmed text
-         */
-        trim(text) {
-            return text
-                .split('\n')
-                .map(line => line.trim())
-                .filter(line => line.length > 0)
-                .join('\n');
+        /** Run `run` while showing a loading spinner.
+         * @param {() => Promise<void>} run */
+        async while_loading(run) {
+            if (this.loading !== null) { return }
+            this.loading = false;
+            setTimeout(() => { if (this.loading === false) {
+                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+                this.loading = true;
+            } }, LOADING_SPINNER_DELAY);
+            try {
+                await run();
+            } catch (e) {
+                console.error(e);
+            } finally {
+                this.loading = null;
+                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+            }
         },
 
-        // State changers
-
-        /**
-         * Returns `recipes` sorted according to the settings.
-         * 
-         * @returns {({ tag: string }|{ id: number, name: string })[]}
-         */
-        recipes_sorted() {
-            const search_lowercase = this.search.toLowerCase();
-            let recipes = this.recipes.filter(recipe => recipe.name.toLowerCase().includes(search_lowercase));
-
-            if (this.selected_tag) {
-                recipes = recipes.filter(recipe => recipe.tags.includes(this.selected_tag));
-            }
-
-            if (this.sort_by === 'name') {
-                // Recipes is already sorted by name in 'update_recipes'
-            } else if (this.sort_by === 'time_created') {
-                recipes.sort((a, b) => b.time_created - a.time_created)
-            } else if (this.sort_by === 'time_changed') {
-                recipes.sort((a, b) => b.time_changed - a.time_changed)
-            }
-            if (this.sort_order === 'asc') {
-                recipes.reverse();
-            }
-
-            if (this.group_by_tag) {
-                const tag_groups = [];
-                for (const recipe of recipes) {
-                    for (const tag of recipe.tags.length > 0 ? recipe.tags : ['Utan etikett']) {
-                        let group = tag_groups.find(group => group.tag === tag);
-                        if (!group) {
-                            group = { tag, recipes: [] };
-                            tag_groups.push(group);
-                        }
-                        group.recipes.push(recipe);
-                    }
-                }
-                recipes = tag_groups.flatMap(group => [{ tag: group.tag }, ...group.recipes]);
-            }
-
-            return recipes;
+        /** Ask the user to confirm something.
+         * @param {string} question what to confirm
+         * @param {() => Promise<void>} action function to run if they answer 'yes' */
+        open_confirm_dialog(question, action) {
+            this.$refs.card.scroll({ top: 0, behavior: 'instant' });
+            this.confirm = { question, action: async () => {
+                await action();
+                this.confirm = null;
+            } };
         },
 
-        /** @param {Recipe} recipe the recipe to base the tab title on */
+        // Update values
+        
+        /** Update the window title based on `recipe`.
+         * @param {Recipe} recipe */
         update_title(recipe) {
             if (recipe) {
                 document.title = `${recipe.name} | ${TAB_TITLE_NAME}`;
@@ -146,7 +143,8 @@ Vue.createApp({
                 document.title = TAB_TITLE_NAME;
             }
         },
-        /** Update the list of recipes owned by the user. */
+
+        /** Update the list of recipes owned by the logged in user. */
         async update_recipes() {
             try {
                 const recipes_response = await fetch('/api/recipes');
@@ -159,7 +157,8 @@ Vue.createApp({
                 throw new Error(`Could not get list of recipe`, { cause: e });
             }
         },
-        /** Update the list of tags previously used by the user. */
+
+        /** Update the list of tags used by the logged in user. */
         async update_tags() {
             try {
                 const response = await fetch('/api/tags');
@@ -172,102 +171,9 @@ Vue.createApp({
             }
         },
 
-        /**
-         * Ask the user to confirm something.
-         * 
-         * @param {string} question what to confirm
-         * @param {() => Promise<void>} action what to run if they answear yes
-         */
-        open_confirm_dialog(question, action) {
-            this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-            this.confirm_recipe = { question, action: async () => {
-                await action();
-                this.confirm_recipe = null;
-            } };
-        },
-
-        /** @param {() => Promise<void>} run function to run while showing the loading spinner */
-        async while_loading(run) {
-            if (this.loading_recipe !== null) { return }
-            this.loading_recipe = false;
-            setTimeout(() => { if (this.loading_recipe === false) {
-                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-                this.loading_recipe = true;
-            } }, LOADING_SPINNER_DELAY);
-            try {
-                await run();
-            } catch (e) {
-                console.error(e);
-            } finally {
-                this.loading_recipe = null;
-                this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-            }
-        },
-        /**
-         * Set `pending_recipe` to a modified copy of `recipe`.
-         * 
-         * @param {Recipe} recipe
-         */
-        set_pending_recipe(recipe) {
-            this.pending_recipe = JSON.parse(JSON.stringify(recipe));
-            this.pending_recipe.images = recipe.image_file_names.map(image_file_name => {
-                return { image_file_name }
-            });
-        },
-        /** Set `pending_recipe` to `null`; cleans up all object URLs. */
-        remove_pending_recipe() {
-            if (this.pending_recipe === null) { return; }
-            this.pending_recipe.images
-                .filter(step => step.image_url)
-                .forEach(step => URL.revokeObjectURL(step.image_url));
-            this.pending_recipe.steps
-                .filter(step => step.image_url)
-                .forEach(step => URL.revokeObjectURL(step.image_url));
-            this.pending_recipe = null;
-        },
-        /** Check if the content of `pending_recipe` has changed from `recipe`. */
-        has_pending_recipe_changed() {
-            const recipe = this.recipe;
-            const pending_recipe = this.pending_recipe;
-
-            // Name, note and tags
-            if (recipe.name !== pending_recipe.name) { console.log('name'); return true; }
-            if ((recipe.note ?? '') !== pending_recipe.note) { console.log('note'); return true; }
-            if (new Set(recipe.tags).symmetricDifference(new Set(pending_recipe.tags)).size) {
-                console.log('tags'); return true;
-            }
-
-            // Image file names
-            if (pending_recipe.images.some(image => image.image_file)) { console.log('image in images'); return true; }
-            const pending_image_file_names = pending_recipe.images.map(image => image.image_file_name);
-            if (JSON.stringify(recipe.image_file_names) !== JSON.stringify(pending_image_file_names)) {
-                console.log('images'); return true;
-            }
-
-            // Ingredient groups
-            if (recipe.ingredient_groups.length !== pending_recipe.ingredient_groups.length) { console.log('ingredients length'); return true; }
-            for (let i = 0; i < recipe.ingredient_groups.length; i++) {
-                if (recipe.ingredient_groups[i].group_name !== pending_recipe.ingredient_groups[i].group_name) {
-                    console.log('group name'); return true;
-                }
-                if (recipe.ingredient_groups[i].ingredients !== pending_recipe.ingredient_groups[i].ingredients) {
-                    console.log('group ingredients'); return true;
-                }
-            }
-
-            // Steps
-            if (recipe.steps.length !== pending_recipe.steps.length) { console.log('steps length'); return true; }
-            for (let i = 0; i < recipe.steps.length; i++) {
-                if (pending_recipe.steps[i].image_file) { console.log('image in steps'); return true; }
-                if (recipe.steps[i].text !== pending_recipe.steps[i].text) { console.log('step text'); return true; }
-                if ((recipe.steps[i].tip ?? '') !== (pending_recipe.steps[i].tip ?? '')) { console.log('step tip'); return true; }
-                if (recipe.steps[i].image_file_name !== pending_recipe.steps[i].image_file_name) { console.log('step image'); return true; }
-            }
-
-            return false;
-        },
-        /** @param {number?} recipe_id the ID of the recipe to select */
-        async select_recipe(recipe_id) {
+        /** Update the selected recipe to the one with `recipe_id`.
+         * @param {number?} recipe_id */
+        async update_recipe(recipe_id) {
             if (recipe_id === null) {
                 this.recipe = null;
                 this.remove_pending_recipe();
@@ -283,11 +189,32 @@ Vue.createApp({
                 throw new Error(`Could not get recipe (ID: ${recipe_id})`, { cause: e });
             }
         },
-        /**
-         * Save the pending recipe to the server.
-         * 
-         * @returns {number} the ID of the uploaded recipe
-         */
+
+        // Pending recipe
+
+        /** Set the pending recipe to a modified copy of `recipe`.
+         * @param {Recipe} recipe */
+        set_pending_recipe(recipe) {
+            this.pending_recipe = JSON.parse(JSON.stringify(recipe));
+            this.pending_recipe.images = recipe.image_file_names.map(image_file_name => {
+                return { image_file_name }
+            });
+        },
+
+        /** Clear the pending recipe. */
+        remove_pending_recipe() {
+            if (this.pending_recipe === null) { return; }
+            this.pending_recipe.images
+                .filter(step => step.image_url)
+                .forEach(step => URL.revokeObjectURL(step.image_url));
+            this.pending_recipe.steps
+                .filter(step => step.image_url)
+                .forEach(step => URL.revokeObjectURL(step.image_url));
+            this.pending_recipe = null;
+        },
+
+        /** Save the pending recipe to the server.
+         * @returns {number} the ID of the saved recipe */
         async upload_pending_recipe() {
             try {
                 const form_data = new FormData();
@@ -329,7 +256,93 @@ Vue.createApp({
                 throw new Error(`Could not update recipe (ID: ${this.pending_recipe.id})`, { cause: e });
             }
         },
-        /** @param {number} recipe_id the ID of the recipe to delete from the server */
+
+        /** Check if the content of the pending recipe and the selected recipe differ.
+         * @returns {boolean} */
+        has_pending_recipe_changed() {
+            const recipe = this.recipe;
+            const pending_recipe = this.pending_recipe;
+
+            // Name, note and tags
+            if (recipe.name !== pending_recipe.name) { console.log('name'); return true; }
+            if ((recipe.note ?? '') !== pending_recipe.note) { console.log('note'); return true; }
+            if (new Set(recipe.tags).symmetricDifference(new Set(pending_recipe.tags)).size) {
+                console.log('tags'); return true;
+            }
+
+            // Image file names
+            if (pending_recipe.images.some(image => image.image_file)) { console.log('image in images'); return true; }
+            const pending_image_file_names = pending_recipe.images.map(image => image.image_file_name);
+            if (JSON.stringify(recipe.image_file_names) !== JSON.stringify(pending_image_file_names)) {
+                console.log('images'); return true;
+            }
+
+            // Ingredient groups
+            if (recipe.ingredient_groups.length !== pending_recipe.ingredient_groups.length) { console.log('ingredients length'); return true; }
+            for (let i = 0; i < recipe.ingredient_groups.length; i++) {
+                if (recipe.ingredient_groups[i].group_name !== pending_recipe.ingredient_groups[i].group_name) {
+                    console.log('group name'); return true;
+                }
+                if (recipe.ingredient_groups[i].ingredients !== pending_recipe.ingredient_groups[i].ingredients) {
+                    console.log('group ingredients'); return true;
+                }
+            }
+
+            // Steps
+            if (recipe.steps.length !== pending_recipe.steps.length) { console.log('steps length'); return true; }
+            for (let i = 0; i < recipe.steps.length; i++) {
+                if (pending_recipe.steps[i].image_file) { console.log('image in steps'); return true; }
+                if (recipe.steps[i].text !== pending_recipe.steps[i].text) { console.log('step text'); return true; }
+                if ((recipe.steps[i].tip ?? '') !== (pending_recipe.steps[i].tip ?? '')) { console.log('step tip'); return true; }
+                if (recipe.steps[i].image_file_name !== pending_recipe.steps[i].image_file_name) { console.log('step image'); return true; }
+            }
+
+            return false;
+        },
+
+        // Other
+
+        /** Get a list of recipes filtered according to the settings.
+         * @returns {({ tag: string }|{ id: number, name: string })[]} */
+        filtered_recipes() {
+            const search_lowercase = this.search.toLowerCase();
+            let recipes = this.recipes.filter(recipe => recipe.name.toLowerCase().includes(search_lowercase));
+
+            if (this.selected_tag) {
+                recipes = recipes.filter(recipe => recipe.tags.includes(this.selected_tag));
+            }
+
+            if (this.sort_by === 'name') {
+                // Recipes is already sorted by name in 'update_recipes'
+            } else if (this.sort_by === 'time_created') {
+                recipes.sort((a, b) => b.time_created - a.time_created)
+            } else if (this.sort_by === 'time_changed') {
+                recipes.sort((a, b) => b.time_changed - a.time_changed)
+            }
+            if (this.sort_order === 'asc') {
+                recipes.reverse();
+            }
+
+            if (this.group_by_tag) {
+                const tag_groups = [];
+                for (const recipe of recipes) {
+                    for (const tag of recipe.tags.length > 0 ? recipe.tags : ['Utan etikett']) {
+                        let group = tag_groups.find(group => group.tag === tag);
+                        if (!group) {
+                            group = { tag, recipes: [] };
+                            tag_groups.push(group);
+                        }
+                        group.recipes.push(recipe);
+                    }
+                }
+                recipes = tag_groups.flatMap(group => [{ tag: group.tag }, ...group.recipes]);
+            }
+
+            return recipes;
+        },
+
+        /** Delete the recipe on the server with `recipe_id`.
+         * @param {number} recipe_id */
         async delete_recipe(recipe_id) {
             try {
                 const recipe_response = await fetch('/api/recipe/' + recipe_id, { method: 'DELETE' });
@@ -342,33 +355,36 @@ Vue.createApp({
             }
         },
 
-        // Listeners
+        // Helpers
 
-        /**
-         * @param {object} object
-         * @param {File?} file
-         */
-        set_image_file(object, file) {
-            if (object.image_url) {
-                URL.revokeObjectURL(object.image_url);
-            }
-            if (file) {
-                object.image_file_name = file.name;
-                object.image_url = URL.createObjectURL(file);
-                object.image_file = file;
-            } else {
-                object.image_file_name = null;
-                delete object.image_url;
-                delete object.image_file;
-            }
+        /** Format `seconds` to a be human-readable.
+         * @param {number} seconds Unix time
+         * @returns {string} */
+        format_time(seconds) {
+            return new Date(seconds * 1000).toLocaleString('nn', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+            });
         },
 
-        /**
-         * Update the selected recipe, along with the tab title and history.
-         * 
-         * @param {number} recipe_id the ID of the recipe to open
-         * @see select_recipe
-         */
+        /** Trim empty lines, as well as whitespace from the start and end of each line.
+         * @param {string} text
+         * @returns {string} */
+        trim(text) {
+            return text
+                .split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0)
+                .join('\n');
+        },
+
+        // Actions
+
+        /** Open `recipe_id`.
+         * @param {number} recipe_id */
         async recipe_open(recipe_id) {
             if (this.pending_recipe && this.has_pending_recipe_changed()) {
                 this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
@@ -380,37 +396,19 @@ Vue.createApp({
 
             await this.while_loading(async () => {
                 const old_recipe = this.recipe;
-                await this.select_recipe(recipe_id);
+                await this.update_recipe(recipe_id);
                 // Push new history state with old tab title, to have the correct name in the log.
                 this.update_title(old_recipe);
                 window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
                 this.update_title(this.recipe);
             });
         },
-        /** Start editing the selected recipe. */
-        recipe_edit_open() {
-            this.set_pending_recipe(this.recipe);
-        },
-        /** Stop editing the selected recipe, discarding the changes. */
-        recipe_edit_close() {
-            if (!this.has_pending_recipe_changed()) {
-                this.remove_pending_recipe();
-                return;
-            }
 
-            this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
-                this.remove_pending_recipe();
-            });
+        /** Start editing a new recipe. */
+        async recipe_new() {
+            this.set_pending_recipe(NEW_RECIPE_TEMPLATE);
         },
-        /** Stop editing the selected recipe, saving the changes. */
-        async recipe_edit_save() {
-            await this.while_loading(async () => {
-                const recipe_id = await this.upload_pending_recipe();
-                await this.update_recipes();
-                await this.select_recipe(recipe_id);
-                await this.update_tags();
-            });
-        },
+
         /** Delete the selected recipe. */
         async recipe_delete() {
             this.open_confirm_dialog(`Vil du sletta «${this.recipe.name}»?`, async () => {
@@ -427,25 +425,73 @@ Vue.createApp({
                     } else {
                         new_recipe_id = this.recipes[old_recipe_index + 1].id;
                     }
-                    await this.select_recipe(new_recipe_id);
+                    await this.update_recipe(new_recipe_id);
                     await this.update_recipes();
                     await this.update_tags();
                 });
             });
         },
-        /** Prompt to print the page. */
+
+        /** Prompt the user to print the selected recipe. */
         recipe_print() {
             window.print();
         },
-        /** Start editing a new recipe. */
-        async recipe_new() {
-            this.set_pending_recipe(NEW_RECIPE_TEMPLATE);
+
+        // Edit actions
+
+        /** Start editing the selected recipe. */
+        recipe_edit_open() {
+            this.set_pending_recipe(this.recipe);
         },
-        async popstate_event_listener(e) {
-            await this.while_loading(async () => {
-                await this.select_recipe(e.state.recipe_id);
+
+        /** Stop editing whitout saving the changes. */
+        recipe_edit_close() {
+            if (!this.has_pending_recipe_changed()) {
+                this.remove_pending_recipe();
+                return;
+            }
+
+            this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
+                this.remove_pending_recipe();
             });
         },
+
+        /** Stop editing and save the changes. */
+        async recipe_edit_save() {
+            await this.while_loading(async () => {
+                const recipe_id = await this.upload_pending_recipe();
+                await this.update_recipes();
+                await this.update_recipe(recipe_id);
+                await this.update_tags();
+            });
+        },
+ 
+        /** Set image values from `file` on `object`.
+         * @param {{ image_file_name: string?, image_url?: string, image_file?: File; }} object
+         * @param {File?} file */
+        set_image_file(object, file) {
+            if (object.image_url) {
+                URL.revokeObjectURL(object.image_url);
+            }
+            if (file) {
+                object.image_file_name = file.name;
+                object.image_url = URL.createObjectURL(file);
+                object.image_file = file;
+            } else {
+                object.image_file_name = null;
+                delete object.image_url;
+                delete object.image_file;
+            }
+        },
+
+        // Listeners
+
+        async popstate_event_listener(e) {
+            await this.while_loading(async () => {
+                await this.update_recipe(e.state.recipe_id);
+            });
+        },
+
         async beforeunload_event_listener(e) {
             if (this.pending_recipe && this.has_pending_recipe_changed()) {
                 e.preventDefault();
@@ -465,7 +511,7 @@ Vue.createApp({
         const params = new URLSearchParams(window.location.search);
         if (params.has('recipe')) {
             await this.while_loading(async () => {
-                await this.select_recipe(Number(params.get('recipe')));
+                await this.update_recipe(Number(params.get('recipe')));
             });
         }
 
