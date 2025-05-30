@@ -58,8 +58,8 @@ Vue.createApp({
     data() {
         return {
             /** Weather the loading spinner is visible.
-             * @type {null|false|true} */
-            loading: null,
+             * @type {'hidden'|'pending'|'visible'} */
+            loading: 'hidden',
             /** Confirmation request for the user.
              * @type {{ question: string, action: () => Promise<void> }?} */
             confirm: null,
@@ -105,18 +105,18 @@ Vue.createApp({
         /** Run `run` while showing a loading spinner.
          * @param {() => Promise<void>} run */
         async while_loading(run) {
-            if (this.loading !== null) { return }
-            this.loading = false;
-            setTimeout(() => { if (this.loading === false) {
+            if (this.loading !== 'hidden') { return; }
+            this.loading = 'pending';
+            setTimeout(() => { if (this.loading === 'pending') {
                 this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-                this.loading = true;
+                this.loading = 'visible';
             } }, LOADING_SPINNER_DELAY);
             try {
                 await run();
             } catch (e) {
                 console.error(e);
             } finally {
-                this.loading = null;
+                this.loading = 'hidden';
                 this.$refs.card.scroll({ top: 0, behavior: 'instant' });
             }
         },

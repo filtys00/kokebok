@@ -57,7 +57,12 @@
     </button>
 </div>
 
-<div id="card" ref="card" :class="{ loading, confirm, editing: pending_recipe, center: !recipe && !pending_recipe }">
+<div id="card" ref="card" :class="{
+    loading: loading === 'visible',
+    confirm,
+    editing: pending_recipe,
+    center: !recipe && !pending_recipe
+}">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
             <input placeholder="Namn" required v-model.trim="pending_recipe.name">
