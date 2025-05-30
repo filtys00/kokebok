@@ -499,7 +499,14 @@ Vue.createApp({
         },
     },
     watch: {
-        recipe(value) { this.update_title(value); },
+        recipe(value) {
+            this.update_title(value);
+            if (value) {
+                localStorage.setItem('recipe_id', value.id);
+            } else {
+                localStorage.removeItem('recipe_id');
+            }
+        },
         sort_by(value)      { localStorage.setItem('sort_by',      value); },
         sort_order(value)   { localStorage.setItem('sort_order',   value); },
         group_by_tag(value) { localStorage.setItem('group_by_tag', value); },
@@ -508,10 +515,23 @@ Vue.createApp({
         await this.update_recipes();
         await this.update_tags();
 
+        /** Returns `recipe_id` as a number if the recipe exists.
+         * @param {string?} recipe_id
+         * @returns {number?} */
+        const if_recipe_exists = (recipe_id) => {
+            if (!recipe_id) { return null; }
+            recipe_id = Number(recipe_id);
+            const recipe = this.recipes.find(recipe => recipe.id === recipe_id);
+            return recipe.id;
+        }
+
         const params = new URLSearchParams(window.location.search);
-        if (params.has('recipe')) {
+        const recipe_id = if_recipe_exists(params.get('recipe'))
+                       ?? if_recipe_exists(localStorage.getItem('recipe_id'))
+                       ?? this.recipes.at(0)?.id ?? null;
+        if (recipe_id !== null) {
             await this.while_loading(async () => {
-                await this.update_recipe(Number(params.get('recipe')));
+                await this.update_recipe(recipe_id);
             });
         }
 
