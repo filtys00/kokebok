@@ -749,6 +749,8 @@ div > .nav-link {
 }
 
 #card #spinner, #card #dialog {
+    margin: 0;
+
     position: absolute;
     top: 0;
     left: 0;
@@ -758,7 +760,6 @@ div > .nav-link {
     background-color: color-mix(in srgb, var(--primary-color-5) 10%, transparent);
 }
 #card #dialog {
-    margin: 0;
     padding: 0;
     border: none;
 
