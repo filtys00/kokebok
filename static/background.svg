@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+    <line x1="0"  y1="0"
+          x2="48" y2="48"
+          style="stroke: color-mix(in srgb, #B94ABC 6%, white); stroke-width: 4" />
+    <line x1="48" y1="0"
+          x2="0"  y2="48"
+          style="stroke: color-mix(in srgb, #B94ABC 6%, white); stroke-width: 4" />
+</svg>

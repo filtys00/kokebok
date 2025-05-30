@@ -14,6 +14,9 @@ body {
     flex-direction: column;
     font-family: Arial, sans-serif;
     background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
+    background-image: url('/static/background.svg');
+    background-repeat: repeat;
+    background-size: 10rem 10rem;
 }
 
 p, h2, h3, h4 {
