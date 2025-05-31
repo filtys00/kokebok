@@ -372,6 +372,7 @@ Vue.createApp({
          * @returns {string} */
         format_time(seconds) {
             return new Date(seconds * 1000).toLocaleString('nn', {
+                timeZone: 'Europe/Oslo',
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
