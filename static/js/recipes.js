@@ -3,6 +3,9 @@ import * as Vue from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js';
 /** How many milliseconds to wait before showing the loading spinner. */
 const LOADING_SPINNER_DELAY = 200;
 
+/** Timeout for `fetch` calls in milliseconds . */
+const FETCH_TIMEOUT = 4000;
+
 /** The name of the website, to be used in the tab title. */
 const TAB_TITLE_NAME = 'Kokebok';
 
@@ -163,7 +166,7 @@ Vue.createApp({
         /** Update the list of recipes owned by the logged in user. */
         async update_recipes() {
             try {
-                const recipes_response = await fetch('/api/recipes');
+                const recipes_response = await fetch('/api/recipes', { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
                 /** @type {{ id: number, name: string }[]} */
                 const recipes = await recipes_response.json();
                 recipes.sort(({ name: a }, { name: b }) => a.localeCompare(b, 'nn'));
@@ -177,7 +180,7 @@ Vue.createApp({
         /** Update the list of tags used by the logged in user. */
         async update_tags() {
             try {
-                const response = await fetch('/api/tags');
+                const response = await fetch('/api/tags', { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
                 /** @type {string[]} */
                 const tags = await response.json();
                 this.tags = tags;
@@ -191,7 +194,9 @@ Vue.createApp({
          * @param {number} recipe_id */
         async update_recipe(recipe_id) {
             try {
-                const recipe_response = await fetch('/api/recipe/' + recipe_id);
+                const recipe_response = await fetch('/api/recipe/' + recipe_id, {
+                    signal: AbortSignal.timeout(FETCH_TIMEOUT),
+                });
                 const recipe = await recipe_response.json();
                 this.recipe = recipe;
             } catch (e) {
@@ -254,6 +259,7 @@ Vue.createApp({
                 form_data.set('recipe', JSON.stringify(recipe));
 
                 const recipe_response = await fetch('/api/recipe/' + (this.pending_recipe.id ?? 'new'), {
+                    signal: AbortSignal.timeout(FETCH_TIMEOUT),
                     method: 'POST',
                     body: form_data,
                 });
@@ -355,7 +361,10 @@ Vue.createApp({
          * @param {number} recipe_id */
         async delete_recipe(recipe_id) {
             try {
-                const recipe_response = await fetch('/api/recipe/' + recipe_id, { method: 'DELETE' });
+                const recipe_response = await fetch('/api/recipe/' + recipe_id, {
+                    signal: AbortSignal.timeout(FETCH_TIMEOUT),
+                    method: 'DELETE',
+                });
                 if (!recipe_response.ok) {
                     throw new Error(`HTTP response is not OK`);
                 }
