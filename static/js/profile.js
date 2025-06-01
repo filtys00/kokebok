@@ -1,4 +1,8 @@
 const deletionForm = document.getElementById('delete-user-form');
+const showProfileButton = document.getElementById('show-profile');
+
+// Select the show profile button on the mobile navbar.
+showProfileButton.classList.add('selected');
 
 deletionForm.addEventListener('submit', async (event) => {
     event.preventDefault();

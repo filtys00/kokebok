@@ -138,6 +138,7 @@ Vue.createApp({
         /** Run `action`, ensuring that pending recipe and confirm are cleared.
          * @param {() => Promise<void>} action */
         async ensure_dialogs_are_closed(action) {
+            hide_recipes();
             if (this.pending_recipe && this.has_pending_recipe_changed()) {
                 this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
                     this.remove_pending_recipe();
@@ -425,6 +426,18 @@ Vue.createApp({
             });
         },
 
+        /** Filter recipes list by `tag`.
+         * @param {string} tag */
+        select_tag(tag) {
+            this.selected_tag = tag;
+            show_recipes();
+        },
+
+        /** Prompt the user to print the selected recipe. */
+        recipe_print() {
+            window.print();
+        },
+
         /** Delete the selected recipe. */
         async recipe_delete() {
             this.open_confirm_dialog(`Vil du sletta «${this.recipe.name}»?`, async () => {
@@ -446,11 +459,6 @@ Vue.createApp({
                     await this.update_tags();
                 });
             });
-        },
-
-        /** Prompt the user to print the selected recipe. */
-        recipe_print() {
-            window.print();
         },
 
         // Edit actions
@@ -505,6 +513,7 @@ Vue.createApp({
         async beforeunload_event_listener(e) {
             if (this.pending_recipe && this.has_pending_recipe_changed()) {
                 e.preventDefault();
+                hide_recipes();
             }
         },
     },

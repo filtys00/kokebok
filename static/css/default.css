@@ -71,8 +71,7 @@ input[type="submit"].text-button:hover {
 
 /* # Navigation bar */
 
-#nav-container {
-
+#top-navbar {
     background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
     box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
     display: flex;
@@ -179,6 +178,102 @@ div > .nav-link {
 
 /* # Recipes page */
 
+/* Mobile layout */
+#bottom-navbar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+
+    display: none;
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
+
+    a {
+        flex-grow: 1;
+        padding: 0.3rem;
+        height: 3rem;
+        cursor: default;
+    }
+    a > img {
+        display: block;
+        margin: auto;
+    }
+    a:hover, a.selected {
+        background-color: color-mix(in srgb, var(--primary-color-1) 35%, white);
+    }
+    a.selected {
+        pointer-events: none;
+    }
+}
+@media only screen and (max-width: calc(18ch + 1rem + 65ch + 4rem + 2rem)) { /* #list width + gap + #card width + #list and #card padding + extra space */
+    :root {
+        --bottom-navbar-height: 3.6rem;
+    }
+    #bottom-navbar {
+        display: flex;
+    }
+    #top-navbar {
+        display: none;
+    }
+    #app.show-recipes #card,
+    #app:not(.show-recipes) #list {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+        background-image: unset;
+        padding-bottom: var(--bottom-navbar-height);
+        height: fit-content;
+    }
+    main {
+        margin: 0 !important;
+    }
+    #list, #card {
+        width: 100% !important;
+        height: fit-content !important;
+        box-shadow: none !important;
+    }
+    #profile, #register, #login {
+        box-sizing: border-box;
+        margin: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+    #spinner, #dialog {
+        position: fixed !important;
+        top: 0;
+        bottom: var(--bottom-navbar-height);
+    }
+    #errors {
+        bottom: calc(var(--bottom-navbar-height) + 1rem) !important;
+    }
+
+    #list {
+        position: relative;
+    }
+    #add-recipe {
+        padding: 0;
+        border-radius: 50%;
+
+        position: fixed;
+        bottom: calc(var(--bottom-navbar-height) + 1rem);
+        right: 1rem;
+
+        box-shadow: 0 0 0.5rem 0.3rem rgba(0, 0, 0, 0.1);
+        
+        img {
+            display: block;
+            width: 4rem !important;
+            height: 4rem !important;
+        }
+    }
+    #list-menu {
+        width: 100%;
+        left: 0 !important;
+        border-radius: 0 !important;
+    }
+}
+
 @media print {
     nav, #list {
         display: none !important;
@@ -263,7 +358,6 @@ div > .nav-link {
     inset: unset;
     display: flex;
     flex-direction: column;
-    align-items: start;
     
     padding: 0 0 0.5rem 0;
     border: none;
@@ -334,14 +428,14 @@ div > .nav-link {
 }
 #list #add-recipe {
     padding-top: 0.2rem;
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
 
     img {
         height: 2.4rem;
     }
 }
 #list #add-recipe:hover {
-    background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color-1) 30%, white);
 }
 #list #selected-tag {
     margin: 0 0.2rem 0.2rem 0.2rem;
@@ -477,6 +571,12 @@ div > .nav-link {
     }
 }
 #card #metadata .buttons {
+    display: flex;
+    align-items: start;
+    justify-content: end;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+
     button {
         border-radius: 0.3rem;
     }
@@ -565,7 +665,9 @@ div > .nav-link {
 #card.editing #images > li,
 #card.editing #steps .image {
     width: fit-content;
-    height: 20ch;
+    width: auto;
+    max-width: 100%;
+    max-height: 20ch;
     border-radius: 0.5rem;
     overflow-x: hidden;
 }
@@ -810,9 +912,9 @@ div > .nav-link {
 
 #errors {
     position: fixed;
-    bottom: 0.5rem;
+    bottom: 1rem;
     width: 100%;
-    margin: 0;
+    margin: 0 1rem;
     padding: 0;
 
     display: flex;
@@ -824,7 +926,7 @@ div > .nav-link {
 }
 
 #errors li {
-    width: 35ch;
+    width: min(35ch, 100% - 2rem);
     border-radius: 0.4rem;
     font-size: 1.2rem;
     overflow: hidden;

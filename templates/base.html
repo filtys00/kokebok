@@ -2,6 +2,7 @@
 <html lang="nn">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/static/css/default.css">
     <link rel="icon" href="/static/icons/menu_book.svg" type="image/svg+xml">
     <script src="/static/js/logout.js" defer></script>
@@ -9,7 +10,7 @@
 </head>
 <body>
     <nav>
-        <div id="nav-container">
+        <div id="top-navbar">
             <div><a class="nav-link" href="/">Heim</a></div>
             {% if user_id != None %}
                 <div><a class="nav-link" id="logout-url" href="/logout">Logg ut</a></div>
@@ -21,5 +22,18 @@
             {% endif %}
         </div>
     </nav>
+
     {% block content %}{% endblock %}
+
+    <nav id="bottom-navbar">
+        <a id="show-recipes" href="/recipes?show-recipes=true">
+            <img src="/static/icons/list_alt.svg">
+        </button>
+        <a id="show-recipe" href="/recipes">
+            <img src="/static/icons/dining.svg">
+        </button>
+        <a id="show-profile" href="/profile">
+            <img src="/static/icons/account_circle.svg">
+        </a>
+    </nav>
 </html>

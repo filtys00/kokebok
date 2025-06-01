@@ -1,8 +1,38 @@
 {% extends "base.html" %}
 {% block head %}
     <title>Kokebok</title>
+    <script>
+        /** Show the recipe list on mobile. */
+        function show_recipes() {
+            document.getElementById('app').classList.add('show-recipes');
+            document.getElementById('show-recipes').classList.add('selected');
+            document.getElementById('show-recipe').classList.remove('selected');
+        }
+        /** Hide the recipe list on mobile. */
+        function hide_recipes() {
+            document.getElementById('app').classList.remove('show-recipes');
+            document.getElementById('show-recipes').classList.remove('selected');
+            document.getElementById('show-recipe').classList.add('selected');
+        }
+    </script>
+    <script type="module"> // Initialize the mobile navbar
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('show-recipes') === 'true') {
+            show_recipes();
+        } else {
+            hide_recipes();
+        }
+        document.getElementById('show-recipes').addEventListener('click', e => {
+            e.preventDefault();
+            show_recipes();
+        });
+        document.getElementById('show-recipe').addEventListener('click', e => {
+            e.preventDefault();
+            hide_recipes();
+        });
+    </script>
     <script type="module" src="/static/js/recipes.js" defer></script>
-    <style>[v-cloak] { display: none !important; }</style>
+    <style>[v-cloak] { visibility: hidden !important; }</style>
 {% endblock %}
 
 {% block content %}
@@ -244,7 +274,7 @@
             <div class="info">
                 <ul id="tags">
                     <li v-for="tag in recipe.tags.toSorted((a, b) => a.localeCompare(b, 'nn'))">
-                        <button @click="selected_tag = tag">{{tag}}</button>
+                        <button @click="select_tag(tag)">{{tag}}</button>
                     </li>
                 </ul>
                 <p>Laga den {{format_time(recipe.time_created)}}</p>
