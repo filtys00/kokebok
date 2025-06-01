@@ -120,6 +120,7 @@ div > .nav-link {
     box-shadow: var(--soft-shadow);
 
     .content {
+        width: 100%;
         margin: 0.5rem;
         display: flex;
         flex-direction: column;
@@ -154,7 +155,7 @@ div > .nav-link {
     }
 }
 
-/* # Login and register pages */
+/* # Login, register and profile pages */
 
 .error {
     background-color: var(--destructive-color);
@@ -173,36 +174,25 @@ div > .nav-link {
     width: auto;
 }
 
-#login, #register {
+#login, #register, #profile {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 1rem;
     margin: auto;
-    margin-top: 1rem;
-    width: 400px;
+    min-width: 30vw;
+    min-height: 35vh;
     background-color: white;
     box-shadow: var(--soft-shadow);
     padding: 1rem;
     border-radius: 0.5rem;
-}
 
-/* # Profile page */
-
-#profile {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    margin: auto;
-    margin-top: 1rem;
-    width: 400px;
-    background-color: white;
-    box-shadow: var(--soft-shadow);
-    border-radius: 0.5rem;
-    padding: 1rem;
+    h1 {
+        width: 60%;
+        padding-bottom: 0.1rem;
+        border-bottom: 1.5px solid var(--primary-color);
+        text-align: center;
+    }
 }
 
 #profile-options {
@@ -212,7 +202,6 @@ div > .nav-link {
     align-items: center;
     gap: 1rem;
 }
-
 
 /* # Recipes page */
 
@@ -277,8 +266,7 @@ div > .nav-link {
         margin: 0;
         width: 100%;
         box-shadow: none;
-    }
-    #home {
+
         h1 {
             width: 100%;
             text-align: center;

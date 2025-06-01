@@ -5,16 +5,14 @@
 {% endblock %}
 
 {% block content %}
-    <main>
-        <div id="profile">
-            <h1 id="profile-username">Brukar</h1>
-            <div id="profile-options">
-                <form id="delete-user-form">
-                    <input class="text-button" type="submit" value="Slett bruker">
-                </form>
-            </div>
-            <button class="text-button" onclick="downloadUserData()">Last ned brukerdata</button>
-            <button class="text-button" onclick="logout()" id="logout-button">Logg ut</button>
+    <main id="profile">
+        <h1 id="profile-username">Brukar</h1>
+        <div id="profile-options">
+            <form id="delete-user-form">
+                <input class="text-button" type="submit" value="Slett bruker">
+            </form>
         </div>
+        <button class="text-button" onclick="downloadUserData()">Last ned brukerdata</button>
+        <button class="text-button" onclick="logout()" id="logout-button">Logg ut</button>
     </main>
 {% endblock %}
