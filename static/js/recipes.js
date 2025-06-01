@@ -277,12 +277,12 @@ Vue.createApp({
         /** Check if the content of the pending recipe and the selected recipe differ.
          * @returns {boolean} */
         has_pending_recipe_changed() {
-            const recipe = this.recipe;
+            const recipe = this.pending_recipe.id ? this.recipe : NEW_RECIPE_TEMPLATE;
             const pending_recipe = this.pending_recipe;
 
             // Name, note and tags
             if (recipe.name !== pending_recipe.name) { console.log('name'); return true; }
-            if ((recipe.note ?? '') !== pending_recipe.note) { console.log('note'); return true; }
+            if ((recipe.note ?? '') !== (pending_recipe.note ?? '')) { console.log('note'); return true; }
             if (new Set(recipe.tags).symmetricDifference(new Set(pending_recipe.tags)).size) {
                 console.log('tags'); return true;
             }
