@@ -19,7 +19,7 @@ body {
     background-size: 10rem 10rem;
 }
 
-p, h2, h3, h4 {
+p, h1, h2, h3, h4 {
     margin: 0;
 }
 ol, ul {
@@ -106,17 +106,52 @@ div > .nav-link {
 /* # Home page */
 
 #home {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
+    min-width: 50vw;
+    min-height: 50vh;
     margin: auto;
-    margin-top: 1rem;
-    width: 700px;
-    background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
-    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
-    padding: 1rem;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+
+    display: flex;
+    gap: 1rem;
+
+    font-size: 1.1rem;
+    background-color: white;
+    box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
+
+    .content {
+        margin: 0.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+    h1 {
+        margin-bottom: 1rem;
+        margin-right: auto;
+        width: 70%;
+        padding-bottom: 0.1rem;
+        border-bottom: 1.5px solid var(--primary-color-1);
+    }
+    .links {
+        margin-top: auto;
+    }
+    a {
+        display: inline-block;
+        padding: 0.3rem 0.5rem;
+        font-size: 1.1rem;
+        border-radius: 0.5rem;
+
+        text-decoration: none;
+        color: currentColor;
+        background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
+    }
+    a:hover {
+        cursor: default;
+        background-color: color-mix(in srgb, var(--primary-color-1) 30%, white);
+    }
+    img {
+        height: 50vh;
+        box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
+    }
 }
 
 /* # Login and register pages */
@@ -242,6 +277,15 @@ div > .nav-link {
         margin: 0;
         width: 100%;
         box-shadow: none;
+    }
+    #home {
+        h1 {
+            width: 100%;
+            text-align: center;
+        }
+        img {
+            display: none;
+        }
     }
     #spinner, #dialog {
         position: fixed !important;

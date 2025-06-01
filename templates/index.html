@@ -4,9 +4,17 @@
 {% endblock %}
 
 {% block content %}
-    <main id="home">
-        <h1>Litt om sida</h1>
-        <p>Dette er ei kokebok for å lagra matoppskrifter med bilder og etikettar.</p>
-        <p>For å komme i gang, vennligst logg inn eller registrer deg.</p>
-    </main>
+
+<main id="home">
+    <div class="content">
+        <h1>Kokebok</h1>
+        <p>Ein nettstad kor du kan lagra oppskriftene dine.</p>
+        <div class="links">
+            <a href="/login">Logg inn</a>
+            <a href="/register">Ny brukar</a>
+        </div>
+    </div>
+    <img src="/static/example_recipe.png" alt="Oppskrift på ein bærpai">
+</main>
+
 {% endblock %}
