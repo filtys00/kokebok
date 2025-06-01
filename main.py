@@ -73,13 +73,13 @@ def route_register():
 @app.route('/profile', methods=['GET'])
 def route_profile():
     if not 'user_id' in session:
-        return redirect(url_for('routeLogin'))
+        return redirect(url_for('route_login'))
     return render_template_with_username('profile.html')
 
 @app.route('/recipes', methods=['GET'])
 def route_recipes():
     if not 'user_id' in session:
-        return redirect(url_for('routeLogin'))
+        return redirect(url_for('route_login'))
     return render_template_with_username('recipes.html')
 
 @app.route('/api/image/<string:file_name>', methods=['GET'])
