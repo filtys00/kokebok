@@ -16,6 +16,8 @@ Lag databasen og legg til testdataa
 Start tenaren  
 `$ python main.py`
 
+Det er ein testkonto med brukarnamnet `brukarnamn` og passordet `passord`.
+
 ## Direkte avhengnadar
 
 | Versjon | Namn
