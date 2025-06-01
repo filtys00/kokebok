@@ -29,15 +29,12 @@ def before_request():
     if not hasattr(g, 'conn'):
         g.conn = create_db_connection()
 
-
-    
-
 @app.route('/', methods=['GET'])
-def routeIndex():
+def route_index():
     return render_template_with_username('index.html')
 
 @app.route('/login', methods=['GET', 'POST'])
-def routeLogin():
+def route_login():
     if request.method == 'GET':
         return render_template_with_username('login.html')
     else:
@@ -56,12 +53,12 @@ def routeLogin():
             return jsonify(success=True, redirect=url_for('route_recipes')), 200
 
 @app.route('/logout', methods=['POST'])
-def routeLogout():
+def route_logout():
     session.pop('user_id', None)
     return jsonify(success=True)
 
 @app.route('/register', methods=['GET', 'POST'])
-def routeRegister():
+def route_register():
     if request.method == 'GET':
         return render_template_with_username('register.html')
     else:
@@ -74,7 +71,7 @@ def routeRegister():
         return response
 
 @app.route('/profile', methods=['GET'])
-def routeProfile():
+def route_profile():
     if not 'user_id' in session:
         return redirect(url_for('routeLogin'))
     return render_template_with_username('profile.html')
