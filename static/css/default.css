@@ -1,10 +1,9 @@
 :root {
-    --primary-color-1: #B94ABC;
-    --primary-color-2: #A727AC;
-    --primary-color-3: #A101A6;
-    --primary-color-4: #7C0180;
-    --primary-color-5: #610065;
-    --destructive: rgb(234, 35, 35);
+    --primary-color: #B94ABC;
+    --primary-color-dark: #610065;
+    --destructive-color: rgb(234, 35, 35);
+    --soft-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
+    --hard-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
 }
 
 body {
@@ -13,7 +12,8 @@ body {
     display: flex;
     flex-direction: column;
     font-family: Arial, sans-serif;
-    background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
+
+    background-color: color-mix(in srgb, var(--primary-color) 4%, white);
     background-image: url('/static/background.svg');
     background-repeat: repeat;
     background-size: 10rem 10rem;
@@ -57,26 +57,26 @@ label > input[type="file"] {
     font-size: 0.8rem;
     text-align: center;
     font-weight: bold;
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
 }
 
 .text-button:hover {
-    background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
 }
 
 input[type="submit"].text-button {
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     border: none;
 }
 input[type="submit"].text-button:hover {
-    background-color: color-mix(in srgb, var(--primary-color-1) 30%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
 }
 
 /* # Navigation bar */
 
 #top-navbar {
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
-    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+    box-shadow: var(--hard-shadow);
     display: flex;
     align-items: center;
     flex-direction: row;
@@ -117,7 +117,7 @@ div > .nav-link {
 
     font-size: 1.1rem;
     background-color: white;
-    box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
+    box-shadow: var(--soft-shadow);
 
     .content {
         margin: 0.5rem;
@@ -129,7 +129,7 @@ div > .nav-link {
         margin-right: auto;
         width: 70%;
         padding-bottom: 0.1rem;
-        border-bottom: 1.5px solid var(--primary-color-1);
+        border-bottom: 1.5px solid var(--primary-color);
     }
     .links {
         margin-top: auto;
@@ -142,22 +142,22 @@ div > .nav-link {
 
         text-decoration: none;
         color: currentColor;
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, white);
     }
     a:hover {
         cursor: default;
-        background-color: color-mix(in srgb, var(--primary-color-1) 30%, white);
+        background-color: color-mix(in srgb, var(--primary-color) 30%, white);
     }
     img {
         height: 50vh;
-        box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
+        box-shadow: var(--soft-shadow);
     }
 }
 
 /* # Login and register pages */
 
 .error {
-    background-color: #fc9999;
+    background-color: var(--destructive-color);
     color: #ffffff;
     padding: 10px;
     border-radius: 5px;
@@ -166,7 +166,7 @@ div > .nav-link {
 }
 #password-requirements {
     display: none;
-    background-color: #fc9999;
+    background-color: var(--destructive-color);
     color: #ffffff;
     padding: 10px;
     border-radius: 5px;
@@ -182,8 +182,8 @@ div > .nav-link {
     margin: auto;
     margin-top: 1rem;
     width: 400px;
-    background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
-    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    background-color: white;
+    box-shadow: var(--soft-shadow);
     padding: 1rem;
     border-radius: 0.5rem;
 }
@@ -199,8 +199,8 @@ div > .nav-link {
     margin: auto;
     margin-top: 1rem;
     width: 400px;
-    background-color: color-mix(in srgb, var(--primary-color-1) 4%, white);
-    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    background-color: white;
+    box-shadow: var(--soft-shadow);
     border-radius: 0.5rem;
     padding: 1rem;
 }
@@ -223,7 +223,7 @@ div > .nav-link {
     width: 100%;
 
     display: none;
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
+    background-color: color-mix(in srgb, var(--primary-color) 20%, white);
 
     a {
         flex-grow: 1;
@@ -237,7 +237,7 @@ div > .nav-link {
         display: block;
     }
     a:hover, a.selected {
-        background-color: color-mix(in srgb, var(--primary-color-1) 35%, white);
+        background-color: color-mix(in srgb, var(--primary-color) 35%, white);
     }
     a.selected {
         pointer-events: none;
@@ -327,7 +327,7 @@ div > .nav-link {
         bottom: calc(var(--bottom-navbar-height) + 1rem);
         right: 1rem;
 
-        box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
+        box-shadow: var(--soft-shadow);
         
         img {
             display: block;
@@ -358,7 +358,7 @@ div > .nav-link {
         print-color-adjust: exact;
     }
     #card #metadata .buttons {
-        display: none;
+        display: none !important;
     }
     #card #images {
         flex-wrap: wrap-reverse;
@@ -377,7 +377,7 @@ div > .nav-link {
     height: 85vh;
     border-radius: 0.3rem;
 
-    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    box-shadow: var(--hard-shadow);
     overflow-y: auto;
 
     background-color: white;
@@ -413,7 +413,7 @@ div > .nav-link {
         border-radius: 0.3rem;
     }
     button:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     img {
         width: 1.4rem;
@@ -429,7 +429,7 @@ div > .nav-link {
     padding: 0 0 0.5rem 0;
     border: none;
     border-radius: 0.5rem;
-    box-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
+    box-shadow: var(--soft-shadow);
     background-color: white;
 
     button, label, h3 {
@@ -441,7 +441,7 @@ div > .nav-link {
         width: calc(100% - 1rem);
         margin: 0.2rem 0.5rem;
         border: none;
-        border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color-1) 50%, white);
+        border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color) 50%, white);
     }
     button {
         padding-left: calc(0.4rem + 0.8rlh + 0.3rem); /* Padding + checkbox width + checkbox gap */
@@ -460,7 +460,7 @@ div > .nav-link {
         height: 0.8rlh;
     }
     label:hover, button:hover, button.selected {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
 }
 #list ol {
@@ -475,7 +475,7 @@ div > .nav-link {
     h3 {
         margin: 0.4rem;
         padding-bottom: 0.1rem;
-        border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color-1) 50%, white);
+        border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color) 50%, white);
         font-size: 1rem;
         text-align: center;
     }
@@ -490,11 +490,11 @@ div > .nav-link {
         cursor: default;
     }
     a:hover, a.selected {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
 }
 #list #add-recipe {
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, white);
+    background-color: color-mix(in srgb, var(--primary-color) 20%, white);
     
     img {
         height: 3rem;
@@ -502,7 +502,7 @@ div > .nav-link {
     }
 }
 #list #add-recipe:hover {
-    background-color: color-mix(in srgb, var(--primary-color-1) 30%, white);
+    background-color: color-mix(in srgb, var(--primary-color) 30%, white);
 }
 #list #selected-tag {
     margin: 0 0.2rem 0.2rem 0.2rem;
@@ -514,7 +514,7 @@ div > .nav-link {
     justify-content: space-between;
     gap: 0.5rem;
 
-    background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
 
     p {
         padding: 0.2rem;
@@ -536,7 +536,7 @@ div > .nav-link {
         border-radius: inherit;
     }
     button:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     img {
         height: 2rem;
@@ -558,7 +558,7 @@ div > .nav-link {
 }
 #card h3 {
     width: fit-content;
-    border-bottom: 1px solid var(--primary-color-1);
+    border-bottom: 1px solid var(--primary-color);
 }
 #card h3 + ol {
     margin-top: 0.5rem;
@@ -593,7 +593,7 @@ div > .nav-link {
 #card:not(.editing) h2,
 #card.editing #header {
     padding-bottom: 0.5rem;
-    border-bottom: 1.5px solid var(--primary-color-1);
+    border-bottom: 1.5px solid var(--primary-color);
     font-size: 2rem;
     text-align: center;
 }
@@ -614,7 +614,7 @@ div > .nav-link {
         border-radius: 0.3rem;
     }
     button:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     img {
         width: 1.8rem;
@@ -649,7 +649,7 @@ div > .nav-link {
         border-radius: 0.3rem;
     }
     button:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     img {
         width: 1.4rem;
@@ -665,7 +665,7 @@ div > .nav-link {
 
     li {
         border-radius: 2rem; 
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     input {
         flex-grow: 1;
@@ -696,7 +696,7 @@ div > .nav-link {
         font-size: inherit;
     }
     button:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     img {
         height: 100%;
@@ -709,7 +709,7 @@ div > .nav-link {
     padding: 0.5rem;
     border-radius: 0.5rem;
     white-space: pre-wrap;
-    background-color: color-mix(in srgb, var(--primary-color-1) 12%, transparent);
+    background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
 }
 
 /* Images */
@@ -808,7 +808,7 @@ div > .nav-link {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: color-mix(in srgb, var(--primary-color-3) 25%, white);
+    background-color: color-mix(in srgb, var(--primary-color) 30%, white);
 
     color: white;
     font-weight: bold;
@@ -821,7 +821,7 @@ div > .nav-link {
     }
 }
 #card #add-image:hover {
-    background-color: color-mix(in srgb, var(--primary-color-3) 30%, white);
+    background-color: color-mix(in srgb, var(--primary-color) 40%, white);
 }
 
 /* Ingredients and steps */
@@ -843,7 +843,7 @@ div > .nav-link {
         opacity: 0.5;
     }
     button:not([disabled]):hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
     img {
         width: 1.4rem;
@@ -874,7 +874,7 @@ div > .nav-link {
     li:not(:last-child) {
         margin-bottom: 0.5rem;
         padding-bottom: 0.5rem;
-        border-bottom: 1px solid color-mix(in srgb, var(--primary-color-5) 20%, transparent);
+        border-bottom: 1px solid color-mix(in srgb, var(--primary-color-dark) 20%, transparent);
     }
 }
 #card:not(.editing) #steps {
@@ -907,7 +907,7 @@ div > .nav-link {
         font-weight: bold;
     }
     button:hover, label:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
 }
 
@@ -930,7 +930,7 @@ div > .nav-link {
     width: 100%;
     height: 100%;
 
-    background-color: color-mix(in srgb, var(--primary-color-5) 10%, transparent);
+    background-color: rgba(0, 0, 0, 0.1);
 }
 #card #dialog {
     padding: 0;
@@ -958,7 +958,7 @@ div > .nav-link {
         font-size: 1.2rem;
     }
     button:hover {
-        background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
+        background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
 }
 
@@ -1004,7 +1004,7 @@ div > .nav-link {
     justify-content: space-between;
 
     text-align: center;
-    background-color: var(--destructive);
+    background-color: var(--destructive-color);
     color: white;
 
     span {
