@@ -236,7 +236,7 @@ div > .nav-link {
         height: fit-content !important;
         box-shadow: none !important;
     }
-    #profile, #register, #login {
+    #profile, #register, #login, #home {
         box-sizing: border-box;
         margin: 0;
         width: 100%;
