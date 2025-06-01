@@ -281,37 +281,67 @@ Vue.createApp({
             const pending_recipe = this.pending_recipe;
 
             // Name, note and tags
-            if (recipe.name !== pending_recipe.name) { console.log('name'); return true; }
-            if ((recipe.note ?? '') !== (pending_recipe.note ?? '')) { console.log('note'); return true; }
+            if (recipe.name !== pending_recipe.name) {
+                console.debug('Name has changed');
+                return true;
+            }
+            if ((recipe.note ?? '') !== (pending_recipe.note ?? '')) {
+                console.debug('Note has changed');
+                return true;
+            }
             if (new Set(recipe.tags).symmetricDifference(new Set(pending_recipe.tags)).size) {
-                console.log('tags'); return true;
+                console.debug('Tags has changed');
+                return true;
             }
 
             // Image file names
-            if (pending_recipe.images.some(image => image.image_file)) { console.log('image in images'); return true; }
+            if (pending_recipe.images.some(image => image.image_file)) {
+                console.debug('An image file has been added');
+                return true;
+            }
             const pending_image_file_names = pending_recipe.images.map(image => image.image_file_name);
             if (JSON.stringify(recipe.image_file_names) !== JSON.stringify(pending_image_file_names)) {
-                console.log('images'); return true;
+                console.debug('Images has changed');
+                return true;
             }
 
             // Ingredient groups
-            if (recipe.ingredient_groups.length !== pending_recipe.ingredient_groups.length) { console.log('ingredients length'); return true; }
+            if (recipe.ingredient_groups.length !== pending_recipe.ingredient_groups.length) {
+                console.debug('Amount of ingredient groups has changed');
+                return true;
+            }
             for (let i = 0; i < recipe.ingredient_groups.length; i++) {
                 if (recipe.ingredient_groups[i].group_name !== pending_recipe.ingredient_groups[i].group_name) {
-                    console.log('group name'); return true;
+                    console.debug(`Group name of ingredient group nr. ${i + 1} has changed`);
+                    return true;
                 }
                 if (recipe.ingredient_groups[i].ingredients !== pending_recipe.ingredient_groups[i].ingredients) {
-                    console.log('group ingredients'); return true;
+                    console.debug(`Ingredients of ingredient group nr. ${i + 1} has changed`);
                 }
             }
 
             // Steps
-            if (recipe.steps.length !== pending_recipe.steps.length) { console.log('steps length'); return true; }
+            if (recipe.steps.length !== pending_recipe.steps.length) {
+                console.debug('Amount of steps has changed');
+                return true;
+            }
             for (let i = 0; i < recipe.steps.length; i++) {
-                if (pending_recipe.steps[i].image_file) { console.log('image in steps'); return true; }
-                if (recipe.steps[i].text !== pending_recipe.steps[i].text) { console.log('step text'); return true; }
-                if ((recipe.steps[i].tip ?? '') !== (pending_recipe.steps[i].tip ?? '')) { console.log('step tip'); return true; }
-                if (recipe.steps[i].image_file_name !== pending_recipe.steps[i].image_file_name) { console.log('step image'); return true; }
+                if (pending_recipe.steps[i].image_file) {
+                    console.debug(`An image file has been added to step nr. ${i + 1}`);
+                    return true;
+                }
+                if (recipe.steps[i].text !== pending_recipe.steps[i].text) {
+                    console.debug(`Text of step nr. ${i + 1} has changed`);
+                    return true;
+                }
+                if ((recipe.steps[i].tip ?? '') !== (pending_recipe.steps[i].tip ?? '')) {
+                    console.debug(`Tip of step nr. ${i + 1} has changed`);
+                    return true;
+                }
+                if (recipe.steps[i].image_file_name !== pending_recipe.steps[i].image_file_name) {
+                    console.debug(`Image of step nr. ${i + 1} has changed`);
+                    return true;
+                }
             }
 
             return false;
