@@ -433,6 +433,42 @@ Vue.createApp({
             show_recipes();
         },
 
+        /** Share recipe. */
+        async recipe_share() {
+            const title = `Oppskrift på ${this.recipe.name[0].toLowerCase()}${this.recipe.name.slice(1)}`;
+
+            let text = title + '\n' + '-'.repeat(Math.min(title.length, 16)) + '\n';
+            text += '\nLaga den ' + this.format_time(this.recipe.time_created) + '\n'
+            if (this.recipe.time_created !== this.recipe.time_changed) {
+                text += 'Sist endra den ' + this.format_time(this.recipe.time_changed) + '\n'
+            }
+            if (this.recipe.note) {
+                text += '\nNotat:\n' + this.recipe.note + '\n';
+            }
+            text += '\nIngrediensar:\n';
+            for (const { group_name, ingredients } of this.recipe.ingredient_groups) {
+                if (group_name) {
+                    text += '\n' + group_name + ':\n';
+                }
+                text += ingredients + '\n';
+            }
+            text += '\nFramgangsmåte:';
+            let i = 1;
+            for (const { text: step, tip } of this.recipe.steps) {
+                text += '\n' + i + '.\n' + step + '\n';
+                if (tip) {
+                    text += '\nRåd:\n' + tip + '\n';
+                }
+                i += 1;
+            }
+
+            try {
+                await navigator.share({ title, text });
+            } catch { // 'navigator.share' has limited browser support
+                window.open(`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`, '_blank');
+            }
+        },
+
         /** Prompt the user to print the selected recipe. */
         recipe_print() {
             window.print();
