@@ -193,12 +193,13 @@ div > .nav-link {
     a {
         flex-grow: 1;
         padding: 0.3rem;
-        height: 3rem;
+        height: 2.5rem;
         cursor: default;
     }
     a > img {
-        display: block;
+        height: 100%;
         margin: auto;
+        display: block;
     }
     a:hover, a.selected {
         background-color: color-mix(in srgb, var(--primary-color-1) 35%, white);
@@ -209,7 +210,7 @@ div > .nav-link {
 }
 @media only screen and (max-width: calc(18ch + 1rem + 65ch + 4rem + 2rem)) { /* #list width + gap + #card width + #list and #card padding + extra space */
     :root {
-        --bottom-navbar-height: 3.6rem;
+        --bottom-navbar-height: 3.1rem;
     }
     #bottom-navbar {
         display: flex;
@@ -251,6 +252,26 @@ div > .nav-link {
         bottom: calc(var(--bottom-navbar-height) + 1rem) !important;
     }
 
+    #header img {
+        width: 2rem !important;
+        height: 2rem !important;
+        padding: 0 !important;
+    }
+    #metadata .buttons img {
+        width: 2rem !important;
+        height: 2rem !important;
+        padding: 0.5rem !important;
+    }
+    #list #search {
+        input {
+            font-size: 1.2rem !important;
+        }
+        img {
+            width: 2rem !important;
+            height: 2rem !important;
+        }
+    }
+
     #list {
         position: relative;
     }
@@ -262,7 +283,7 @@ div > .nav-link {
         bottom: calc(var(--bottom-navbar-height) + 1rem);
         right: 1rem;
 
-        box-shadow: 0 0 0.5rem 0.3rem rgba(0, 0, 0, 0.1);
+        box-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
         
         img {
             display: block;
@@ -271,9 +292,8 @@ div > .nav-link {
         }
     }
     #list-menu {
-        width: 100%;
-        left: 0 !important;
-        border-radius: 0 !important;
+        left: unset !important;
+        right: 0.2rem !important;
     }
 }
 
@@ -548,7 +568,6 @@ div > .nav-link {
     }
     button {
         border-radius: 0.3rem;
-        aspect-ratio: 1 / 1;
     }
     button:hover {
         background-color: color-mix(in srgb, var(--primary-color-1) 20%, transparent);
@@ -574,6 +593,8 @@ div > .nav-link {
     }
 }
 #card #metadata .buttons {
+    height: fit-content;
+    max-width: 30vw;
     display: flex;
     align-items: start;
     justify-content: end;
