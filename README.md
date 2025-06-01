@@ -36,3 +36,27 @@ Tilknytte bilete er tatt av Filip Tysvær, før og under oppgåva. Dei er lagra 
 Teknikken for å tilpassa storleiken på `textarea` etter innhaldet er kopiert frå [css-tricks.com](https://css-tricks.com/the-cleanest-trick-for-autogrowing-textareas/) med tilpassingar. Den ligg i [`./static/css/default.css`](./static/css/default.css) under `[data-textarea-value]`
 
 Det er lagra ein kopi av eksamensoppgåva i [`examproject.md`](./examproject.md).
+
+## Gjeremål
+
+|⬛| [Score Table](examproject.md#score-table)
+|--|---------------------------
+|✅| Log in and register users
+|✅| Example data
+|✅| JS Form validation
+|✅| Sort or search possible
+|✅| Preference stored
+|✅| Update, delete data
+|✅| AJAX request used
+|✅| Fluid layout
+|✅| Absolute used
+|✅| Flex used
+|✅| Semantic tags
+|✅| Phone layout
+|✅| Code separation
+|✅| Data stored
+|✅| Rest API
+|✅| Server side validation
+|✅| Errors handled and displayed
+|✅| Authentication
+|✅| Access control
