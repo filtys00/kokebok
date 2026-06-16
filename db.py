@@ -9,8 +9,8 @@ from werkzeug.datastructures import FileStorage, ImmutableMultiDict
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
-database_path = './database.sqlite'
-user_images_path = './user_images'
+database_path = '/mnt/kokebok/database.sqlite'
+user_images_path = '/mnt/kokebok/user_images'
 
 class IngredientGroup(NamedTuple):
     group_name: str|None

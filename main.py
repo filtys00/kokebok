@@ -211,5 +211,5 @@ def api_user_data():
     return send_file(file, as_attachment=True, download_name=f"{session['username']}.zip", mimetype='application/zip')
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=5000)
 
