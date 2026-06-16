@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from flask import Flask, g, request, session, jsonify, redirect, render_template, send_file, send_from_directory, url_for
 
-from db import NewRecipe, RecipeSummary, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_summaries, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
+from db import NewRecipe, RecipeSummary, user_images_path, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_summaries, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
 from parser import register, delete_user, get_user_data
 
 
@@ -87,7 +87,7 @@ def api_image(file_name: str):
     if not 'user_id' in session:
         return 'Not logged in', 401
     user_id = session['user_id']
-    return send_from_directory('user_images', f"u{user_id}_{file_name}", download_name = file_name)
+    return send_from_directory(user_images_path, f"u{user_id}_{file_name}", download_name = file_name)
 
 @app.route('/api/recipe/<int:id>', methods=['GET'])
 def api_recipe_get(id: int):

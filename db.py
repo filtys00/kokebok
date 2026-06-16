@@ -9,6 +9,9 @@ from werkzeug.datastructures import FileStorage, ImmutableMultiDict
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
+database_path = './database.sqlite'
+user_images_path = './user_images'
+
 class IngredientGroup(NamedTuple):
     group_name: str|None
     ingredients: str
@@ -74,7 +77,7 @@ class NewRecipe(NamedTuple):
 
     def ensure_image_file_names(self, user_id: int, request_files: ImmutableMultiDict[str, FileStorage]) -> Self:
         """
-        Returns a `NewRecipe` where all image files are saved in `user_images`,
+        Returns a `NewRecipe` where all image files are saved in `user_images_path`,
         filling in any missing image files from `request_files`.
         """
 
@@ -154,8 +157,6 @@ class Recipe(NamedTuple):
             'time_changed': self.time_changed,
         }
         return object
-
-database_path = './database.sqlite'
 
 def create_db_connection() -> Connection:
     return connect(database_path)
@@ -388,13 +389,13 @@ def delete_all_user_recipes(conn: Connection, user_id: int):
     for recipe_id in recipe_ids:
         delete_recipe(conn, recipe_id[0], user_id)
     
-    for file_name in os.listdir('user_images'):
+    for file_name in os.listdir(user_images_path):
         if file_name.startswith(f'u{user_id}_'):
-            os.remove(os.path.join('user_images', file_name))
+            os.remove(os.path.join(user_images_path, file_name))
 
 def save_image_file(file_storage: FileStorage, user_id: int) -> str:
     """
-    Save `file_storage` in the `user_images` folder, and return the new file name.\n
+    Save `file_storage` in the `user_images_path` folder, and return the new file name.\n
     Raises `ValueError` if `file_storage` is not an image.
     """
 
@@ -414,7 +415,7 @@ def save_image_file(file_storage: FileStorage, user_id: int) -> str:
         else:
             file_name = f'{str(uuid())}.{kind.EXTENSION}'
         try:
-            with open(os.path.join('./user_images', f'u{user_id}_{file_name}'), mode = 'xb') as file:
+            with open(os.path.join(user_images_path, f'u{user_id}_{file_name}'), mode = 'xb') as file:
                 file_storage.save(file)
             break
         except FileExistsError:
@@ -427,11 +428,11 @@ def save_image_file(file_storage: FileStorage, user_id: int) -> str:
     return file_name
 
 def delete_image_file(file_name: str, user_id: int) -> None:
-    """Delete `file_name` from the `user_images` folder."""
+    """Delete `file_name` from the `user_images_path` folder."""
 
-    os.remove(os.path.join('./user_images', f'u{user_id}_{file_name}'))
+    os.remove(os.path.join(user_images_path, f'u{user_id}_{file_name}'))
 
 def has_image_file(file_name: str, user_id: int) -> bool:
-    """Returns weather `file_name` exists in the `user_images` folder."""
+    """Returns weather `file_name` exists in the `user_images_path` folder."""
 
-    return os.path.exists(os.path.join('./user_images', f'u{user_id}_{file_name}'))
+    return os.path.exists(os.path.join(user_images_path, f'u{user_id}_{file_name}'))
