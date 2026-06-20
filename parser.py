@@ -10,14 +10,14 @@ import zipfile
 import io
 
 def register(conn: Connection, username: str, password: str) -> tuple[Response, int]:
-    if check_valid_password(password):
-        try:
-            add_user(conn, username, password)
-            return jsonify(success=True), 200
-        except IntegrityError:
-            return jsonify(success=False, message="Username already exists"), 422
+    if len(password) < 10:
+        return jsonify(success=False, message="Password doesn't meet requirements"), 422
 
-    return jsonify(success=False, message="Password doesn't meet requirements"), 422
+    try:
+        add_user(conn, username, password)
+        return jsonify(success=True), 200
+    except IntegrityError:
+        return jsonify(success=False, message="Username already exists"), 422
 
 def delete_user(conn: Connection, user_id: int) -> tuple[Response, int]:
     try:
@@ -26,17 +26,6 @@ def delete_user(conn: Connection, user_id: int) -> tuple[Response, int]:
         return jsonify(success=True), 200
     except IntegrityError:
         return jsonify(success=False, message="User id doesn't match current user"), 404
-
-def check_valid_password(password: str) -> bool:
-    if len(password) < 8:
-        return False
-    if not any(char.isdigit() for char in password):
-        return False
-    if not any(char.islower() for char in password):
-        return False
-    if not any(char.isupper() for char in password):
-        return False
-    return True
 
 def get_user_data(conn: Connection, user_id: int):
     recipe_ids = conn.execute(

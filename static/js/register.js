@@ -41,20 +41,8 @@ function register(username, password) {
 }
 
 function validatePassword(password) {
-    if (password.length < 8) {
-        passwordInput.setCustomValidity('Passordet må vera minst 8 tegn langt');
-        return
-    }
-    if (!/[0-9]/.test(password)) {
-        passwordInput.setCustomValidity('Passordet må innehalde minst eit tal');
-        return
-    }
-    if (!/[a-z]/.test(password)) {
-        passwordInput.setCustomValidity('Passordet må innehalde minst ein liten bokstav');
-        return
-    }
-    if (!/[A-Z]/.test(password)) {
-        passwordInput.setCustomValidity('Passordet må innehalde minst ein stor bokstav');
+    if (password.length < 10) {
+        passwordInput.setCustomValidity('Passordet må vera minst 10 tegn langt');
         return
     }
     passwordInput.setCustomValidity('')
