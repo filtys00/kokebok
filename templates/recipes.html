@@ -132,7 +132,11 @@
         </ul>
 
         <div id="note" :data-textarea-value="pending_recipe.note ?? ''">
-            <textarea rows="1" placeholder="Notat" v-model="pending_recipe.note"></textarea>
+            <textarea v-model="pending_recipe.note"
+                rows="1"
+                placeholder="Notat"
+                @blur="pending_recipe.note = trim_lines(pending_recipe.note)">
+            </textarea>
         </div>
 
         <ol id="images">
