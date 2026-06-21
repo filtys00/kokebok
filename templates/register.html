@@ -8,7 +8,6 @@
 {% block content %}
     <main id="register">
         <h1>Ny brukar</h1>
-        <div id="error" class="error"></div>
         <div>
             <form id="register-form">
                 <div class="form-input">
@@ -17,17 +16,11 @@
                 </div>
                 <div class="form-input">
                     <label for="password">Passord</label>
-                    <input type="password" name="password" id="password" onchange="validatePassword(this.value)" required>
+                    <input type="password" name="password" id="password" required>
                 </div>
                 <div class="form-input">
                     <label for="confirm-password">Bekreft passord</label>
                     <input type="password" name="confirm-password" id="confirm-password" required>
-                </div>
-                <div id="password-requirements">
-                    Passord må:
-                    <ul>
-                        <li>Vera minst 10 tegn langt</li>
-                    </ul>
                 </div>
                 <div>
                     <input class="text-button" type="submit" value="Registrer">

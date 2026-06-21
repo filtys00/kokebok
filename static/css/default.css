@@ -157,23 +157,6 @@ div > .nav-link {
 
 /* # Login, register and profile pages */
 
-.error {
-    background-color: var(--destructive-color);
-    color: #ffffff;
-    padding: 10px;
-    border-radius: 5px;
-    display: none;
-    width: auto;
-}
-#password-requirements {
-    display: none;
-    background-color: var(--destructive-color);
-    color: #ffffff;
-    padding: 10px;
-    border-radius: 5px;
-    width: auto;
-}
-
 #login, #register, #profile {
     display: flex;
     flex-direction: column;

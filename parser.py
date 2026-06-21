@@ -11,13 +11,13 @@ import io
 
 def register(conn: Connection, username: str, password: str) -> tuple[Response, int]:
     if len(password) < 10:
-        return jsonify(success=False, message="Password doesn't meet requirements"), 422
+        return jsonify(success=False, message="Passordet må ha minst 10 teikn"), 422
 
     try:
         add_user(conn, username, password)
         return jsonify(success=True), 200
     except IntegrityError:
-        return jsonify(success=False, message="Username already exists"), 422
+        return jsonify(success=False, message="Ein brukar med det namnet finst allereie"), 422
 
 def delete_user(conn: Connection, user_id: int) -> tuple[Response, int]:
     try:
