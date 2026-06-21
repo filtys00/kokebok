@@ -42,7 +42,7 @@
 
 <div id="list">
     <div id="search">
-        <input placeholder="Søk" v-model.trim="search">
+        <input type="search" placeholder="Søk" v-model.trim="search">
         <button title="Endra rekkefølge" popovertarget="list-menu" @click="e => {
             const { top, left } = e.target.getBoundingClientRect();
             this.$refs['list-menu'].style.top = `${top + e.target.offsetHeight}px`;
