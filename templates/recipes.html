@@ -142,7 +142,7 @@
                 </div>
                 <div class="buttons">
                     <label title="Byt bilete">
-                        <input type="file" accept="image/*" @input="e => set_image_file(image, e.target.files[0])">
+                        <input type="file" accept="image/*;capture=camera" @input="e => set_image_file(image, e.target.files[0])">
                         <img src="/static/icons/upload_file.svg">
                     </label>
                     <button type="button" title="Slett bilete" @click="() => {
@@ -167,7 +167,7 @@
             </li>
             <li>
                 <label id="add-image" title="Legg til bilete">
-                    <input type="file" accept="image/*" @input="e => {
+                    <input type="file" accept="image/*;capture=camera" @input="e => {
                         const image = {};
                         set_image_file(image, e.target.files[0]);
                         pending_recipe.images.push(image);
@@ -226,7 +226,7 @@
                         </div>
                         <div class="buttons">
                             <label title="Byt bilete">
-                                <input type="file" accept="image/*" @input="e => set_image_file(step, e.target.files[0])">
+                                <input type="file" accept="image/*;capture=camera" @input="e => set_image_file(step, e.target.files[0])">
                                 <img src="/static/icons/upload_file.svg">
                             </label>
                             <button type="button" title="Slett bilete" @click="set_image_file(step, null)">
@@ -236,7 +236,7 @@
                     </div>
                     <div class="content-buttons">
                         <label v-if="!step.image_file_name">
-                            <input type="file" accept="image/*" @input="e => set_image_file(step, e.target.files[0])">
+                            <input type="file" accept="image/*;capture=camera" @input="e => set_image_file(step, e.target.files[0])">
                             Legg til bilete
                         </label>
                         <button v-if="step.tip === null" type="button" @click="step.tip = ''">Legg til råd</button>
