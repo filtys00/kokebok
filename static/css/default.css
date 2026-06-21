@@ -313,6 +313,10 @@ div > .nav-link {
 }
 
 @media print {
+    body {
+        background-color: white;
+        background-image: unset;
+    }
     nav, #list {
         display: none !important;
     }
