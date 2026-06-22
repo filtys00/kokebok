@@ -95,7 +95,7 @@
 }">
     <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
-            <input placeholder="Namn" required v-model.trim="pending_recipe.name">
+            <input placeholder="Namn" v-focus-if="pending_recipe.new" required v-model.trim="pending_recipe.name">
             <button type="submit" title="Lagra">
                 <img src="/static/icons/save.svg">
             </button>
@@ -184,7 +184,7 @@
 
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
-            <li v-for="(group, i) in pending_recipe.ingredient_groups"><div>
+            <li v-for="(group, i) in pending_recipe.ingredient_groups" :key="group.id"><div>
                 <div class="side-buttons">
                     <button type="button"
                             title="Fjern gruppe"
@@ -194,12 +194,12 @@
                     </button>
                     <button type="button"
                             title="Legg til gruppe"
-                            @click="pending_recipe.ingredient_groups.splice(i + 1, 0, { group_name: null, ingredients: '' })">
+                            @click="pending_recipe.ingredient_groups.splice(i + 1, 0, { group_name: null, ingredients: '', id: create_id(), new: true })">
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>
                 <div class="content">
-                    <input placeholder="Gruppenamn" :required="i > 0" v-model.trim="group.group_name">
+                    <input placeholder="Gruppenamn" v-focus-if="group.new" :required="i > 0" v-model.trim="group.group_name">
                     <div :data-textarea-value="group.ingredients">
                         <textarea v-model="group.ingredients"
                                 rows="1"
@@ -214,10 +214,11 @@
 
         <h3>Framgangsmåte:</h3>
         <ol id="steps" :style="{ 'padding-left': `${pending_recipe.steps.length.toString().length + 1}ch` }">
-            <li v-for="(step, i) in pending_recipe.steps"><div>
+            <li v-for="(step, i) in pending_recipe.steps" :key="step.id"><div>
                 <div class="content">
                     <div :data-textarea-value="step.text">
                         <textarea v-model="step.text"
+                                v-focus-if="step.new"
                                 rows="1"
                                 required
                                 placeholder="Tekst"
@@ -243,11 +244,12 @@
                             <input type="file" accept="image/*;capture=camera" @input="e => set_image_file(step, e.target.files[0])">
                             Legg til bilete
                         </label>
-                        <button v-if="step.tip === null" type="button" @click="step.tip = ''">Legg til råd</button>
+                        <button v-if="step.tip === null" type="button" @click="step.tip = ''; step.new_tip = true">Legg til råd</button>
                         <button v-else                   type="button" @click="step.tip = null">Fjern råd</button>
                     </div>
                     <div v-if="step.tip !== null" class="tip" :data-textarea-value="step.tip">
                         <textarea v-model="step.tip"
+                                v-focus-if="step.new_tip"
                                 rows="1"
                                 required
                                 placeholder="Råd"
@@ -264,7 +266,7 @@
                     </button>
                     <button type="button"
                             title="Legg til steg"
-                            @click="pending_recipe.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null })">
+                            @click="pending_recipe.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null, id: create_id(), new: true })">
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>

@@ -55,6 +55,9 @@ const NEW_RECIPE_TEMPLATE = {
  * @typedef {Recipe} PendingRecipe
  * @prop {PendingImage[]} images
  * @prop {(Step & PendingImage)[]} steps
+ * @prop {(IngredientGroup & { id: number, new?: boolean })[]} ingredient_groups
+ * @prop {(Step & { id: number, new?: boolean, new_tip?: boolean })[]} steps
+ * @prop {boolean} [new]
  */
 
 Vue.createApp({
@@ -208,12 +211,21 @@ Vue.createApp({
 
         // Pending recipe
 
+        /** Returns a random number to be used as a temporary unique ID for the Vue ':key' attribute. */
+        create_id() { return Math.floor(Math.random() * 1_000_000_000) },
+
         /** Set the pending recipe to a modified copy of `recipe`.
          * @param {Recipe} recipe */
         set_pending_recipe(recipe) {
             this.pending_recipe = JSON.parse(JSON.stringify(recipe));
             this.pending_recipe.images = recipe.image_file_names.map(image_file_name => {
                 return { image_file_name }
+            });
+            this.pending_recipe.ingredient_groups.forEach(group => {
+                group.id = this.create_id();
+            });
+            this.pending_recipe.steps.forEach(step => {
+                step.id = this.create_id();
             });
         },
 
@@ -236,10 +248,20 @@ Vue.createApp({
                 const form_data = new FormData();
                 const recipe = JSON.parse(JSON.stringify(this.pending_recipe));
                 delete recipe.images;
+                delete recipe.new;
                 if (recipe.note === '') { recipe.note = null; }
                 recipe.ingredient_groups
                     .filter(group => group.group_name === '')
                     .forEach(group => group.group_name = null);
+                recipe.ingredient_groups.forEach(group => {
+                    delete group.id;
+                    delete group.new;
+                });
+                recipe.steps.forEach(step => {
+                    delete step.id;
+                    delete step.new;
+                    delete step.new_tip;
+                });
                 recipe.image_file_names = Object.entries(this.pending_recipe.images).map(([i, image]) => {
                     if (!image.image_file) { return image.image_file_name }
                     let image_id = `i${i}`;
@@ -452,7 +474,7 @@ Vue.createApp({
         /** Start editing a new recipe. */
         async recipe_new() {
             await this.ensure_dialogs_are_closed(async () => {
-                this.set_pending_recipe(NEW_RECIPE_TEMPLATE);
+                this.set_pending_recipe({ ...NEW_RECIPE_TEMPLATE, new: true });
             });
         },
 
@@ -627,6 +649,9 @@ Vue.createApp({
         window.removeEventListener('popstate', this.popstate_event_listener);
         window.removeEventListener('beforeunload', this.beforeunload_event_listener);
     },
+})
+.directive('focus-if', {
+    mounted: (el, { value }) => { if (value) { el.focus(); } },
 })
 .directive('dialog-show', (el, { value, oldValue }) => {
     if (value && !oldValue) {
