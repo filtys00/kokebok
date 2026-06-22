@@ -592,6 +592,37 @@ Vue.createApp({
 
         // Listeners
 
+        async keydown_event_listener(e) {
+            if (this.pending_recipe === null) { return; }
+
+            if (e.code === 'Escape') {
+                this.recipe_edit_close();
+            }
+            if (e.ctrlKey && e.code === 'Enter' && e.target.type === 'textarea') {
+                this.$refs['edit-form'].requestSubmit();
+            }
+            if (e.ctrlKey && e.code === 'KeyS') {
+                e.preventDefault();
+                this.$refs['edit-form'].requestSubmit();
+            }
+            if (e.ctrlKey && e.code === 'KeyB') {
+                e.preventDefault();
+                const last_step = this.pending_recipe.steps.at(-1);
+                if (last_step.text === '') {
+                    last_step.id = this.create_id();
+                    last_step.new = true;
+                } else {
+                    this.pending_recipe.steps.push({
+                        text: '',
+                        tip: null,
+                        image_file_name: null,
+                        id: this.create_id(),
+                        new: true,
+                    });
+                }
+            }
+        },
+
         async popstate_event_listener(e) {
             await this.while_loading(async () => {
                 await this.update_recipe(e.state.recipe_id);
@@ -642,10 +673,12 @@ Vue.createApp({
             });
         }
 
+        window.addEventListener('keydown', this.keydown_event_listener);
         window.addEventListener('popstate', this.popstate_event_listener);
         window.addEventListener('beforeunload', this.beforeunload_event_listener);
     },
     destroyed() {
+        window.removeEventListener('keydown', this.keydown_event_listener);
         window.removeEventListener('popstate', this.popstate_event_listener);
         window.removeEventListener('beforeunload', this.beforeunload_event_listener);
     },

@@ -93,13 +93,13 @@
     editing: pending_recipe,
     center: !recipe && !pending_recipe
 }">
-    <form v-if="pending_recipe" @submit.prevent="recipe_edit_save">
+    <form ref="edit-form" v-if="pending_recipe" @submit.prevent="recipe_edit_save">
         <div id="header">
             <input placeholder="Namn" v-focus-if="pending_recipe.new" required v-model.trim="pending_recipe.name">
-            <button type="submit" title="Lagra">
+            <button type="submit" title="Lagra (Ctrl+S)">
                 <img src="/static/icons/save.svg">
             </button>
-            <button type="button" @click="recipe_edit_close" title="Lukk uten å lagra">
+            <button type="button" @click="recipe_edit_close" title="Lukk uten å lagra (Escape)">
                 <img src="/static/icons/close.svg">
             </button>
         </div>
@@ -265,7 +265,7 @@
                         <img src="/static/icons/remove.svg">
                     </button>
                     <button type="button"
-                            title="Legg til steg"
+                            title="Legg til steg (Ctrl+B)"
                             @click="pending_recipe.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null, id: create_id(), new: true })">
                         <img src="/static/icons/add.svg">
                     </button>
