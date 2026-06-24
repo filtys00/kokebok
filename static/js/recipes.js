@@ -450,9 +450,11 @@ Vue.createApp({
         },
 
         /** Trim empty lines, as well as whitespace from the start and end of each line.
-         * @param {string} text
-         * @returns {string} */
+         *  Returns `null` if `text` is `null`.
+         * @param {string|null} text
+         * @returns {string|null} */
         trim_lines(text) {
+            if (text === null) { return null; }
             return text
                 .split('\n')
                 .map(line => line.trim())
