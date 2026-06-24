@@ -771,8 +771,8 @@ div > .nav-link {
         display: none;
     }
 }
-#card.editing #images > li:hover .buttons,
-#card.editing #steps .image:hover .buttons {
+#card.editing #images > li:is(:hover, :focus-within) .buttons,
+#card.editing #steps .image:is(:hover, :focus-within) .buttons {
     opacity: 1;
 }
 #card.editing #images > li.single .buttons,
