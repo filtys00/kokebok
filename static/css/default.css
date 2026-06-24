@@ -221,7 +221,7 @@ div > .nav-link {
         pointer-events: none;
     }
 }
-@media only screen and (max-width: calc(18ch + 1rem + 65ch + 4rem + 2rem)) { /* #list width + gap + #card width + #list and #card padding + extra space */
+@media only screen and (max-width: calc(24ch + 1rem + 65ch + 4rem + 4rem)) { /* #list width + gap + #card width + #list and #card padding + extra space */
     :root {
         --bottom-navbar-height: 3.1rem;
     }
@@ -376,7 +376,7 @@ div > .nav-link {
     flex-direction: column;
     justify-content: space-between;
 
-    width: 18ch;
+    width: 24ch;
     font-size: 1.2rem;
 }
 #list #search {
