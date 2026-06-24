@@ -52,7 +52,7 @@ label input[type="file"] {
     height: 0;
     opacity: 0;
 }
-label:has(input[type="file"]):focus-within {
+label:has(input[type="file"]:focus-visible) {
     outline: medium auto currentColor;
 }
 .center {
