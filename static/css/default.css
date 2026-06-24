@@ -43,8 +43,14 @@ input:not([type]) {
 label {
     user-select: none;
 }
-label > input[type="file"] {
-    display: none;
+label input[type="file"] {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+label:has(input[type="file"]):focus-within {
+    outline: medium auto currentColor;
 }
 .center {
     display: flex;
@@ -707,6 +713,7 @@ div > .nav-link {
 }
 #card:not(.editing) :is(#images, #steps) img,
 #card.editing #images > li,
+#card.editing #images #add-image,
 #card.editing #steps .image {
     width: fit-content;
     width: auto;
@@ -714,6 +721,10 @@ div > .nav-link {
     max-height: 20ch;
     border-radius: 0.5rem;
     overflow-x: hidden;
+}
+#card.editing #images li:has(#add-image > input:focus-visible) {
+    padding: 2px 0;
+    overflow-x: unset;
 }
 
 #card.editing #images > li,
