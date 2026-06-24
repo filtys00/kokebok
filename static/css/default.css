@@ -355,7 +355,7 @@ div > .nav-link {
 }
 
 #list, #card {
-    height: 85vh;
+    height: calc(100vh - 3rem - 3rem); /* Screen height - navbar height - padding */
     border-radius: 0.3rem;
 
     box-shadow: var(--hard-shadow);
