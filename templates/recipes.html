@@ -215,6 +215,9 @@
         <h3>Framgangsmåte:</h3>
         <ol id="steps" :style="{ 'padding-left': `${pending_recipe.steps.length.toString().length + 1}ch` }">
             <li v-for="(step, i) in pending_recipe.steps" :key="step.id"><div>
+                <div v-if="step.title !== null" class="title">
+                    <input placeholder="Tittel" v-focus-if="step.new_title" required v-model.trim="step.title">
+                </div>
                 <div class="content">
                     <div :data-textarea-value="step.text">
                         <textarea v-model="step.text"
@@ -244,6 +247,8 @@
                             <input type="file" accept="image/*;capture=camera" @input="e => set_image_file(step, e.target.files[0])">
                             Legg til bilete
                         </label>
+                        <button v-if="step.title === null" type="button" @click="step.title = ''; step.new_title = true">Legg til tittel</button>
+                        <button v-else                     type="button" @click="step.title = null">Fjern tittel</button>
                         <button v-if="step.tip === null" type="button" @click="step.tip = ''; step.new_tip = true">Legg til råd</button>
                         <button v-else                   type="button" @click="step.tip = null">Fjern råd</button>
                     </div>
@@ -266,7 +271,7 @@
                     </button>
                     <button type="button"
                             title="Legg til steg (Ctrl+B)"
-                            @click="pending_recipe.steps.splice(i + 1, 0, { text: '', tip: null, image_file_name: null, id: create_id(), new: true })">
+                            @click="pending_recipe.steps.splice(i + 1, 0, { text: '', title: null, tip: null, image_file_name: null, id: create_id(), new: true })">
                         <img src="/static/icons/add.svg">
                     </button>
                 </div>
@@ -321,10 +326,11 @@
         <h3>Framgangsmåte:</h3>
         <ol id="steps" :style="{ 'padding-left': `${recipe.steps.length.toString().length + 1}ch` }">
             <li v-for="step in recipe.steps">
+                <h4 v-if="step.title" class="title">{{step.title}}</h4>
                 <p>{{step.text}}</p>
                 <img v-if="step.image_file_name" :src="`/api/image/${step.image_file_name}`">
                 <div v-if="step.tip" class="tip">
-                    <h4>Råd</h4>
+                    <h5>Råd</h5>
                     <p>{{step.tip}}</p>
                 </div>
             </li>

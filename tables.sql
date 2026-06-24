@@ -28,6 +28,7 @@ CREATE TABLE Steps (
     recipe_id INTEGER NOT NULL,
     sort_by INTEGER NOT NULL,
     text TEXT NOT NULL,
+    title TEXT,
     tip TEXT,
     image_file_name TEXT,
     PRIMARY KEY (recipe_id, sort_by),

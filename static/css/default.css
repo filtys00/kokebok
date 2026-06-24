@@ -19,7 +19,7 @@ body {
     background-size: 10rem 10rem;
 }
 
-p, h1, h2, h3, h4 {
+p, h1, h2, h3, h4, h5 {
     margin: 0;
 }
 ol, ul {
@@ -847,20 +847,48 @@ div > .nav-link {
 #card #steps {
     list-style-type: decimal;
 
-    li:not(:last-child) {
-        margin-bottom: 0.5rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid color-mix(in srgb, var(--primary-color-dark) 20%, transparent);
+    li:not(:first-child, :has(h4)) {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid color-mix(in srgb, var(--primary-color-dark) 20%, transparent);
+    }
+
+    li:has(.title):first-child {
+        padding-top: 1.75lh;
+        .title { top: 0; }
+    }
+    li:has(.title) {
+        padding-top: 2.5lh;
+        position: relative;
+    }
+    .title {
+        position: absolute;
+        top: 0.75lh;
+        font-size: 1.2rem;
+        text-align: center;
+    }
+    .title > input {
+        width: 100%;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: center;
     }
 }
 #card:not(.editing) #steps {
     img, .tip {
         margin-top: 0.5rem;
     }
-    h4 {
+    .title {
+        width: calc(100% - 2ch); /* 2ch is padding for list numbers. Title should be centered. */
+    }
+    .tip > h5 {
         margin-bottom: 0.2rem;
+        font-size: 1rem;
         text-align: center;
     }
+}
+#card.editing #steps .title {
+    width: calc(100% - 2.3rem); /* 2.3rem is gap and width of side buttons. Title should be centered. */
 }
 #card.editing #steps .image {
     margin-top: 0.5rem;

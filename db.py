@@ -18,6 +18,7 @@ class IngredientGroup(NamedTuple):
 
 class Step(NamedTuple):
     text: str
+    title: str|None = None
     tip: str|None = None
     image_file_name: str|None = None
 
@@ -60,6 +61,7 @@ class NewRecipe(NamedTuple):
         def map_step(o: Any, _: int) -> Step:
             return Step(
                 text = get(o, 'text', is_str),
+                title = get(o, 'title', is_str_or_none),
                 tip = get(o, 'tip', is_str_or_none),
                 image_file_name = get(o, 'image_file_name', is_str_or_none),
             )
@@ -105,6 +107,7 @@ class NewRecipe(NamedTuple):
         def ensure_step(step: Step) -> Step:
             return Step(
                 text = step.text,
+                title = step.title,
                 tip = step.tip,
                 image_file_name = ensure_image_file_name(step.image_file_name) if step.image_file_name else None,
             )
@@ -141,6 +144,7 @@ class Recipe(NamedTuple):
         def map_step(step: Step) -> dict[str, Any]:
             return {
                 'text': step.text,
+                'title': step.title,
                 'tip': step.tip,
                 'image_file_name': step.image_file_name,
             }
@@ -236,7 +240,7 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
         (recipe_id,)
     ).fetchall()
     step_rows = conn.execute(
-        'SELECT text, tip, image_file_name FROM Steps WHERE recipe_id = ? ORDER BY sort_by;',
+        'SELECT text, title, tip, image_file_name FROM Steps WHERE recipe_id = ? ORDER BY sort_by;',
         (recipe_id,)
     ).fetchall()
 
@@ -248,7 +252,7 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
         tags = set(map(lambda row: row[0], tag_rows)),
         image_file_names = list(map(lambda row: row[0], image_file_name_rows)),
         ingredient_groups = list(map(lambda row: IngredientGroup(row[0], row[1]), ingredient_group_rows)),
-        steps = list(map(lambda row: Step(row[0], row[1], row[2]), step_rows)),
+        steps = list(map(lambda row: Step(row[0], row[1], row[2], row[3]), step_rows)),
         time_created = recipe_row[2],
         time_changed = recipe_row[3],
     )
@@ -299,8 +303,8 @@ def add_recipe(conn: Connection, user_id: int, recipe: NewRecipe) -> int:
         )
     for i, step in enumerate(recipe.steps):
         conn.execute(
-            'INSERT INTO Steps(recipe_id, sort_by, text, tip, image_file_name) VALUES (?, ?, ?, ?, ?);',
-            (recipe_id, i, step.text, step.tip, step.image_file_name),
+            'INSERT INTO Steps(recipe_id, sort_by, text, title, tip, image_file_name) VALUES (?, ?, ?, ?, ?, ?);',
+            (recipe_id, i, step.text, step.title, step.tip, step.image_file_name),
         )
     conn.commit()
     return recipe_id
@@ -339,8 +343,8 @@ def update_recipe(conn: Connection, recipe_id: int, user_id: int, recipe: NewRec
     conn.execute('DELETE FROM Steps WHERE recipe_id = ?', (recipe_id,))
     for i, step in enumerate(recipe.steps):
         conn.execute(
-            'INSERT INTO Steps(recipe_id, sort_by, text, tip, image_file_name) VALUES (?, ?, ?, ?, ?);',
-            (recipe_id, i, step.text, step.tip, step.image_file_name),
+            'INSERT INTO Steps(recipe_id, sort_by, text, title, tip, image_file_name) VALUES (?, ?, ?, ?, ?, ?);',
+            (recipe_id, i, step.text, step.title, step.tip, step.image_file_name),
         )
     conn.commit()
 

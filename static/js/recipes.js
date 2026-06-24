@@ -15,7 +15,7 @@ const NEW_RECIPE_TEMPLATE = {
     tags: [],
     image_file_names: [],
     ingredient_groups: [{ group_name: null, ingredients: '' }],
-    steps: [{ text: '', tip: null, image_file_name: null }],
+    steps: [{ text: '', title: null, tip: null, image_file_name: null }],
 }
 
 /**
@@ -25,6 +25,7 @@ const NEW_RECIPE_TEMPLATE = {
  * 
  * @typedef Step
  * @prop {string} text
+ * @prop {string?} title
  * @prop {string?} tip
  * @prop {string?} image_file_name
  * 
@@ -56,7 +57,7 @@ const NEW_RECIPE_TEMPLATE = {
  * @prop {PendingImage[]} images
  * @prop {(Step & PendingImage)[]} steps
  * @prop {(IngredientGroup & { id: number, new?: boolean })[]} ingredient_groups
- * @prop {(Step & { id: number, new?: boolean, new_tip?: boolean })[]} steps
+ * @prop {(Step & { id: number, new?: boolean, new_title?: boolean, new_tip?: boolean })[]} steps
  * @prop {boolean} [new]
  */
 
@@ -260,6 +261,7 @@ Vue.createApp({
                 recipe.steps.forEach(step => {
                     delete step.id;
                     delete step.new;
+                    delete step.new_title;
                     delete step.new_tip;
                 });
                 recipe.image_file_names = Object.entries(this.pending_recipe.images).map(([i, image]) => {
@@ -354,6 +356,10 @@ Vue.createApp({
                 }
                 if (recipe.steps[i].text !== pending_recipe.steps[i].text) {
                     console.debug(`Text of step nr. ${i + 1} has changed`);
+                    return true;
+                }
+                if ((recipe.steps[i].title ?? '') !== (pending_recipe.steps[i].title ?? '')) {
+                    console.debug(`Title of step nr. ${i + 1} has changed`);
                     return true;
                 }
                 if ((recipe.steps[i].tip ?? '') !== (pending_recipe.steps[i].tip ?? '')) {
@@ -506,10 +512,16 @@ Vue.createApp({
             }
             text += '\nFramgangsmåte:';
             let i = 1;
-            for (const { text: step, tip } of this.recipe.steps) {
-                text += '\n' + i + '.\n' + step + '\n';
+            for (const { text: step, title, tip } of this.recipe.steps) {
+                if (i !== 1 || title) {
+                    text += '\n';
+                }
+                if (title) {
+                    text += '\n' + title + ':\n';
+                }
+                text += '\n' + i + '.\n' + step;
                 if (tip) {
-                    text += '\nRåd:\n' + tip + '\n';
+                    text += '\n\nRåd:\n' + tip;
                 }
                 i += 1;
             }
@@ -614,6 +626,7 @@ Vue.createApp({
                 } else {
                     this.pending_recipe.steps.push({
                         text: '',
+                        title: null,
                         tip: null,
                         image_file_name: null,
                         id: this.create_id(),
