@@ -36,6 +36,9 @@ button {
 button > img {
     display: block;
 }
+button[type="button"] { /* Override browser style */
+    font: inherit;
+}
 input:not([type]) {
     border: none;
     background: none;
