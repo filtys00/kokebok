@@ -849,7 +849,7 @@ div > .nav-link {
     input {
         box-sizing: border-box;
         padding-left: 0.2rem;
-        margin-bottom: 1px;
+        margin-bottom: 2px; /* For the focus outline */
         width: 100%;
         font-weight: bold;
     }
