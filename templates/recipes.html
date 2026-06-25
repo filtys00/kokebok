@@ -202,7 +202,7 @@
                     <input placeholder="Gruppenamn" v-focus-if="group.new" :required="i > 0" v-model.trim="group.group_name">
                     <div :data-textarea-value="group.ingredients">
                         <textarea v-model="group.ingredients"
-                                rows="1"
+                                rows="2"
                                 placeholder="Ingrediensar"
                                 required
                                 @blur="group.ingredients = trim_lines(group.ingredients)">
