@@ -1,4 +1,4 @@
-import * as Vue from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js';
+import * as Vue from '/static/js/vue@3.5.13.esm-browser.js';
 import * as importer from '/static/js/importer.js'
 
 /** How many milliseconds to wait before showing the loading spinner. */
