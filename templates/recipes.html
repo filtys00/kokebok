@@ -82,9 +82,14 @@
         </li>
         <p v-if="!recipes.length">Ingen oppskrifter</p>
     </ol>
-    <button id="add-recipe" @click="recipe_new" title="Lag ny oppskrift">
-        <img src="/static/icons/add.svg">
-    </button>
+    <div id="list-buttons">
+        <button id="add-recipe" @click="recipe_new" title="Lag ny oppskrift">
+            <img src="/static/icons/add_2.svg">
+        </button>
+        <button id="import-recipe" @click="recipe_import" title="Legg til oppskrift frå ein nettstad">
+            <img src="/static/icons/add_link.svg">
+        </button>
+    </div>
 </div>
 
 <div id="card" ref="card" :class="{

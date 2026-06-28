@@ -299,20 +299,27 @@ div > .nav-link {
     #list {
         position: relative;
     }
-    #add-recipe {
-        padding: 0;
-        border-radius: 50%;
+    #list-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
 
-        position: fixed;
+        position: fixed !important;
         bottom: calc(var(--bottom-navbar-height) + 1rem);
         right: 1rem;
 
-        box-shadow: var(--soft-shadow);
-        
-        img {
-            display: block;
-            width: 4rem !important;
-            height: 4rem !important;
+        button {
+            position: static !important;
+            padding: 0 !important;
+
+            border-radius: 50% !important;
+            background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+            box-shadow: var(--soft-shadow);
+
+            img {
+                display: block;
+                height: 3rem !important;
+                padding: 0.5rem;
+            }
         }
     }
     #list-menu {
@@ -478,16 +485,31 @@ div > .nav-link {
         background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
 }
-#list #add-recipe {
-    background-color: color-mix(in srgb, var(--primary-color) 20%, white);
-    
-    img {
-        height: 3rem;
-        margin: auto;
+#list-buttons {
+    position: relative;
+    display: flex;
+
+    #add-recipe {
+        flex-grow: 1;
+        background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+
+        img {
+            height: 3rem;
+            margin: auto;
+        }
     }
-}
-#list #add-recipe:hover {
-    background-color: color-mix(in srgb, var(--primary-color) 30%, white);
+    #import-recipe {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        padding: 0.3rem 0.1rem 0.1rem 0.3rem;
+        border-top-left-radius: 1rem;
+
+        img { height: 2rem; }
+    }
+    #add-recipe:hover, #import-recipe:hover {
+        background-color: color-mix(in srgb, var(--primary-color) 30%, white);
+    }
 }
 #list #selected-tag {
     margin: 0 0.2rem 0.2rem 0.2rem;

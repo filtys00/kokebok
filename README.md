@@ -25,6 +25,7 @@ Det er ein testkonto med brukarnamnet `brukarnamn` og passordet `passord`.
 | 1.2.0   | [filetype](https://pypi.org/project/Flask)
 | 3.1.0   | [Flask](https://pypi.org/project/Flask)
 | 1.1.0   | [python-dotenv](https://pypi.org/project/python-dotenv)
+| 2.34.2  | [Requests](https://pypi.org/project/requests)
 | 3.1.3   | [Werkzeug](https://pypi.org/project/Werkzeug)
 | 3.5.13  | [Vue](https://vuejs.org/)
 

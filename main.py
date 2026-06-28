@@ -1,11 +1,12 @@
 import datetime
 import json
 import os
+import requests
 from typing import Any
 
 from dotenv import load_dotenv
 load_dotenv()
-from flask import Flask, g, request, session, jsonify, redirect, render_template, send_file, send_from_directory, url_for
+from flask import Response, Flask, g, request, session, jsonify, redirect, render_template, send_file, send_from_directory, url_for
 
 from db import NewRecipe, RecipeSummary, user_images_path, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_summaries, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
 from parser import register, delete_user, get_user_data
@@ -209,6 +210,17 @@ def api_user_data():
     user_id = session['user_id']
     file = get_user_data(g.conn, user_id)
     return send_file(file, as_attachment=True, download_name=f"{session['username']}.zip", mimetype='application/zip')
+
+@app.route('/api/reverseproxy/<path:url>', methods=['GET'])
+def api_reverse_proxy(url: str):
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+
+    requests_response = requests.get(url)
+
+    flask_response = Response(requests_response.content)
+    flask_response.headers['Content-Type'] = requests_response.headers['Content-Type']
+    return flask_response, requests_response.status_code
 
 if __name__ == "__main__":
     app.run()

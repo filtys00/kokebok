@@ -1,4 +1,5 @@
 import * as Vue from 'https://unpkg.com/vue@3.5.13/dist/vue.esm-browser.js';
+import * as importer from '/static/js/importer.js'
 
 /** How many milliseconds to wait before showing the loading spinner. */
 const LOADING_SPINNER_DELAY = 200;
@@ -102,7 +103,7 @@ Vue.createApp({
             selected_tag: null,
 
             /** List of error messages.
-             * @type {{ message: string, error: Error }[]} */
+             * @type {{ message: string, error?: Error }[]} */
             errors: [],
         }
     },
@@ -483,6 +484,70 @@ Vue.createApp({
         async recipe_new() {
             await this.ensure_dialogs_are_closed(async () => {
                 this.set_pending_recipe({ ...NEW_RECIPE_TEMPLATE, new: true });
+            });
+        },
+
+        /** Import a recipe from another website. */
+        async recipe_import() {
+            await this.ensure_dialogs_are_closed(async () => {
+                const url_text = window.prompt('Lim inn lenka til ei oppskrift frå ein av desse nettstadane:\n' + importer.supported_websites().join('\n'));
+                if (!url_text) { return; }
+
+                let url;
+                try {
+                    url = new URL(url_text);
+                } catch (e) {
+                    console.error(e);
+                    this.errors.push({
+                        message: 'Kan ikkje henta oppskrifta: lenka er ugyldig',
+                        error: e,
+                    });
+                    return;
+                }
+                let fetched_recipe;
+                try {
+                    fetched_recipe = await importer.fetch_recipe(url);
+                } catch (e) {
+                    console.error(e);
+                    this.errors.push({ message: 'Klarte ikkje å henta oppskrifta', error: e });
+                    return;
+                }
+                if (fetched_recipe === null) {
+                    this.errors.push({ message: 'Kan ikkje henta oppskrifta: sida er ikkje støtta' });
+                    return;
+                }
+
+                const pending_recipe = {
+                    name: fetched_recipe.name ?? '',
+                    note: fetched_recipe.note ?? '',
+                    tags: fetched_recipe.tags,
+                    image_file_names: [],
+                    images: fetched_recipe.images.map(file => {
+                        const image = {};
+                        this.set_image_file(image, file);
+                        return image;
+                    }),
+                    ingredient_groups: fetched_recipe.ingredient_groups.map(group => {
+                        return { ...group, id: this.create_id() };
+                    }),
+                    steps: await Promise.all(fetched_recipe.steps.map(async step => {
+                        step.id = this.create_id();
+                        step.image_file_name = null;
+                        if (step.image) { this.set_image_file(step, step.image); delete step.image; }
+                        return step;
+                    })),
+                };
+                if (pending_recipe.ingredient_groups.length === 0) {
+                    pending_recipe.ingredient_groups = [{ group_name: '', ingredients: '' }];
+                }
+                if (pending_recipe.steps.length === 0) {
+                    pending_recipe.steps = [{ text: '', title: null, tip: null, image_file_name: null }];
+                }
+
+                if (pending_recipe.note) { pending_recipe.note += '\n\n'; }
+                pending_recipe.note += 'Henta frå ' + url_text;
+
+                this.pending_recipe = pending_recipe;
             });
         },
 
