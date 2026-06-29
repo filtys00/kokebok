@@ -14,14 +14,14 @@ loginForm.addEventListener('submit', event => {
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
 
-    if (password !== confirmPassword) {
-        confirmPasswordInput.setCustomValidity('Passorda må vera like');
-        confirmPasswordInput.reportValidity();
-        return;
-    }
     if (password.length < 10) {
         passwordInput.setCustomValidity('Passordet må ha minst 10 teikn');
         passwordInput.reportValidity();
+        return;
+    }
+    if (password !== confirmPassword) {
+        confirmPasswordInput.setCustomValidity('Passorda må vera like');
+        confirmPasswordInput.reportValidity();
         return;
     }
     
