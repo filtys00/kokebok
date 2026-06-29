@@ -1,46 +1,23 @@
-from sqlite3 import Connection, IntegrityError
-from db import add_user, get_recipe, get_tags
+from sqlite3 import Connection
+from db import get_recipe, get_tags, get_recipe_summaries, get_username
 from typing import Any
-from flask import jsonify
-from flask.wrappers import Response
 import os
 import json as json_lib
 import shutil
 import zipfile
 import io
 
-def register(conn: Connection, username: str, password: str) -> tuple[Response, int]:
-    if len(password) < 10:
-        return jsonify(success=False, message="Passordet må ha minst 10 teikn"), 422
-
-    try:
-        add_user(conn, username, password)
-        return jsonify(success=True), 200
-    except IntegrityError:
-        return jsonify(success=False, message="Ein brukar med det namnet finst allereie"), 422
-
-def delete_user(conn: Connection, user_id: int) -> tuple[Response, int]:
-    try:
-        conn.execute('DELETE FROM Users WHERE id = ?;', (str(user_id)))
-        conn.commit()
-        return jsonify(success=True), 200
-    except IntegrityError:
-        return jsonify(success=False, message="User id doesn't match current user"), 404
-
-def get_user_data(conn: Connection, user_id: int):
-    recipe_ids = conn.execute(
-        'SELECT id FROM Recipes WHERE user_id = ?;',
-        (str(user_id))).fetchall()
-    conn.commit()
+def export_user_data(conn: Connection, user_id: int):
+    recipe_summaries = get_recipe_summaries(conn, user_id)
     recipes: list[dict[str, Any]] = []
-    for recipe_id in recipe_ids:
-        recipe = get_recipe(conn, recipe_id[0], user_id)
+    for recipe_summary in recipe_summaries:
+        recipe = get_recipe(conn, recipe_summary.id, user_id)
         if recipe != None:
             recipes.append(recipe.to_json_dict())
     for recipe in recipes:
         del recipe['user_id']
         
-    username = conn.execute('SELECT username FROM Users WHERE id = ?;', (str(user_id))).fetchone()[0]
+    username = get_username(conn, user_id)
     
     json: dict[str, Any] = {
         'user_id': user_id,

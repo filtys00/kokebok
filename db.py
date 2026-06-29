@@ -165,120 +165,7 @@ class Recipe(NamedTuple):
 def create_db_connection() -> Connection:
     return connect(database_path)
 
-def hash_password(password: str) -> str:
-    pepper = os.getenv('PEPPER')
-    if not pepper:
-        raise Exception('PEPPER environment variable is not set')
-    password_hash = generate_password_hash(password+pepper)
-    return password_hash
-
-class RecipeSummary(NamedTuple):
-    id: int
-    name: str
-    tags: list[str]
-    time_created: int
-    time_changed: int
-def get_recipe_summaries(conn: Connection, user_id: int) -> list[RecipeSummary]:
-    """Returns a summarized list of all the recipes owned by `user_id`."""
-
-    recipe_rows = conn.execute(
-        'SELECT id, name, time_created, time_changed FROM Recipes WHERE user_id = ?;',
-        (user_id,)
-    ).fetchall()
-
-    recipes: list[RecipeSummary] = list()
-    for recipe_row in recipe_rows:
-        recipe_id = int(recipe_row[0])
-        tag_rows = conn.execute('SELECT name FROM Tags WHERE recipe_id = ?;', (recipe_id,)).fetchall()
-        recipes.append(RecipeSummary(
-            id = recipe_id,
-            name = recipe_row[1],
-            tags = [row[0] for row in tag_rows],
-            time_created = recipe_row[2],
-            time_changed = recipe_row[3],
-        ))
-
-    return recipes
-
-def get_tags(conn: Connection, user_id: int) -> list[str]:
-    """Returns a list of all the different tags used on the recipes owned by `user_id`."""
-
-    rows = conn.execute(
-        'SELECT DISTINCT Tags.name FROM Tags JOIN Recipes on Tags.recipe_id = Recipes.id WHERE user_id = ?;',
-        (user_id,)
-    ).fetchall()
-    tags = map(lambda row: row[0], rows)
-
-    return list(tags)
-
-def has_recipe(conn: Connection, recipe_id: int, user_id: int) -> bool:
-    """Checks weather the recipe with id `recipe_id` exists and is owned by `user_id`."""
-
-    row = conn.execute('SELECT 1 FROM Recipes WHERE id = ? AND user_id = ?;', (recipe_id, user_id)).fetchone()
-    return False if row == None else True
-
-def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
-    """Returns the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
-
-    recipe_row = conn.execute(
-        'SELECT name, note, time_created, time_changed FROM Recipes WHERE id = ? AND user_id = ?;',
-        (recipe_id, user_id)
-    ).fetchone()
-    if recipe_row == None:
-        return None
-
-    tag_rows = conn.execute(
-        'SELECT name FROM Tags WHERE recipe_id = ?;',
-        (recipe_id,)
-    ).fetchall()
-    image_file_name_rows = conn.execute(
-        'SELECT file_name FROM Images WHERE recipe_id = ? ORDER BY sort_by;',
-        (recipe_id,)
-    ).fetchall()
-    ingredient_group_rows = conn.execute(
-        'SELECT group_name, ingredients FROM IngredientGroups WHERE recipe_id = ? ORDER BY sort_by;',
-        (recipe_id,)
-    ).fetchall()
-    step_rows = conn.execute(
-        'SELECT text, title, tip, image_file_name FROM Steps WHERE recipe_id = ? ORDER BY sort_by;',
-        (recipe_id,)
-    ).fetchall()
-
-    return Recipe(
-        id = recipe_id,
-        user_id = user_id,
-        name = recipe_row[0],
-        note = recipe_row[1],
-        tags = set(map(lambda row: row[0], tag_rows)),
-        image_file_names = list(map(lambda row: row[0], image_file_name_rows)),
-        ingredient_groups = list(map(lambda row: IngredientGroup(row[0], row[1]), ingredient_group_rows)),
-        steps = list(map(lambda row: Step(row[0], row[1], row[2], row[3]), step_rows)),
-        time_created = recipe_row[2],
-        time_changed = recipe_row[3],
-    )
-
-def get_image_file_names(conn: Connection, recipe_id: int) -> list[str]:
-    """Returns a list of all the image file names under `recipe_id`."""
-
-    rows = conn.execute(
-        '''
-        SELECT file_name FROM Images WHERE recipe_id = ?
-        UNION
-        SELECT image_file_name FROM Steps WHERE recipe_id = ? AND image_file_name IS NOT NULL;
-        ''',
-        (recipe_id, recipe_id)
-    ).fetchall()
-
-    return [row[0] for row in rows]
-
-def add_user(conn: Connection, username: str, password: str) -> int:
-    """Create a new user with `username` and `password` (will be hashed).\\\nReturns the id of the new user."""
-
-    password_hash = hash_password(password)
-    conn.execute('INSERT INTO Users(username, password_hash) VALUES (?, ?);', (username, password_hash))
-    id: int = conn.execute('SELECT last_insert_rowid();').fetchone()[0]
-    conn.commit()
-    return id
+# Recipe functions
 
 def add_recipe(conn: Connection, user_id: int, recipe: NewRecipe) -> int:
     """Save `recipe` as a new recipe owned by `user_id`.\\\nReturns the id of the new recipe."""
@@ -352,7 +239,7 @@ def update_recipe(conn: Connection, recipe_id: int, user_id: int, recipe: NewRec
         delete_image_file(file_name, user_id)
 
 def delete_recipe(conn: Connection, recipe_id: int, user_id: int) -> None:
-    """Deletes the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
+    """Delete the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
 
     if not has_recipe(conn, recipe_id, user_id):
         return None
@@ -365,6 +252,144 @@ def delete_recipe(conn: Connection, recipe_id: int, user_id: int) -> None:
     conn.execute('DELETE FROM IngredientGroups WHERE recipe_id = ?;', (recipe_id,))
     conn.execute('DELETE FROM Steps WHERE recipe_id = ?;', (recipe_id,))
     conn.execute('DELETE FROM Recipes WHERE id = ?;', (recipe_id,))
+    conn.commit()
+
+def has_recipe(conn: Connection, recipe_id: int, user_id: int) -> bool:
+    """Checks weather the recipe with id `recipe_id` exists and is owned by `user_id`."""
+
+    row = conn.execute('SELECT 1 FROM Recipes WHERE id = ? AND user_id = ?;', (recipe_id, user_id)).fetchone()
+    return False if row == None else True
+
+def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
+    """Returns the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
+
+    recipe_row = conn.execute(
+        'SELECT name, note, time_created, time_changed FROM Recipes WHERE id = ? AND user_id = ?;',
+        (recipe_id, user_id)
+    ).fetchone()
+    if recipe_row == None:
+        return None
+
+    tag_rows = conn.execute(
+        'SELECT name FROM Tags WHERE recipe_id = ?;',
+        (recipe_id,)
+    ).fetchall()
+    image_file_name_rows = conn.execute(
+        'SELECT file_name FROM Images WHERE recipe_id = ? ORDER BY sort_by;',
+        (recipe_id,)
+    ).fetchall()
+    ingredient_group_rows = conn.execute(
+        'SELECT group_name, ingredients FROM IngredientGroups WHERE recipe_id = ? ORDER BY sort_by;',
+        (recipe_id,)
+    ).fetchall()
+    step_rows = conn.execute(
+        'SELECT text, title, tip, image_file_name FROM Steps WHERE recipe_id = ? ORDER BY sort_by;',
+        (recipe_id,)
+    ).fetchall()
+
+    return Recipe(
+        id = recipe_id,
+        user_id = user_id,
+        name = recipe_row[0],
+        note = recipe_row[1],
+        tags = set(map(lambda row: row[0], tag_rows)),
+        image_file_names = list(map(lambda row: row[0], image_file_name_rows)),
+        ingredient_groups = list(map(lambda row: IngredientGroup(row[0], row[1]), ingredient_group_rows)),
+        steps = list(map(lambda row: Step(row[0], row[1], row[2], row[3]), step_rows)),
+        time_created = recipe_row[2],
+        time_changed = recipe_row[3],
+    )
+
+def get_tags(conn: Connection, user_id: int) -> list[str]:
+    """Returns a list of all the different tags used on the recipes owned by `user_id`."""
+
+    rows = conn.execute(
+        'SELECT DISTINCT Tags.name FROM Tags JOIN Recipes on Tags.recipe_id = Recipes.id WHERE user_id = ?;',
+        (user_id,)
+    ).fetchall()
+    tags = map(lambda row: row[0], rows)
+
+    return list(tags)
+
+def get_image_file_names(conn: Connection, recipe_id: int) -> list[str]:
+    """Returns a list of all the image file names under `recipe_id`."""
+
+    rows = conn.execute(
+        '''
+        SELECT file_name FROM Images WHERE recipe_id = ?
+        UNION
+        SELECT image_file_name FROM Steps WHERE recipe_id = ? AND image_file_name IS NOT NULL;
+        ''',
+        (recipe_id, recipe_id)
+    ).fetchall()
+
+    return [row[0] for row in rows]
+
+class RecipeSummary(NamedTuple):
+    id: int
+    name: str
+    tags: list[str]
+    time_created: int
+    time_changed: int
+def get_recipe_summaries(conn: Connection, user_id: int) -> list[RecipeSummary]:
+    """Returns a summarized list of all the recipes owned by `user_id`."""
+
+    recipe_rows = conn.execute(
+        'SELECT id, name, time_created, time_changed FROM Recipes WHERE user_id = ?;',
+        (user_id,)
+    ).fetchall()
+
+    recipes: list[RecipeSummary] = list()
+    for recipe_row in recipe_rows:
+        recipe_id = int(recipe_row[0])
+        tag_rows = conn.execute('SELECT name FROM Tags WHERE recipe_id = ?;', (recipe_id,)).fetchall()
+        recipes.append(RecipeSummary(
+            id = recipe_id,
+            name = recipe_row[1],
+            tags = [row[0] for row in tag_rows],
+            time_created = recipe_row[2],
+            time_changed = recipe_row[3],
+        ))
+
+    return recipes
+
+# User functions
+
+def __hash_password(password: str) -> str:
+    pepper = os.getenv('PEPPER')
+    if not pepper:
+        raise Exception('PEPPER environment variable is not set')
+    password_hash = generate_password_hash(password+pepper)
+    return password_hash
+
+def add_user(conn: Connection, username: str, password: str) -> int|None:
+    """
+    Create a new user with `username` and `password` (will be hashed).
+    \\\nReturns the id of the new user, or `None` if a user with that username already exists.
+    """
+
+    user_row = conn.execute('SELECT * FROM Users WHERE username = ?;', (username,)).fetchone()
+    if user_row is None:
+        return None
+
+    password_hash = __hash_password(password)
+    conn.execute('INSERT INTO Users(username, password_hash) VALUES (?, ?);', (username, password_hash))
+    id: int = conn.execute('SELECT last_insert_rowid();').fetchone()[0]
+    conn.commit()
+    return id
+
+def delete_user(conn: Connection, user_id: int):
+    """Delete the user with id `user_id`, including all recipes and uploaded images."""
+
+    rows = conn.execute('SELECT id FROM Recipes WHERE user_id = ?;', (user_id,)).fetchall()
+    for row in rows:
+        delete_recipe(conn, row[0], user_id)
+
+    for file_name in os.listdir(user_images_path):
+        if file_name.startswith(f'u{user_id}_'):
+            os.remove(os.path.join(user_images_path, file_name))
+
+    conn.execute('DELETE FROM Users WHERE id = ?;', (user_id,))
     conn.commit()
 
 def get_user_id(conn: Connection, username: str, password: str) -> int|None:
@@ -385,17 +410,13 @@ def get_user_id(conn: Connection, username: str, password: str) -> int|None:
 
     return None
 
-def delete_all_user_recipes(conn: Connection, user_id: int):
-    recipe_ids = conn.execute(
-        'SELECT id FROM Recipes WHERE user_id = ?;',
-        (str(user_id))).fetchall()
-    conn.commit()
-    for recipe_id in recipe_ids:
-        delete_recipe(conn, recipe_id[0], user_id)
-    
-    for file_name in os.listdir(user_images_path):
-        if file_name.startswith(f'u{user_id}_'):
-            os.remove(os.path.join(user_images_path, file_name))
+def get_username(conn: Connection, user_id: int) -> str:
+    """Returns the username of the user with id `user_id`."""
+
+    row = conn.execute('SELECT username FROM Users WHERE id = ?;', (user_id,)).fetchone()
+    return row[0]
+
+# Image file functions
 
 def save_image_file(file_storage: FileStorage, user_id: int) -> str:
     """

@@ -6,11 +6,14 @@ from typing import Any
 
 from dotenv import load_dotenv
 load_dotenv()
-from flask import Response, Flask, g, request, session, jsonify, redirect, render_template, send_file, send_from_directory, url_for
+from flask import (
+    Response, Flask,
+    g, request, session,
+    jsonify, redirect, render_template, send_file, send_from_directory, url_for
+)
 
-from db import NewRecipe, RecipeSummary, user_images_path, create_db_connection, add_recipe, delete_recipe, get_recipe, get_recipe_summaries, get_tags, get_user_id, has_recipe, update_recipe, delete_all_user_recipes
-from parser import register, delete_user, get_user_data
-
+from db import *
+from export import export_user_data
 
 app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
@@ -66,10 +69,14 @@ def route_register():
         data = request.get_json()
         username = data.get('username')
         password = data.get('password')
-        
-        response = register(g.conn, username, password)
-        
-        return response
+
+        if len(password) < 10:
+            return jsonify(success=False, message="Passordet må ha minst 10 teikn"), 422
+
+        user_id = add_user(g.conn, username, password)
+        if user_id is None:
+            return jsonify(success=False, message="Ein brukar med det namnet finst allereie"), 422
+        return jsonify(success=True), 200
 
 @app.route('/profile', methods=['GET'])
 def route_profile():
@@ -194,21 +201,19 @@ def api_user_delete():
     if not 'user_id' in session:
         return jsonify(success=False, message="Not logged in"), 401
     user_id = session['user_id']
-    response = delete_user(g.conn, user_id)
-    if response[1] == 200:
-        session.pop('user_id', None)
-        session.pop('username', None)
-        delete_all_user_recipes(g.conn, user_id)
-        return response
-    else:
-        return response
+
+    delete_user(g.conn, user_id)
+    session.pop('user_id', None)
+    session.pop('username', None)
+
+    return jsonify(success=True), 200
 
 @app.route('/api/user/data', methods=['GET'])
 def api_user_data():
     if not 'user_id' in session:
         return jsonify(success=False, message="Not logged in"), 401
     user_id = session['user_id']
-    file = get_user_data(g.conn, user_id)
+    file = export_user_data(g.conn, user_id)
     return send_file(file, as_attachment=True, download_name=f"{session['username']}.zip", mimetype='application/zip')
 
 @app.route('/api/reverseproxy/<path:url>', methods=['GET'])
