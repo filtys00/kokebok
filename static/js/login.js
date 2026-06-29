@@ -28,6 +28,6 @@ loginForm.addEventListener('submit', event => {
     .catch(() => {
         passwordInput.setCustomValidity('Noko gjekk galt');
         passwordInput.reportValidity();
-        setTimeout(() => { passwordInput.setCustomValidity(); }, 0);
+        setTimeout(() => { passwordInput.setCustomValidity(''); }, 0);
     });
 });
