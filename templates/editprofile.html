@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block head %}
+    <title>Rediger brukar | Kokebok</title>
+    <script src="/static/js/editprofile.js" defer></script>
+{% endblock %}
+
+{% block content %}
+    <main id="edit-profile">
+        <h1>Rediger brukar</h1>
+        <div>
+            <form id="edit-user-form">
+                <div class="form-input">
+                    <label for="username">Brukarnamn</label>
+                    <input type="text" value="{{ username }}" name="username" id="username" required>
+                </div>
+                <div class="form-input">
+                    <label for="password">Passord</label>
+                    <input type="password" name="password" id="password" required>
+                </div>
+                <div class="form-input">
+                    <label for="confirm-password">Nytt passord</label>
+                    <input type="password" name="new-password" id="new-password">
+                </div>
+                <div class="form-input">
+                    <label for="confirm-password">Bekreft nytt passord</label>
+                    <input type="password" name="confirm-new-password" id="confirm-new-password">
+                </div>
+                <div>
+                    <input class="text-button" type="submit" value="Lagra">
+                </div>
+            </form>
+        </div>
+    </main>
+{% endblock %}

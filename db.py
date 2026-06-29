@@ -378,6 +378,16 @@ def add_user(conn: Connection, username: str, password: str) -> int|None:
     conn.commit()
     return id
 
+def update_user(conn: Connection, id: int, username: str|None, password: str|None):
+    """Update the username and/or password (will be hashed) of the user with `id`."""
+
+    if username:
+        conn.execute('UPDATE Users SET username = ? WHERE id = ?;', (username, id))
+    if password:
+        password_hash = __hash_password(password)
+        conn.execute('UPDATE Users SET password_hash = ? WHERE id = ?;', (password_hash, id))
+    conn.commit()
+
 def delete_user(conn: Connection, user_id: int):
     """Delete the user with id `user_id`, including all recipes and uploaded images."""
 

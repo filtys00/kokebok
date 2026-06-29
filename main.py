@@ -78,6 +78,28 @@ def route_register():
             return jsonify(success=False, message="Ein brukar med det namnet finst allereie"), 422
         return jsonify(success=True), 200
 
+@app.route('/profile/edit', methods=['GET', 'POST'])
+def route_edituser():
+    if not 'user_id' in session:
+        return redirect(url_for('route_login'))
+
+    if request.method == 'GET':
+        return render_template_with_username('editprofile.html')
+
+    data = request.get_json()
+    username = data.get('username')
+    password = data.get('password')
+    new_password = data.get('newPassword')
+
+    user_id = get_user_id(g.conn, str(session.get('username')), password)
+    if user_id is None:
+        return jsonify(success=False, message='Feil passord'), 401
+
+    update_user(g.conn, user_id, username, new_password)
+    session['username'] = username
+
+    return jsonify(success=True, redirect=url_for('route_profile')), 200
+
 @app.route('/profile', methods=['GET'])
 def route_profile():
     if not 'user_id' in session:

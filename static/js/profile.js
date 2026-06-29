@@ -29,6 +29,10 @@ function downloadUserData() {
     window.location.href = '/api/user/data';
 }
 
+function editProfile() {
+    window.location.href = '/profile/edit';
+}
+
 function logout() {
     fetch('/logout', {
         method: 'POST'
