@@ -369,7 +369,7 @@ def add_user(conn: Connection, username: str, password: str) -> int|None:
     """
 
     user_row = conn.execute('SELECT * FROM Users WHERE username = ?;', (username,)).fetchone()
-    if user_row is None:
+    if user_row is not None:
         return None
 
     password_hash = __hash_password(password)
