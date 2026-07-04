@@ -1,21 +1,69 @@
 {% extends "base.html" %}
 {% block head %}
     <title>Rediger brukar | Kokebok</title>
-    <script src="/static/js/editprofile.js" defer></script>
+    <script>
+        function on_submit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const username = form.username.value
+            const password = form.password.value
+            const new_password = form.new_password.value
+            const confirm_new_password = form.confirm_new_password.value
+
+            if (new_password.length !== 0 && new_password.length < 10) {
+                form.new_password.setCustomValidity('Passordet må ha minst 10 teikn');
+                form.new_password.reportValidity();
+                return;
+            }
+            if (new_password !== confirm_new_password) {
+                form.confirm_new_password.setCustomValidity('Passorda må vera like');
+                form.confirm_new_password.reportValidity();
+                return;
+            }
+            
+            fetch('/profile/edit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, newPassword: new_password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/profile';
+                } else {
+                    form.password.setCustomValidity(data.message);
+                    form.password.reportValidity();
+                }
+            })
+            .catch(() => {
+                form.confirm_new_password.setCustomValidity('Noko gjekk galt');
+                form.confirm_new_password.reportValidity();
+                setTimeout(() => { form.confirm_new_password.setCustomValidity(''); }, 0);
+            });
+        }
+
+        function reset_custom_validity(e) {
+            e.target.setCustomValidity('');
+        }
+    </script>
 {% endblock %}
 
 {% block content %}
     <main id="main-card">
         <h1>Rediger brukar</h1>
-        <form>
+        <form onsubmit="on_submit(event)">
             <label for="username">Brukarnamn</label>
             <input  id="username" type="text" name="username" value="{{ username }}" required>
             <label for="password">Passord</label>
-            <input  id="password" type="password" name="password" required>
+            <input  id="password" type="password" name="password" required
+                oninput="reset_custom_validity(event)">
             <label for="new-password">Nytt passord</label>
-            <input  id="new-password" type="password" name="new-password">
+            <input  id="new-password" type="password" name="new_password"
+                oninput="reset_custom_validity(event)">
             <label for="confirm-new-password">Bekreft nytt passord</label>
-            <input  id="confirm-new-password" type="password" name="confirm-new-password">
+            <input  id="confirm-new-password" type="password" name="confirm_new_password"
+                oninput="reset_custom_validity(event)">
             <input type="submit" value="Lagra">
         </form>
     </main>

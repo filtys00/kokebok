@@ -1,5 +1,5 @@
-import * as Vue from '/static/js/vue@3.5.13.esm-browser.js';
-import * as importer from '/static/js/importer.js'
+import * as Vue from '/static/vue@3.5.13.esm-browser.js';
+import * as importer from '/static/importer.js'
 
 /** How many milliseconds to wait before showing the loading spinner. */
 const LOADING_SPINNER_DELAY = 200;

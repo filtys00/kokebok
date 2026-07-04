@@ -1,19 +1,67 @@
 {% extends "base.html" %}
 {% block head %}
     <title>Ny brukar | Kokebok</title>
-    <script src="/static/js/register.js" defer></script>
+    <script>
+        function on_submit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+
+            const username = form.username.value;
+            const password = form.password.value;
+            const confirm_password = form.confirm_password.value;
+
+            if (password.length < 10) {
+                form.password.setCustomValidity('Passordet må ha minst 10 teikn');
+                form.password.reportValidity();
+                return;
+            }
+            if (password !== confirm_password) {
+                form.confirm_password.setCustomValidity('Passorda må vera like');
+                form.confirm_password.reportValidity();
+                return;
+            }
+            
+            fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/login';
+                } else {
+                    form.username.setCustomValidity(data.message);
+                    form.username.reportValidity();
+                }
+            })
+            .catch(() => {
+                form.password.setCustomValidity('Noko gjekk galt');
+                form.password.reportValidity();
+                setTimeout(() => { form.password.setCustomValidity(''); }, 0);
+            });
+        }
+
+        function reset_custom_validity(e) {
+            e.target.setCustomValidity('');
+        }
+    </script>
 {% endblock %}
 
 {% block content %}
     <main id="main-card">
         <h1>Ny brukar</h1>
-        <form>
+        <form onsubmit="on_submit(event)">
             <label for="username">Brukarnamn</label>
-            <input  id="username" type="text" name="username" required>
+            <input  id="username" type="text" name="username" required
+                oninput="reset_custom_validity(event)">
             <label for="password">Passord</label>
-            <input  id="password" type="password" name="password" required>
+            <input  id="password" type="password" name="password" required
+                oninput="reset_custom_validity(event)">
             <label for="confirm-password">Bekreft passord</label>
-            <input  id="confirm-password" type="password" name="confirm-password" required>
+            <input  id="confirm-password" type="password" name="confirm_password" required
+                oninput="reset_custom_validity(event)">
             <input type="submit" value="Lag ny brukar">
         </form>
         <p>Har du allereie ein brukar? <a href="/login">Logg inn</a>.</p>

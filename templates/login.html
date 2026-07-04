@@ -1,17 +1,48 @@
 {% extends "base.html" %}
 {% block head %}
     <title>Logg inn | Kokebok</title>
-    <script src="/static/js/login.js" defer></script>
+    <script>
+        function on_submit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+
+            fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: form.username.value, password: form.password.value })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = data.redirect;
+                } else {
+                    form.password.setCustomValidity(data.message);
+                    form.password.reportValidity();
+                }
+            })
+            .catch(() => {
+                form.password.setCustomValidity('Noko gjekk galt');
+                form.password.reportValidity();
+                setTimeout(() => { form.password.setCustomValidity(''); }, 0);
+            });
+        }
+
+        function reset_custom_validity(event) {
+            event.target.setCustomValidity('');
+        }
+    </script>
 {% endblock %}
 
 {% block content %}
     <main id="main-card">
         <h1>Logg inn</h1>
-        <form>
+        <form onsubmit="on_submit(event)">
             <label for="username">Brukarnamn</label>
             <input  id="username" type="text" name="username" required>
             <label for="password">Passord</label>
-            <input  id="password" type="password" name="password" required>
+            <input  id="password" type="password" name="password" required
+                oninput="reset_custom_validity(event)">
             <input type="submit" value="Logg inn">
         </form>
         <p>Har du ikkje ein brukar? <a href="/register">Ny brukar</a>.</p>
