@@ -1,19 +1,17 @@
 {% extends "base.html" %}
 {% block head %}
-    <title>Brukar</title>
+    <title>Brukar | Kokebok</title>
     <script src="/static/js/profile.js" defer></script>
 {% endblock %}
 
 {% block content %}
-    <main id="profile">
-        <h1 id="profile-username">Brukar</h1>
-        <div id="profile-options">
-            <form id="delete-user-form">
-                <input class="text-button" type="submit" value="Slett bruker">
-            </form>
+    <main id="main-card">
+        <h1>Brukar</h1>
+        <div>
+            <a class="button" href="#" onclick="logout(event)">Logg ut</a>
+            <a class="button" href="/api/user/data">Last ned brukardata</a>
+            <a class="button" href="/profile/edit">Rediger brukar</a>
+            <a class="button destructive" href="#" onclick="deleteUser(event)">Slett brukar</a>
         </div>
-        <button class="text-button" onclick="editProfile()">Rediger brukar</button>
-        <button class="text-button" onclick="downloadUserData()">Last ned brukardata</button>
-        <button class="text-button" onclick="logout()" id="logout-button">Logg ut</button>
     </main>
 {% endblock %}

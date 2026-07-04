@@ -4,25 +4,16 @@
     <script src="/static/js/login.js" defer></script>
 {% endblock %}
 
-
 {% block content %}
-    <main id="login">
+    <main id="main-card">
         <h1>Logg inn</h1>
-        <div id="error" class="error"></div>
-        <div>
-            <form id="login-form">
-                <div>
-                    <label for="username">Brukarnamn</label>
-                    <input type="text" name="username" id="username" required>
-                </div>
-                <div>
-                    <label for="password">Passord</label>
-                    <input type="password" name="password" id="password" required>
-                </div>
-                <div>
-                    <input class="text-button" type="submit" value="Logg inn">
-                </div>
-            </form>
-        </div>
+        <form>
+            <label for="username">Brukarnamn</label>
+            <input  id="username" type="text" name="username" required>
+            <label for="password">Passord</label>
+            <input  id="password" type="password" name="password" required>
+            <input type="submit" value="Logg inn">
+        </form>
+        <p>Har du ikkje ein brukar? <a href="/register">Ny brukar</a>.</p>
     </main>
 {% endblock %}

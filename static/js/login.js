@@ -1,11 +1,11 @@
-const loginForm = document.getElementById('login-form');
+const form = document.getElementsByTagName('form')[0];
 const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
 
 usernameInput.addEventListener('input', () => { passwordInput.setCustomValidity(''); });
 passwordInput.addEventListener('input', () => { passwordInput.setCustomValidity(''); });
 
-loginForm.addEventListener('submit', event => {
+form.addEventListener('submit', event => {
     event.preventDefault();
 
     const username = usernameInput.value;

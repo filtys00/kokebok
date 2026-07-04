@@ -1,13 +1,12 @@
-const deletionForm = document.getElementById('delete-user-form');
 const showProfileButton = document.getElementById('show-profile');
 
 // Select the show profile button on the mobile navbar.
 showProfileButton.classList.add('selected');
 
-deletionForm.addEventListener('submit', async (event) => {
+async function deleteUser(event) {
     event.preventDefault();
 
-    if (!confirm('Er du sikker på at du vil slette brukeren?')) {
+    if (!confirm('Er du sikker på at du vil sletta brukaren din?')) {
         return;
     }
 
@@ -23,17 +22,11 @@ deletionForm.addEventListener('submit', async (event) => {
         }
     });
     window.location.href = '/';
-});
-
-function downloadUserData() {
-    window.location.href = '/api/user/data';
 }
 
-function editProfile() {
-    window.location.href = '/profile/edit';
-}
+function logout(event) {
+    event.preventDefault();
 
-function logout() {
     fetch('/logout', {
         method: 'POST'
     })

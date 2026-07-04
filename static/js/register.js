@@ -1,4 +1,4 @@
-const loginForm = document.getElementById('register-form');
+const form = document.getElementsByTagName('form')[0];
 const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
 const confirmPasswordInput = document.getElementById('confirm-password');
@@ -7,7 +7,7 @@ usernameInput.addEventListener('input', () => { usernameInput.setCustomValidity(
 passwordInput.addEventListener('input', () => { passwordInput.setCustomValidity(''); });
 confirmPasswordInput.addEventListener('input', () => { confirmPasswordInput.setCustomValidity(''); });
 
-loginForm.addEventListener('submit', event => {
+form.addEventListener('submit', event => {
     event.preventDefault();
 
     const username = usernameInput.value;

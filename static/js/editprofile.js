@@ -1,4 +1,4 @@
-const editForm = document.getElementById('edit-user-form');
+const form = document.getElementsByTagName('form')[0];
 const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
 const newPasswordInput = document.getElementById('new-password');
@@ -9,7 +9,7 @@ passwordInput.addEventListener('input', () => { passwordInput.setCustomValidity(
 newPasswordInput.addEventListener('input', () => { newPasswordInput.setCustomValidity(''); });
 confirmNewPasswordInput.addEventListener('input', () => { confirmNewPasswordInput.setCustomValidity(''); });
 
-editForm.addEventListener('submit', event => {
+form.addEventListener('submit', event => {
     event.preventDefault();
 
     const username = usernameInput.value;

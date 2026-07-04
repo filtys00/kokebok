@@ -5,30 +5,18 @@
 {% endblock %}
 
 {% block content %}
-    <main id="edit-profile">
+    <main id="main-card">
         <h1>Rediger brukar</h1>
-        <div>
-            <form id="edit-user-form">
-                <div class="form-input">
-                    <label for="username">Brukarnamn</label>
-                    <input type="text" value="{{ username }}" name="username" id="username" required>
-                </div>
-                <div class="form-input">
-                    <label for="password">Passord</label>
-                    <input type="password" name="password" id="password" required>
-                </div>
-                <div class="form-input">
-                    <label for="confirm-password">Nytt passord</label>
-                    <input type="password" name="new-password" id="new-password">
-                </div>
-                <div class="form-input">
-                    <label for="confirm-password">Bekreft nytt passord</label>
-                    <input type="password" name="confirm-new-password" id="confirm-new-password">
-                </div>
-                <div>
-                    <input class="text-button" type="submit" value="Lagra">
-                </div>
-            </form>
-        </div>
+        <form>
+            <label for="username">Brukarnamn</label>
+            <input  id="username" type="text" name="username" value="{{ username }}" required>
+            <label for="password">Passord</label>
+            <input  id="password" type="password" name="password" required>
+            <label for="new-password">Nytt passord</label>
+            <input  id="new-password" type="password" name="new-password">
+            <label for="confirm-new-password">Bekreft nytt passord</label>
+            <input  id="confirm-new-password" type="password" name="confirm-new-password">
+            <input type="submit" value="Lagra">
+        </form>
     </main>
 {% endblock %}
