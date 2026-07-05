@@ -61,37 +61,6 @@ label:has(input[type="file"]:focus-visible) {
     align-items: center;
 }
 
-/* # Navigation bar */
-
-#top-navbar {
-    background-color: color-mix(in srgb, var(--primary-color) 20%, white);
-    box-shadow: var(--hard-shadow);
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    height: 3rem;
-}
-
-div > .nav-link {
-    
-    color: black
-}
-
-.nav-link {
-    text-decoration: none;
-    color: black;
-    cursor: pointer;
-    font-size: larger;
-    padding: 0.2rem;
-    margin-left: 0.4rem;
-    border-radius: 0.5rem;
-}
-
-#profile-modal {
-    margin-left: auto;
-    margin-right: 0.4rem;
-}
-
 /* # Home page */
 
 #home {
@@ -144,6 +113,8 @@ div > .nav-link {
 /* # Profile pages */
 
 #main-card {
+    position: relative;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -158,6 +129,22 @@ div > .nav-link {
     background-color: white;
     box-shadow: var(--soft-shadow);
 
+    > a:first-child {
+        position: absolute;
+        top: 0.7rem;
+        left: 0.7rem;
+        padding: 0.3rem;
+        cursor: default;
+        border-radius: 0.5rem;
+
+        img {
+            display: block;
+            height: 2lh;
+        }
+    }
+    > a:first-child:hover {
+        background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+    }
     h1 {
         padding: 0 1rem;
         padding-bottom: 0.1rem;
@@ -232,27 +219,31 @@ div > .nav-link {
         pointer-events: none;
     }
 }
-@media only screen and (max-width: calc(24ch + 1rem + 65ch + 4rem + 4rem)) { /* #list width + gap + #card width + #list and #card padding + extra space */
+/* #list width + gap + #card width + #list and #card padding + #profile-button width + #profile-button padding + extra space */
+@media only screen and (max-width: calc(24ch + 1rem + 65ch + 4rem + 2.5rem + 2rem + 6rem)) {
     :root {
         --bottom-navbar-height: 3.1rem;
     }
     #bottom-navbar {
         display: flex;
     }
-    #top-navbar {
+    #profile-button {
         display: none;
     }
     #app.show-recipes #card,
     #app:not(.show-recipes) #list {
         display: none;
     }
+    main:has(+ #bottom-navbar) {
+        padding-bottom: var(--bottom-navbar-height);
+    }
+    main:is(#home, #main-card):has(+ #bottom-navbar) {
+        padding-bottom: calc(var(--bottom-navbar-height) + 0.5rem);
+    }
 
     body {
         background-color: white;
         background-image: unset;
-        padding-bottom: var(--bottom-navbar-height);
-        height: 100vh;
-        box-sizing: border-box;
     }
     main {
         margin: 0 !important;
@@ -265,20 +256,23 @@ div > .nav-link {
     #home {
         box-sizing: border-box;
         margin: 0;
+        padding-top: 1rem;
         width: 100%;
         height: 100%;
         box-shadow: none;
         display: flex !important;
         flex-direction: column;
+        align-items: center;
 
         h1 {
             width: calc(100% - 1rem);
             text-align: center;
+            font-size: 2rem;
+            padding-bottom: 0.5rem;
         }
         img {
-            flex-grow: 1;
             min-height: 0;
-            margin: auto;
+            margin: 0 auto auto auto;
         }
         .links {
             order: 1;
@@ -298,8 +292,14 @@ div > .nav-link {
         width: 100%;
         box-shadow: none;
 
+        > a:first-child {
+            top: 1rem;
+            left: 1rem;
+            padding: 0;
+        }
         h1 {
-            width: calc(100% - 1rem);
+            width: calc(100% - 2rem);
+            padding-bottom: 0.5rem;
         }
         input, a.button {
             font-size: 1.4rem;
@@ -397,6 +397,25 @@ div > .nav-link {
     }
 }
 
+#profile-button {
+    position: fixed;
+    top: 0.7rem;
+    right: 0.7rem;
+
+    padding: 0.3rem;
+    border-radius: 0.5rem;
+
+    cursor: default;
+
+    img {
+        display: block;
+        width: 2.5rem;
+    }
+}
+#profile-button:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+}
+
 #app {
     display: flex;
     justify-content: center;
@@ -406,7 +425,7 @@ div > .nav-link {
 }
 
 #list, #card {
-    height: calc(100vh - 3rem - 3rem); /* Screen height - navbar height - padding */
+    height: calc(100vh - 2rem); /* Screen height - padding */
     border-radius: 0.3rem;
 
     box-shadow: var(--hard-shadow);

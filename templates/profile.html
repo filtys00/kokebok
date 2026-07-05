@@ -1,35 +1,43 @@
 {% extends "base.html" %}
 {% block head %}
     <title>Brukar | Kokebok</title>
-    <script defer>
-        // Select the show profile button on the mobile navbar.
-        document.getElementById('show-profile').classList.add('selected');
-    </script>
     <script>
+        function logout(event) {
+            event.preventDefault();
+
+            fetch('/logout', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = '/';
+                    }
+                });
+        }
+
         async function delete_user(event) {
             event.preventDefault();
 
             if (!window.confirm('Er du sikker på at du vil sletta brukaren din?')) { return; }
 
-            await fetch('/api/user/delete', { method: 'DELETE' })
+            fetch('/api/user/delete', { method: 'DELETE' })
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        window.location.href = '/login';
+                        window.location.href = '/';
                     } else {
                         window.alert(data.message);
                     }
                 });
-            window.location.href = '/';
         }
     </script>
 {% endblock %}
 
 {% block content %}
     <main id="main-card">
+        <a title="Tilbake til oppskriftssida" href="/recipes"><img src="/static/icons/arrow_back.svg"></a>
         <h1>Brukar</h1>
         <div>
-            <a class="button" href="#" onclick="logout(event)">Logg ut</a> <!-- logout() is defined in base.html -->
+            <a class="button" href="#" onclick="logout(event)">Logg ut</a>
             <a class="button" href="/api/user/data">Last ned brukardata</a>
             <a class="button" href="/profile/edit">Rediger brukar</a>
             <a class="button destructive" href="#" onclick="delete_user(event)">Slett brukar</a>
