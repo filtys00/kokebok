@@ -2,6 +2,7 @@
     --primary-color: #B94ABC;
     --primary-color-dark: #610065;
     --destructive-color: rgb(234, 35, 35);
+    --hint-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.02);
     --soft-shadow: 0 0 1rem 0.5rem rgba(0, 0, 0, 0.05);
     --hard-shadow: 0.1rem 0.1rem 0.2rem 0.2rem rgba(0, 0, 0, 0.1);
 }
@@ -232,7 +233,7 @@ label:has(input[type="file"]:focus-visible) {
     }
 }
 /* #list width + gap + #card width + #list and #card padding + #profile-button width + #profile-button padding + extra space */
-@media only screen and (max-width: calc(24ch + 1rem + 65ch + 4rem + 2.5rem + 2rem + 6rem)) {
+@media only screen and (max-width: calc(24ch + 1rem + 65ch + 4rem + 3.1rem + 2rem + 7rem)) {
     :root {
         --bottom-navbar-height: 3.1rem;
     }
@@ -411,11 +412,13 @@ label:has(input[type="file"]:focus-visible) {
 
 #profile-button {
     position: fixed;
-    top: 0.7rem;
-    right: 0.7rem;
+    top: 1rem;
+    right: 1rem;
+    background-color: white;
 
     padding: 0.3rem;
-    border-radius: 0.5rem;
+    border-radius: 50%;
+    box-shadow: var(--hint-shadow);
 
     cursor: default;
 
