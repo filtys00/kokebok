@@ -8,6 +8,9 @@
     {% block head %}{% endblock %}
 </head>
 <body>
+    <!-- Wrap 'noscript' to make it work with uBlock Origin -->
+    <noscript><p id=noscript>Denne sida treng JavaScript for å fungera.</p></noscript>
+
     {% block content %}{% endblock %}
 
     {% if user_id != None %}

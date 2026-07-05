@@ -61,6 +61,18 @@ label:has(input[type="file"]:focus-visible) {
     align-items: center;
 }
 
+#noscript {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    padding: 0.5rem;
+    text-align: center;
+    color: white;
+    background-color: red;
+}
+
 /* # Home page */
 
 #home {
