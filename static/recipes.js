@@ -733,7 +733,7 @@ Vue.createApp({
             if (!recipe_id) { return null; }
             recipe_id = Number(recipe_id);
             const recipe = this.recipes.find(recipe => recipe.id === recipe_id);
-            return recipe.id;
+            return recipe?.id;
         }
 
         const params = new URLSearchParams(window.location.search);
