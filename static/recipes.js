@@ -160,7 +160,7 @@ Vue.createApp({
         // Update values
         
         /** Update the window title based on `recipe`.
-         * @param {Recipe} recipe */
+         * @param {Recipe?} recipe */
         update_title(recipe) {
             if (recipe) {
                 document.title = `${recipe.name} | ${TAB_TITLE_NAME}`;
@@ -717,6 +717,10 @@ Vue.createApp({
             } else {
                 localStorage.removeItem('recipe_id');
             }
+        },
+        pending_recipe: {
+            handler(value) { this.update_title(value ?? this.recipe); },
+            deep: true,
         },
         sort_by(value)      { localStorage.setItem('sort_by',      value); },
         sort_order(value)   { localStorage.setItem('sort_order',   value); },
