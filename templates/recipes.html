@@ -63,8 +63,15 @@
         <hr>
         <button :class="{ selected: sort_order === 'desc' }" @click="sort_order = 'desc'">Først til sist</button>
         <button :class="{ selected: sort_order === 'asc' }"  @click="sort_order = 'asc'" >Sist til først</button>
-        <hr>
+        <h3>Etikettar</h3>
         <label><input type="checkbox" v-model="group_by_tag">Grupper etter etikett</label>
+        <label>
+            <select @change="e => selected_tag = e.target.selectedIndex === 0 ? null : e.target.value"
+                    :title="selected_tag ? `Kun ${selected_tag}` : 'Vis alle etikettar'">
+                <option>Vis alle etikettar</option>
+                <option v-for="tag in tags" :selected="tag === selected_tag" :value="tag">Kun {{tag}}</option>
+            </select>
+        </label>
     </div>
     <div id="selected-tag" v-if="selected_tag">
         <p>
@@ -294,7 +301,7 @@
             <div class="info">
                 <ul id="tags">
                     <li v-for="tag in recipe.tags.toSorted((a, b) => a.localeCompare(b, 'nn'))">
-                        <button @click="select_tag(tag)">{{tag}}</button>
+                        <button @click="selected_tag = tag">{{tag}}</button>
                     </li>
                 </ul>
                 <p>Laga den {{format_time(recipe.time_created)}}</p>

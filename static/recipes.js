@@ -551,13 +551,6 @@ Vue.createApp({
             });
         },
 
-        /** Filter recipes list by `tag`.
-         * @param {string} tag */
-        select_tag(tag) {
-            this.selected_tag = tag;
-            show_recipes();
-        },
-
         /** Share recipe. */
         async recipe_share() {
             const title = `Oppskrift på ${this.recipe.name[0].toLowerCase()}${this.recipe.name.slice(1)}`;

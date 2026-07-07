@@ -37,7 +37,7 @@ button {
 button > img {
     display: block;
 }
-button[type="button"], input[type="submit"] { /* Override browser style */
+button[type="button"], input[type="submit"], select { /* Override browser style */
     font: inherit;
 }
 input:not([type]) {
@@ -499,9 +499,21 @@ label:has(input[type="file"]:focus-visible) {
     box-shadow: var(--soft-shadow);
     background-color: white;
 
-    button, label, h3 {
+    button, label:has(input), select, h3 {
         font-size: 1.1rem;
         padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+    }
+    button, select {
+        padding-left: calc(0.4rem + 0.8rlh + 0.3rem); /* Padding + checkbox width + checkbox gap */
+    }
+    label:has(select) {
+        padding-right: 0.6rem;
+        select { padding-right: 0; }
+    }
+    label {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
     }
     hr, h3 {
         box-sizing: border-box;
@@ -511,22 +523,21 @@ label:has(input[type="file"]:focus-visible) {
         border-bottom: 1.5px solid color-mix(in srgb, var(--primary-color) 50%, white);
     }
     button {
-        padding-left: calc(0.4rem + 0.8rlh + 0.3rem); /* Padding + checkbox width + checkbox gap */
         width: 100%;
         box-sizing: border-box;
         text-align: start;
-    }
-    label {
-        display: flex;
-        align-items: center;
-        gap: 0.3rem;
     }
     input[type="checkbox"] {
         margin: 0;
         width: 0.8rlh;
         height: 0.8rlh;
     }
-    label:hover, button:hover, button.selected {
+    select {
+        width: 19ch; /* About as wide as the widest button (excluding this button) */
+        border: none;
+        background-color: transparent;
+    }
+    label:hover, label:has(:open), button:hover, button.selected {
         background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
 }
