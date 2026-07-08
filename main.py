@@ -54,7 +54,7 @@ def route_login():
         else:
             session['user_id'] = user_id
             session['username'] = username
-            return jsonify(success=True, redirect=url_for('route_recipes')), 200
+            return jsonify(success=True), 200
 
 @app.route('/logout', methods=['POST'])
 def route_logout():
@@ -81,7 +81,7 @@ def route_register():
 @app.route('/profile/edit', methods=['GET', 'POST'])
 def route_edituser():
     if not 'user_id' in session:
-        return redirect(url_for('route_login'))
+        return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
     if request.method == 'GET':
         return render_template_with_username('editprofile.html')
@@ -98,18 +98,20 @@ def route_edituser():
     update_user(g.conn, user_id, username, new_password)
     session['username'] = username
 
-    return jsonify(success=True, redirect=url_for('route_profile')), 200
+    return jsonify(success=True), 200
 
 @app.route('/profile', methods=['GET'])
 def route_profile():
     if not 'user_id' in session:
-        return redirect(url_for('route_login'))
+        return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
+
     return render_template_with_username('profile.html')
 
 @app.route('/recipes', methods=['GET'])
 def route_recipes():
     if not 'user_id' in session:
-        return redirect(url_for('route_login'))
+        return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
+
     return render_template_with_username('recipes.html')
 
 @app.route('/api/image/<string:file_name>', methods=['GET'])

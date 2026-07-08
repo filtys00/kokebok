@@ -15,7 +15,7 @@
             .then(response => response.json())
             .then(data => {
                 if (data.success) {
-                    window.location.href = data.redirect;
+                    window.location.href = "{{ request.args.get('redirected_from') or '/recipes' }}";
                 } else {
                     form.password.setCustomValidity(data.message);
                     form.password.reportValidity();
