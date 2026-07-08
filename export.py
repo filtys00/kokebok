@@ -1,10 +1,84 @@
 from sqlite3 import Connection
-from db import user_images_path, get_recipe, get_tags, get_recipe_summaries, get_username
+from db import user_images_path, Recipe, get_recipe, get_tags, get_recipe_summaries, get_username
 from typing import Any
 import os
 import json as json_lib
 import zipfile
 import io
+from datetime import datetime
+
+def _format_timestamp(timestamp: int) -> str:
+    """Returns `timestamp` as human-readable string."""
+
+    time = datetime.fromtimestamp(timestamp)
+    months = {
+         1: 'januar',   2: 'febuar',    3: 'mars',
+         4: 'april',    5: 'mai',       6: 'juni',
+         7: 'juli',     8: 'august',    9: 'september',
+        10: 'oktober', 11: 'november', 12: 'desember',
+    }
+    return f'{time.day}. {months[time.month]} {time.year}'
+
+# Copied with adaptions from 'recipe_share()' in 'recipes.js'
+def _format_recipe(recipe: Recipe) -> str:
+    """Returns `recipe` as human-readable plain text."""
+
+    text = recipe.name
+    text += '\n' + '-' * min(len(recipe.name), 16) + '\n'
+    text += '\nLaga den ' + _format_timestamp(recipe.time_created) + '\n'
+    if recipe.time_created != recipe.time_changed:
+        text += 'Sist endra den ' + _format_timestamp(recipe.time_changed) + '\n'
+    if (recipe.note):
+        text += '\nNotat:\n' + recipe.note + '\n'
+    text += '\nIngrediensar:\n'
+    for group_name, ingredients in recipe.ingredient_groups:
+        if group_name:
+            text += '\n' + group_name + ':\n'
+        text += ingredients + '\n'
+    text += '\nFramgangsmåte:'
+    i = 1
+    for step in recipe.steps:
+        if i != 1 or step.title:
+            text += '\n'
+        if step.title:
+            text += '\n' + step.title + ':\n'
+        text += '\n' + str(i) + '.\n' + step.text
+        if step.tip:
+            text += '\n\nRåd:\n' + step.tip
+        i += 1
+    return text + '\n'
+
+def export_recipes(conn: Connection, user_id: int) -> io.BytesIO:
+    recipe_summaries = get_recipe_summaries(conn, user_id)
+    recipes = map(lambda summary: get_recipe(conn, summary.id, user_id), recipe_summaries)
+    recipes = filter(None, recipes)
+    recipes = list(recipes)
+
+    zip_bytes = io.BytesIO()
+
+    with zipfile.ZipFile(zip_bytes, 'w', zipfile.ZIP_DEFLATED) as zip:
+        for recipe in recipes:
+            if list(map(lambda r: r.name, recipes)).count(recipe.name) > 1:
+                name = f'{recipe.name} [{recipe.id}]'
+            else:
+                name = f'{recipe.name}'
+
+            zip.writestr(f'{name}.txt', _format_recipe(recipe))
+
+            for i, image_file_name in enumerate(recipe.image_file_names):
+                path = f'{user_images_path}/u{user_id}_{image_file_name}'
+                _, ext = os.path.splitext(image_file_name)
+                zip.write(path, f'bilde/{name} ({i + 1}){ext}')
+
+            for i, step in enumerate(recipe.steps):
+                if step.image_file_name is None: continue
+                path = f'{user_images_path}/u{user_id}_{step.image_file_name}'
+                _, ext = os.path.splitext(step.image_file_name)
+                zip.write(path, f'bilde/{name} (steg {i + 1}){ext}')
+
+    zip_bytes.seek(0)
+
+    return zip_bytes
 
 def export_user_data(conn: Connection, user_id: int):
     recipe_summaries = get_recipe_summaries(conn, user_id)

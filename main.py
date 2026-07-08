@@ -13,7 +13,7 @@ from flask import (
 )
 
 from db import *
-from export import export_user_data
+from export import export_recipes, export_user_data
 
 app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
@@ -223,13 +223,35 @@ def api_user_delete():
 
     return jsonify(success=True), 200
 
-@app.route('/api/user/data', methods=['GET'])
-def api_user_data():
+@app.route('/api/user/download/all', methods=['GET'])
+def api_user_download_all():
     if not 'user_id' in session:
-        return jsonify(success=False, message="Not logged in"), 401
+        return 'Not logged in', 401
     user_id = session['user_id']
-    file = export_user_data(g.conn, user_id)
-    return send_file(file, as_attachment=True, download_name=f"{session['username']}.zip", mimetype='application/zip')
+
+    zip_file = export_user_data(g.conn, user_id)
+
+    return send_file(
+        zip_file,
+        as_attachment=True,
+        download_name=f'{session['username']}.zip',
+        mimetype='application/zip',
+    )
+
+@app.route('/api/user/download/recipes', methods=['GET'])
+def api_user_download_recipes():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+
+    zip_file = export_recipes(g.conn, user_id)
+
+    return send_file(
+        zip_file,
+        as_attachment=True,
+        download_name=f'{session['username']}.zip',
+        mimetype='application/zip',
+    )
 
 @app.route('/api/reverseproxy/<path:url>', methods=['GET'])
 def api_reverse_proxy(url: str):
