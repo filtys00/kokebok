@@ -19,15 +19,6 @@ app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
 app.secret_key = os.getenv('SECRET_KEY')
 
-# Injects the userID into the templates (to remove login button when logged in (opposite of logout))
-def render_template_with_username(template_name: str, **kwargs: Any):
-    if 'user_id' in session:
-        kwargs['user_id'] = session.get('user_id')
-        kwargs['username'] = session.get('username')
-    else:
-        kwargs['user_id'] = None
-    return render_template(template_name, **kwargs)
-
 @app.before_request
 def before_request():
     if not hasattr(g, 'conn'):
@@ -35,12 +26,12 @@ def before_request():
 
 @app.route('/', methods=['GET'])
 def route_index():
-    return render_template_with_username('index.html')
+    return render_template('index.html')
 
 @app.route('/login', methods=['GET', 'POST'])
 def route_login():
     if request.method == 'GET':
-        return render_template_with_username('login.html')
+        return render_template('login.html')
     else:
         data = request.get_json()
         username = data.get('username')
@@ -64,7 +55,7 @@ def route_logout():
 @app.route('/register', methods=['GET', 'POST'])
 def route_register():
     if request.method == 'GET':
-        return render_template_with_username('register.html')
+        return render_template('register.html')
     else:
         data = request.get_json()
         username = data.get('username')
@@ -84,7 +75,7 @@ def route_edituser():
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
     if request.method == 'GET':
-        return render_template_with_username('editprofile.html')
+        return render_template('editprofile.html', username=session.get('username'))
 
     data = request.get_json()
     username = data.get('username')
@@ -105,14 +96,14 @@ def route_profile():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template_with_username('profile.html')
+    return render_template('profile.html')
 
 @app.route('/recipes', methods=['GET'])
 def route_recipes():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template_with_username('recipes.html')
+    return render_template('recipes.html')
 
 @app.route('/api/image/<string:file_name>', methods=['GET'])
 def api_image(file_name: str):
