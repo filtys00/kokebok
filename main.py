@@ -21,6 +21,7 @@ app.secret_key = os.getenv('SECRET_KEY')
 
 @app.before_request
 def before_request():
+    session.permanent = True
     if not hasattr(g, 'conn'):
         g.conn = create_db_connection()
 
