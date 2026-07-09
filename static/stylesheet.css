@@ -387,7 +387,7 @@ label:has(input[type="file"]:focus-visible) {
         background-color: white;
         background-image: unset;
     }
-    nav, #list {
+    nav, #list, #profile-button {
         display: none !important;
     }
     #app {
