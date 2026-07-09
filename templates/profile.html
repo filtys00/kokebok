@@ -5,13 +5,13 @@
         function logout(event) {
             event.preventDefault();
 
-            fetch('/logout', { method: 'POST' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        window.location.href = '/';
-                    }
-                });
+            fetch('/api/user/session', { method: 'DELETE' }).then(async response => {
+                if (response.status >= 400) {
+                    window.alert(await response.text());
+                } else {
+                    window.location.href = '/';
+                }
+            });
         }
 
         async function delete_user(event) {
@@ -19,15 +19,13 @@
 
             if (!window.confirm('Er du sikker på at du vil sletta brukaren din?')) { return; }
 
-            fetch('/api/user/delete', { method: 'DELETE' })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        window.location.href = '/';
-                    } else {
-                        window.alert(data.message);
-                    }
-                });
+            fetch('/api/user', { method: 'DELETE' }).then(async response => {
+                if (response.status >= 400) {
+                    window.alert(await response.text());
+                } else {
+                    window.location.href = '/';
+                }
+            });
         }
     </script>
 {% endblock %}

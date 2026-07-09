@@ -28,68 +28,20 @@ def before_request():
 def route_index():
     return render_template('index.html')
 
-@app.route('/login', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET'])
 def route_login():
-    if request.method == 'GET':
-        return render_template('login.html')
-    else:
-        data = request.get_json()
-        username = data.get('username')
-        password = data.get('password')
+    return render_template('login.html')
 
-        user_id = get_user_id(g.conn, username, password)
-        print(user_id)
-
-        if user_id == None:
-            return jsonify(success=False, message='Feil brukernamn eller passord'), 200
-        else:
-            session['user_id'] = user_id
-            session['username'] = username
-            return jsonify(success=True), 200
-
-@app.route('/logout', methods=['POST'])
-def route_logout():
-    session.pop('user_id', None)
-    return jsonify(success=True)
-
-@app.route('/register', methods=['GET', 'POST'])
+@app.route('/register', methods=['GET'])
 def route_register():
-    if request.method == 'GET':
-        return render_template('register.html')
-    else:
-        data = request.get_json()
-        username = data.get('username')
-        password = data.get('password')
+    return render_template('register.html')
 
-        if len(password) < 10:
-            return jsonify(success=False, message="Passordet må ha minst 10 teikn"), 422
-
-        user_id = add_user(g.conn, username, password)
-        if user_id is None:
-            return jsonify(success=False, message="Ein brukar med det namnet finst allereie"), 422
-        return jsonify(success=True), 200
-
-@app.route('/profile/edit', methods=['GET', 'POST'])
-def route_edituser():
+@app.route('/recipes', methods=['GET'])
+def route_recipes():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    if request.method == 'GET':
-        return render_template('editprofile.html', username=session.get('username'))
-
-    data = request.get_json()
-    username = data.get('username')
-    password = data.get('password')
-    new_password = data.get('newPassword')
-
-    user_id = get_user_id(g.conn, str(session.get('username')), password)
-    if user_id is None:
-        return jsonify(success=False, message='Feil passord'), 401
-
-    update_user(g.conn, user_id, username, new_password)
-    session['username'] = username
-
-    return jsonify(success=True), 200
+    return render_template('recipes.html', username=session['username'])
 
 @app.route('/profile', methods=['GET'])
 def route_profile():
@@ -98,12 +50,125 @@ def route_profile():
 
     return render_template('profile.html')
 
-@app.route('/recipes', methods=['GET'])
-def route_recipes():
+@app.route('/profile/edit', methods=['GET'])
+def route_profile_edit():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template('recipes.html')
+    return render_template('editprofile.html', username=session['username'])
+
+@app.route('/api/user/session', methods=['POST'])
+def api_user_login():
+    username = request.form.get('username', type=str)
+    password = request.form.get('password', type=str)
+    if username is None: return 'Missing username', 400
+    if password is None: return 'Missing password', 400
+
+    user_id = get_user_id(g.conn, username, password)
+
+    if user_id == None:
+        return jsonify(field='password', message='Feil brukarnamn eller passord'), 422
+
+    session['user_id'] = user_id
+    session['username'] = username
+
+    return '', 204
+
+@app.route('/api/user/session', methods=['DELETE'])
+def api_user_logout():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    session.pop('user_id')
+    session.pop('username')
+    return '', 204
+
+@app.route('/api/user/new', methods=['POST'])
+def api_user_new():
+    username = request.form.get('username', type=str)
+    password = request.form.get('password', type=str)
+    if username is None: return 'Missing username', 400
+    if password is None: return 'Missing password', 400
+
+    if len(username) == 0:
+        return jsonify(field='username', message='Brukarnamnet kan ikkje væra tomt'), 422
+    if len(password) < 10:
+        return jsonify(field='password', message='Passordet må ha minst 10 teikn'), 422
+
+    user_id = add_user(g.conn, username, password)
+    if user_id is None:
+        return jsonify(field='username', message='Ein brukar med det namnet finst allereie'), 422
+
+    return '', 204
+
+@app.route('/api/user', methods=['POST'])
+def api_user_update():
+    if 'user_id' not in session:
+        return 'Not logged in', 401
+
+    password = request.form.get('password', type=str)
+    if password is None: return 'Missing password', 400
+
+    username = request.form.get('username', None, type=str)
+    new_password = request.form.get('new_password', None, type=str)
+
+    if username is not None and len(username) == 0:
+        return jsonify(field='username', message='Brukarnamnet kan ikkje væra tomt'), 422
+    if new_password and len(new_password) < 10:
+        return jsonify(field='new_password', message='Passordet må ha minst 10 teikn'), 422
+
+    user_id = get_user_id(g.conn, session['username'], password)
+    if user_id is None:
+        return jsonify(field='password', message='Feil passord'), 422
+
+    has_updated = update_user(g.conn, user_id, username, new_password)
+    if not has_updated:
+        return jsonify(field='username', message='Ein brukar med det namnet finst allereie'), 422
+
+    session['username'] = username
+
+    return '', 204
+
+@app.route('/api/user', methods=['DELETE'])
+def api_user_delete():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+
+    delete_user(g.conn, user_id)
+    session.pop('user_id')
+    session.pop('username')
+
+    return '', 204
+
+@app.route('/api/user/download/all', methods=['GET'])
+def api_user_download_all():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+
+    zip_file = export_user_data(g.conn, user_id)
+
+    return send_file(
+        zip_file,
+        as_attachment=True,
+        download_name=f'{session['username']}.zip',
+        mimetype='application/zip',
+    )
+
+@app.route('/api/user/download/recipes', methods=['GET'])
+def api_user_download_recipes():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+
+    zip_file = export_recipes(g.conn, user_id)
+
+    return send_file(
+        zip_file,
+        as_attachment=True,
+        download_name=f'{session['username']}.zip',
+        mimetype='application/zip',
+    )
 
 @app.route('/api/image/<string:file_name>', methods=['GET'])
 def api_image(file_name: str):
@@ -210,48 +275,6 @@ def api_tags():
     tags = get_tags(g.conn, user_id)
 
     return jsonify(tags)
-
-@app.route('/api/user/delete', methods=['DELETE'])
-def api_user_delete():
-    if not 'user_id' in session:
-        return jsonify(success=False, message="Not logged in"), 401
-    user_id = session['user_id']
-
-    delete_user(g.conn, user_id)
-    session.pop('user_id', None)
-    session.pop('username', None)
-
-    return jsonify(success=True), 200
-
-@app.route('/api/user/download/all', methods=['GET'])
-def api_user_download_all():
-    if not 'user_id' in session:
-        return 'Not logged in', 401
-    user_id = session['user_id']
-
-    zip_file = export_user_data(g.conn, user_id)
-
-    return send_file(
-        zip_file,
-        as_attachment=True,
-        download_name=f'{session['username']}.zip',
-        mimetype='application/zip',
-    )
-
-@app.route('/api/user/download/recipes', methods=['GET'])
-def api_user_download_recipes():
-    if not 'user_id' in session:
-        return 'Not logged in', 401
-    user_id = session['user_id']
-
-    zip_file = export_recipes(g.conn, user_id)
-
-    return send_file(
-        zip_file,
-        as_attachment=True,
-        download_name=f'{session['username']}.zip',
-        mimetype='application/zip',
-    )
 
 @app.route('/api/reverseproxy/<path:url>', methods=['GET'])
 def api_reverse_proxy(url: str):

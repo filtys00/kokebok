@@ -7,44 +7,34 @@
 
             const form = event.target;
 
-            const username = form.username.value;
-            const password = form.password.value;
-            const confirm_password = form.confirm_password.value;
-
-            if (password.length < 10) {
-                form.password.setCustomValidity('Passordet må ha minst 10 teikn');
-                form.password.reportValidity();
-                return;
-            }
-            if (password !== confirm_password) {
+            if (form.password.value !== form.confirm_password.value) {
                 form.confirm_password.setCustomValidity('Passorda må vera like');
                 form.confirm_password.reportValidity();
                 return;
             }
-            
-            fetch('/register', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    window.location.href = '/login';
-                } else {
-                    form.username.setCustomValidity(data.message);
-                    form.username.reportValidity();
-                }
-            })
-            .catch(() => {
-                form.password.setCustomValidity('Noko gjekk galt');
-                form.password.reportValidity();
-                setTimeout(() => { form.password.setCustomValidity(''); }, 0);
-            });
+
+            fetch('/api/user/new', { method: 'POST', body: new FormData(form) })
+                .then(async response => {
+                    if (response.status === 422) {
+                        const { field, message } = await response.json();
+                        form[field].setCustomValidity(message);
+                        form[field].reportValidity();
+                    } else if (response.status >= 400) {
+                        throw new Error(await response.text());
+                    } else {
+                        window.location.href = '/login';
+                    }
+                })
+                .catch(e => {
+                    console.error(`Error on register: ${e.message}`);
+                    window.alert('Noko gjekk galt');
+                });
         }
 
-        function reset_custom_validity(e) {
-            e.target.setCustomValidity('');
+        function reset_custom_validity(event) {
+            event.target.form.username.setCustomValidity('');
+            event.target.form.password.setCustomValidity('');
+            event.target.form.confirm_password.setCustomValidity('');
         }
     </script>
 {% endblock %}

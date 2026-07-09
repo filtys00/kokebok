@@ -7,29 +7,27 @@
 
             const form = event.target;
 
-            fetch('/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username: form.username.value, password: form.password.value })
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    window.location.href = "{{ request.args.get('redirected_from') or '/recipes' }}";
-                } else {
-                    form.password.setCustomValidity(data.message);
-                    form.password.reportValidity();
-                }
-            })
-            .catch(() => {
-                form.password.setCustomValidity('Noko gjekk galt');
-                form.password.reportValidity();
-                setTimeout(() => { form.password.setCustomValidity(''); }, 0);
-            });
+            fetch('/api/user/session', { method: 'POST', body: new FormData(form) })
+                .then(async response => {
+                    if (response.status === 422) {
+                        const { field, message } = await response.json();
+                        form[field].setCustomValidity(message);
+                        form[field].reportValidity();
+                    } else if (response.status >= 400) {
+                        throw new Error(await response.text());
+                    } else {
+                        window.location.href = "{{ request.args.get('redirected_from') or '/recipes' }}";
+                    }
+                })
+                .catch(e => {
+                    console.error(`Error on login: ${e.message}`);
+                    window.alert(`Noko gjekk galt`);
+                });
         }
 
         function reset_custom_validity(event) {
-            event.target.setCustomValidity('');
+            event.target.form.username.setCustomValidity('');
+            event.target.form.password.setCustomValidity('');
         }
     </script>
 {% endblock %}
@@ -40,7 +38,8 @@
         <h1>Logg inn</h1>
         <form onsubmit="on_submit(event)">
             <label for="username">Brukarnamn</label>
-            <input  id="username" type="text" name="username" required>
+            <input  id="username" type="text" name="username" required
+                oninput="reset_custom_validity(event)">
             <label for="password">Passord</label>
             <input  id="password" type="password" name="password" required
                 oninput="reset_custom_validity(event)">
