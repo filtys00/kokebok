@@ -171,22 +171,29 @@ def api_user_download_recipes():
         mimetype='application/zip',
     )
 
-@app.route('/api/image/<string:file_name>', methods=['GET'])
-def api_image(file_name: str):
+@app.route('/api/recipe/new', methods=['POST'])
+def api_recipe_new():
     if not 'user_id' in session:
         return 'Not logged in', 401
     user_id = session['user_id']
-    return send_from_directory(user_images_path, f"u{user_id}_{file_name}", download_name = file_name)
 
-@app.route('/api/recipe/<int:id>', methods=['GET'])
-def api_recipe_get(id: int):
-    if not 'user_id' in session:
-        return 'Not logged in', 401
-    user_id = session['user_id']
-    recipe = get_recipe(g.conn, id, user_id)
+    recipe = request.form.get('recipe', type = str)
     if recipe == None:
-        return 'Recipe not found', 404
-    return jsonify(recipe.to_json_dict())
+        return 'No recipe', 400
+    try:
+        recipe = json.loads(recipe)
+        recipe = NewRecipe.from_any(recipe)
+        recipe = recipe.ensure_image_file_names(user_id, request.files)
+    except json.JSONDecodeError as e:
+        return f'Invalid recipe: {e}', 400
+    except NewRecipe.DeserializeError as e:
+        return f'Invalid recipe: {e}', 400
+    except NewRecipe.MissingImageError as e:
+        return f'Invalid recipe: {e}', 400
+
+    recipe_id = add_recipe(g.conn, user_id, recipe)
+
+    return str(recipe_id), 200
 
 @app.route('/api/recipe/<int:id>', methods=['POST'])
 def api_recipe_update(id: int):
@@ -214,30 +221,6 @@ def api_recipe_update(id: int):
 
     return '', 204
 
-@app.route('/api/recipe/new', methods=['POST'])
-def api_recipe_new():
-    if not 'user_id' in session:
-        return 'Not logged in', 401
-    user_id = session['user_id']
-
-    recipe = request.form.get('recipe', type = str)
-    if recipe == None:
-        return 'No recipe', 400
-    try:
-        recipe = json.loads(recipe)
-        recipe = NewRecipe.from_any(recipe)
-        recipe = recipe.ensure_image_file_names(user_id, request.files)
-    except json.JSONDecodeError as e:
-        return f'Invalid recipe: {e}', 400
-    except NewRecipe.DeserializeError as e:
-        return f'Invalid recipe: {e}', 400
-    except NewRecipe.MissingImageError as e:
-        return f'Invalid recipe: {e}', 400
-
-    recipe_id = add_recipe(g.conn, user_id, recipe)
-
-    return str(recipe_id), 200
-
 @app.route('/api/recipe/<int:id>', methods=['DELETE'])
 def api_recipe_delete(id: int):
     if not 'user_id' in session:
@@ -247,6 +230,16 @@ def api_recipe_delete(id: int):
         return 'Recipe not found', 404
     delete_recipe(g.conn, id, user_id)
     return '', 204
+
+@app.route('/api/recipe/<int:id>', methods=['GET'])
+def api_recipe_get(id: int):
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+    recipe = get_recipe(g.conn, id, user_id)
+    if recipe == None:
+        return 'Recipe not found', 404
+    return jsonify(recipe.to_json_dict())
 
 @app.route('/api/recipes', methods=['GET'])
 def api_recipes():
@@ -276,6 +269,13 @@ def api_tags():
     tags = get_tags(g.conn, user_id)
 
     return jsonify(tags)
+
+@app.route('/api/image/<string:file_name>', methods=['GET'])
+def api_image(file_name: str):
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+    return send_from_directory(user_images_path, f"u{user_id}_{file_name}", download_name = file_name)
 
 @app.route('/api/reverseproxy/<path:url>', methods=['GET'])
 def api_reverse_proxy(url: str):
