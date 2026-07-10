@@ -100,7 +100,7 @@ Vue.createApp({
             group_by_tag: localStorage.getItem('group_by_tag') === 'true',
             /** Only show recipes in the recipe list that is tagged with a certain tag.
              * @type {string?} */
-            selected_tag: null,
+            selected_tag: localStorage.getItem('selected_tag'),
 
             /** List of error messages.
              * @type {{ message: string, error?: Error }[]} */
@@ -725,6 +725,13 @@ Vue.createApp({
         sort_by(value)      { localStorage.setItem('sort_by',      value); },
         sort_order(value)   { localStorage.setItem('sort_order',   value); },
         group_by_tag(value) { localStorage.setItem('group_by_tag', value); },
+        selected_tag(value) {
+            if (value) {
+                localStorage.setItem('selected_tag', value);
+            } else {
+                localStorage.removeItem('selected_tag');
+            }
+        },
     },
     async created() {
         await this.update_recipes();
