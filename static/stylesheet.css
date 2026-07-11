@@ -37,7 +37,7 @@ button {
 button > img {
     display: block;
 }
-button[type="button"], input[type="submit"], select { /* Override browser style */
+button[type="button"], input, select { /* Override browser style */
     font: inherit;
 }
 input:not([type]) {
