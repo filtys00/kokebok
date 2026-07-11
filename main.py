@@ -171,6 +171,21 @@ def api_user_download_recipes():
         mimetype='application/zip',
     )
 
+@app.route('/api/users', methods=['GET'])
+def api_users():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id: int = session['user_id']
+
+    users = get_users(g.conn)
+    users = filter(lambda user: user.id != user_id, users)
+    def map_user(user: User) -> dict[str, Any]:
+        return { 'name': user.username, 'id': user.id }
+    users = map(map_user, users)
+    users = list(users)
+
+    return jsonify(users)
+
 @app.route('/api/recipe/new', methods=['POST'])
 def api_recipe_new():
     if not 'user_id' in session:
@@ -235,17 +250,18 @@ def api_recipe_delete(id: int):
 def api_recipe_get(id: int):
     if not 'user_id' in session:
         return 'Not logged in', 401
-    user_id = session['user_id']
-    recipe = get_recipe(g.conn, id, user_id)
+
+    recipe = get_recipe(g.conn, id)
     if recipe == None:
         return 'Recipe not found', 404
+
     return jsonify(recipe.to_json_dict())
 
 @app.route('/api/recipes', methods=['GET'])
 def api_recipes():
     if not 'user_id' in session:
         return 'Not logged in', 401
-    user_id = session['user_id']
+    user_id = request.args.get('user_id', default=session['user_id'], type=int)
 
     def recipe_summary_to_dict(recipe: RecipeSummary) -> dict[str, Any]:
         return {
@@ -264,7 +280,7 @@ def api_recipes():
 def api_tags():
     if not 'user_id' in session:
         return 'Not logged in', 401
-    user_id = session['user_id']
+    user_id = request.args.get('user_id', default=session['user_id'], type=int)
 
     tags = get_tags(g.conn, user_id)
 
@@ -274,7 +290,8 @@ def api_tags():
 def api_image(file_name: str):
     if not 'user_id' in session:
         return 'Not logged in', 401
-    user_id = session['user_id']
+    user_id = request.args.get('user_id', default=session['user_id'], type=int)
+
     return send_from_directory(user_images_path, f"u{user_id}_{file_name}", download_name = file_name)
 
 @app.route('/api/reverseproxy/<path:url>', methods=['GET'])

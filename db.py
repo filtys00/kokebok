@@ -260,12 +260,12 @@ def has_recipe(conn: Connection, recipe_id: int, user_id: int) -> bool:
     row = conn.execute('SELECT 1 FROM Recipes WHERE id = ? AND user_id = ?;', (recipe_id, user_id)).fetchone()
     return False if row == None else True
 
-def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
-    """Returns the recipe with id `recipe_id`, if it exists and is owned by `user_id`."""
+def get_recipe(conn: Connection, recipe_id: int) -> Recipe|None:
+    """Returns the recipe with id `recipe_id`, if it exists."""
 
     recipe_row = conn.execute(
-        'SELECT name, note, time_created, time_changed FROM Recipes WHERE id = ? AND user_id = ?;',
-        (recipe_id, user_id)
+        'SELECT user_id, name, note, time_created, time_changed FROM Recipes WHERE id = ?;',
+        (recipe_id,)
     ).fetchone()
     if recipe_row == None:
         return None
@@ -289,15 +289,15 @@ def get_recipe(conn: Connection, recipe_id: int, user_id: int) -> Recipe|None:
 
     return Recipe(
         id = recipe_id,
-        user_id = user_id,
-        name = recipe_row[0],
-        note = recipe_row[1],
+        user_id = recipe_row[0],
+        name = recipe_row[1],
+        note = recipe_row[2],
         tags = set(map(lambda row: row[0], tag_rows)),
         image_file_names = list(map(lambda row: row[0], image_file_name_rows)),
         ingredient_groups = list(map(lambda row: IngredientGroup(row[0], row[1]), ingredient_group_rows)),
         steps = list(map(lambda row: Step(row[0], row[1], row[2], row[3]), step_rows)),
-        time_created = recipe_row[2],
-        time_changed = recipe_row[3],
+        time_created = recipe_row[3],
+        time_changed = recipe_row[4],
     )
 
 def get_tags(conn: Connection, user_id: int) -> list[str]:
@@ -432,6 +432,17 @@ def get_username(conn: Connection, user_id: int) -> str:
 
     row = conn.execute('SELECT username FROM Users WHERE id = ?;', (user_id,)).fetchone()
     return row[0]
+
+class User(NamedTuple):
+    id: int
+    username: str
+def get_users(conn: Connection) -> list[User]:
+    """Returns a list of all users."""
+
+    rows = conn.execute('SELECT id, username FROM Users;').fetchall()
+    users = map(lambda row: User(id = row[0], username = row[1]), rows)
+
+    return list(users)
 
 # Image file functions
 

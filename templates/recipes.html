@@ -72,14 +72,30 @@
                 <option v-for="tag in tags" :selected="tag === selected_tag" :value="tag">Kun {{tag}}</option>
             </select>
         </label>
+        <h3>Kokebok</h3>
+        <label>
+            <select @change="e => select_cookbook(e.target.selectedIndex === 0 ? null : Number(e.target.value))"
+                    :title="selected_cookbook ? `${selected_cookbook.name}${selected_cookbook.name.endsWith('s') ? '’' : 's'} kokebok` : 'Mi kokebok'">
+                <option>Mi kokebok</option>
+                <option v-for="user in users" :selected="user.id === selected_cookbook?.id" :value="user.id">{{user.name}}{{user.name.endsWith('s') ? '’' : 's'}} kokebok</option>
+            </select>
+        </label>
     </div>
-    <div id="selected-tag" v-if="selected_tag">
+    <div class="list-filter" v-if="selected_cookbook">
+        <p>
+            <span>Oppskrifter i kokeboka til</span>
+            <br>
+            <span :title="selected_cookbook.name">{{selected_cookbook.name}}</span>
+        </p>
+        <button title="Vis mi kokebok" @click="select_cookbook(null)"><img src="/static/icons/close.svg"></button>
+    </div>
+    <div class="list-filter" v-if="selected_tag">
         <p>
             <span>Kun med etikett</span>
             <br>
             <span :title="selected_tag">{{selected_tag}}</span>
         </p>
-        <button title="Fjern filter" @click="selected_tag = null"><img src="/static/icons/close.svg"></button>
+        <button title="Vis alle etikettar" @click="selected_tag = null"><img src="/static/icons/close.svg"></button>
     </div>
 
     <ol :class="{ center: !recipes.length }">
@@ -314,10 +330,10 @@
                 <button @click="recipe_print" title="Skriv ut oppskrift">
                     <img src="/static/icons/print.svg">
                 </button>
-                <button @click="recipe_delete" title="Slett oppskrift">
+                <button v-if="!selected_cookbook" @click="recipe_delete" title="Slett oppskrift">
                     <img src="/static/icons/delete.svg">
                 </button>
-                <button @click="recipe_edit_open" title="Rediger oppskrift">
+                <button v-if="!selected_cookbook" @click="recipe_edit_open" title="Rediger oppskrift">
                     <img src="/static/icons/edit.svg">
                 </button>
             </div>
@@ -327,7 +343,7 @@
 
         <ol id="images" v-if="recipe.image_file_names.length > 0">
             <li v-for="image_file_name in recipe.image_file_names">
-                <img :src="`/api/image/${image_file_name}`">
+                <img :src="`/api/image/${image_file_name}?user_id=${recipe.user_id}`">
             </li>
         </ol>
 
@@ -344,7 +360,7 @@
             <li v-for="step in recipe.steps">
                 <h4 v-if="step.title" class="title">{{step.title}}</h4>
                 <p>{{step.text}}</p>
-                <img v-if="step.image_file_name" :src="`/api/image/${step.image_file_name}`">
+                <img v-if="step.image_file_name" :src="`/api/image/${step.image_file_name}?user_id=${recipe.user_id}`">
                 <div v-if="step.tip" class="tip">
                     <h5>Råd</h5>
                     <p>{{step.tip}}</p>

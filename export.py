@@ -50,7 +50,7 @@ def _format_recipe(recipe: Recipe) -> str:
 
 def export_recipes(conn: Connection, user_id: int) -> io.BytesIO:
     recipe_summaries = get_recipe_summaries(conn, user_id)
-    recipes = map(lambda summary: get_recipe(conn, summary.id, user_id), recipe_summaries)
+    recipes = map(lambda summary: get_recipe(conn, summary.id), recipe_summaries)
     recipes = filter(None, recipes)
     recipes = list(recipes)
 
@@ -84,7 +84,7 @@ def export_user_data(conn: Connection, user_id: int):
     recipe_summaries = get_recipe_summaries(conn, user_id)
     recipes: list[dict[str, Any]] = []
     for recipe_summary in recipe_summaries:
-        recipe = get_recipe(conn, recipe_summary.id, user_id)
+        recipe = get_recipe(conn, recipe_summary.id)
         if recipe != None:
             recipes.append(recipe.to_json_dict())
     for recipe in recipes:

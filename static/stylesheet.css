@@ -597,7 +597,7 @@ label:has(input[type="file"]:focus-visible) {
         background-color: color-mix(in srgb, var(--primary-color) 30%, white);
     }
 }
-#list #selected-tag {
+#list .list-filter {
     margin: 0 0.2rem 0.2rem 0.2rem;
     padding-left: 0.2rem;
     border-radius: 0.3rem;

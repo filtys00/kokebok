@@ -78,6 +78,9 @@ Vue.createApp({
             /** List of all tags used by logged in user.
              * @type {string[]} */
             tags: [],
+            /** List of all users.
+             * @type {{ name: string, id: number }[]} */
+            users: [],
             /** Selected recipe.
              * @type {Recipe} */
             recipe: null,
@@ -101,6 +104,9 @@ Vue.createApp({
             /** Only show recipes in the recipe list that is tagged with a certain tag.
              * @type {string?} */
             selected_tag: localStorage.getItem('selected_tag'),
+            /** Show recipes from this user instead of the logged in user.
+             * @type {{ name: string, id: number }?} */
+            selected_cookbook: null,
 
             /** List of error messages.
              * @type {{ message: string, error?: Error }[]} */
@@ -169,12 +175,15 @@ Vue.createApp({
             }
         },
 
-        /** Update the list of recipes owned by the logged in user. */
+        /** Update the list of recipes owned by the selected user. */
         async update_recipes() {
             try {
-                const recipes_response = await fetch('/api/recipes', { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
+                const url = this.selected_cookbook
+                    ? `/api/recipes?user_id=${this.selected_cookbook.id}`
+                    : '/api/recipes';
+                const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
                 /** @type {{ id: number, name: string }[]} */
-                const recipes = await recipes_response.json();
+                const recipes = await response.json();
                 recipes.sort(({ name: a }, { name: b }) => a.localeCompare(b, 'nn'));
                 this.recipes = recipes;
             } catch (e) {
@@ -183,10 +192,13 @@ Vue.createApp({
             }
         },
 
-        /** Update the list of tags used by the logged in user. */
+        /** Update the list of tags used by the selected in user. */
         async update_tags() {
             try {
-                const response = await fetch('/api/tags', { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
+                const url = this.selected_cookbook
+                    ? `/api/tags?user_id=${this.selected_cookbook.id}`
+                    : '/api/tags';
+                const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
                 /** @type {string[]} */
                 const tags = await response.json();
                 this.tags = tags;
@@ -196,14 +208,26 @@ Vue.createApp({
             }
         },
 
-        /** Update the selected recipe to the one with `recipe_id`.
-         * @param {number} recipe_id */
-        async update_recipe(recipe_id) {
+        /** Update the list of users. */
+        async update_users() {
             try {
-                const recipe_response = await fetch('/api/recipe/' + recipe_id, {
-                    signal: AbortSignal.timeout(FETCH_TIMEOUT),
-                });
-                const recipe = await recipe_response.json();
+                const response = await fetch('/api/users', { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
+                /** @type {{ name: string, id: number }[]} */
+                const users = await response.json();
+                this.users = users;
+            } catch (e) {
+                this.errors.push({ message: 'Klarte ikkje henta liste over brukarar', error: e });
+                throw new Error(`Could not get list of users`, { cause: e });
+            }
+        },
+
+        /** Update the selected recipe to the one with `recipe_id`.
+         * @param {number?} recipe_id */
+        async update_recipe(recipe_id) {
+            if (recipe_id === null) { this.recipe = null; return; }
+            try {
+                const response = await fetch(`/api/recipe/${recipe_id}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
+                const recipe = await response.json();
                 this.recipe = recipe;
             } catch (e) {
                 this.errors.push({ message: 'Klarte ikkje henta oppskrift', error: e });
@@ -480,6 +504,20 @@ Vue.createApp({
             });
         },
 
+        /** Show the recipes of another user.
+         * @param {number?} user_id */
+        async select_cookbook(user_id) {
+            if ((this.selected_cookbook?.id ?? null) === user_id) { return; }
+            
+            this.selected_cookbook = user_id === null ? null : this.users.find(user => user.id === user_id);
+            this.selected_tag = null;
+            await this.while_loading(async () => {
+                await this.update_tags();
+                await this.update_recipes();
+                await this.update_recipe(this.filtered_recipes().find(r => 'id' in r)?.id ?? null);
+            });
+        },
+
         /** Start editing a new recipe. */
         async recipe_new() {
             await this.ensure_dialogs_are_closed(async () => {
@@ -553,7 +591,8 @@ Vue.createApp({
 
         /** Share recipe. */
         async recipe_share() {
-            const title = `Oppskrift på ${this.recipe.name[0].toLowerCase()}${this.recipe.name.slice(1)}`;
+            let title = `Oppskrift på ${this.recipe.name[0].toLowerCase()}${this.recipe.name.slice(1)}`;
+            if (this.selected_cookbook) { title += ` av ${this.selected_cookbook.name}`; }
 
             let text = title + '\n' + '-'.repeat(Math.min(title.length, 16)) + '\n';
             text += '\nLaga den ' + this.format_time(this.recipe.time_created) + '\n'
@@ -638,6 +677,7 @@ Vue.createApp({
             await this.while_loading(async () => {
                 const recipe_id = await this.upload_pending_recipe();
                 this.remove_pending_recipe();
+                await this.select_cookbook(null);
                 await this.update_recipes();
                 await this.update_recipe(recipe_id);
                 await this.update_tags();
@@ -732,26 +772,33 @@ Vue.createApp({
                 localStorage.removeItem('selected_tag');
             }
         },
+        selected_cookbook(value) {
+            if (value) {
+                localStorage.setItem('selected_cookbook', value.id);
+            } else {
+                localStorage.removeItem('selected_cookbook');
+            }
+        },
     },
     async created() {
+        await this.update_users();
+
+        const params = new URLSearchParams(window.location.search);
+        const recipe_id_param = params.get('recipe');
+        if (recipe_id_param) {
+            await this.while_loading(async () => {
+                await this.update_recipe(Number(recipe_id_param));
+            });
+        }
+
+        const user_id = this.recipe ? this.recipe.user_id : Number(localStorage.getItem('selected_cookbook'));
+        this.selected_cookbook = this.users.find(user => user.id === user_id) ?? null;
+
         await this.update_recipes();
         await this.update_tags();
 
-        /** Returns `recipe_id` as a number if the recipe exists.
-         * @param {string?} recipe_id
-         * @returns {number?} */
-        const if_recipe_exists = (recipe_id) => {
-            if (!recipe_id) { return null; }
-            recipe_id = Number(recipe_id);
-            const recipe = this.recipes.find(recipe => recipe.id === recipe_id);
-            return recipe?.id;
-        }
-
-        const params = new URLSearchParams(window.location.search);
-        const recipe_id = if_recipe_exists(params.get('recipe'))
-                       ?? if_recipe_exists(localStorage.getItem('recipe_id'))
-                       ?? this.recipes.at(0)?.id ?? null;
-        if (recipe_id !== null) {
+        const recipe_id = localStorage.getItem('recipe_id') ?? this.filtered_recipes().find(r => 'id' in r)?.id ?? null;
+        if (this.recipe === null && recipe_id !== null) {
             await this.while_loading(async () => {
                 await this.update_recipe(recipe_id);
             });
