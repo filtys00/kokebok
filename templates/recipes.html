@@ -330,6 +330,9 @@
                 <button @click="recipe_print" title="Skriv ut oppskrift">
                     <img src="/static/icons/print.svg">
                 </button>
+                <button v-if="selected_cookbook" @click="recipe_duplicate" title="Lag din eigen kopi av oppskrifta">
+                    <img src="/static/icons/content_copy.svg">
+                </button>
                 <button v-if="!selected_cookbook" @click="recipe_delete" title="Slett oppskrift">
                     <img src="/static/icons/delete.svg">
                 </button>

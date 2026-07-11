@@ -660,6 +660,38 @@ Vue.createApp({
             });
         },
 
+        /** Create a personal copy of the selected recipe. */
+        async recipe_duplicate() {
+            this.pending_recipe = {
+                name: this.recipe.name,
+                note: this.recipe.note,
+                tags: [...this.recipe.tags],
+                image_file_names: [],
+                images: await Promise.all(this.recipe.image_file_names.map(async image_file_name => {
+                    const response = await fetch(`/api/image/${image_file_name}?user_id=${this.recipe.user_id}`);
+                    const image_file = new File([await response.blob()], image_file_name);
+                    const image = {};
+                    this.set_image_file(image, image_file);
+                    return image;
+                })),
+                ingredient_groups: this.recipe.ingredient_groups.map(group => {
+                    return { ...group, id: this.create_id() };
+                }),
+                steps: await Promise.all(this.recipe.steps.map(async step => {
+                    step = { ...step, id: this.create_id() };
+                    if (step.image_file_name) {
+                        const response = await fetch(`/api/image/${step.image_file_name}?user_id=${this.recipe.user_id}`);
+                        const image_file = new File([await response.blob()], step.image_file_name);
+                        this.set_image_file(step, image_file);
+                    }
+                    return step;
+                })),
+            };
+
+            if (this.pending_recipe.note) { this.pending_recipe.note += '\n\n'; } else { this.pending_recipe.note = ''; }
+            this.pending_recipe.note += `Kopiert frå kokeboka til ${this.selected_cookbook.name}.`;
+        },
+
         // Edit actions
 
         /** Start editing the selected recipe. */
