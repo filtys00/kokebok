@@ -582,7 +582,7 @@ Vue.createApp({
                     pending_recipe.steps = [{ text: '', title: null, tip: null, image_file_name: null }];
                 }
 
-                if (pending_recipe.note) { pending_recipe.note += '\n\n'; }
+                if (pending_recipe.note) { pending_recipe.note += '\n\n'; } else { pending_recipe.note = ''; }
                 pending_recipe.note += 'Henta frå ' + url_text;
 
                 this.pending_recipe = pending_recipe;
