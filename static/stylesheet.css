@@ -1016,6 +1016,16 @@ label:has(input[type="file"]:focus-visible) {
         font-size: 1rem;
         text-align: center;
     }
+    li.done > :not(h4), li.done::marker {
+        --primary-color: #D0D0D0;
+        color: #D0D0D0;
+    }
+    li.done p {
+        text-decoration: line-through;
+    }
+    li.done img {
+        filter: grayscale() contrast(50%) brightness(125%);
+    }
 }
 #card.editing #steps .title {
     width: calc(100% - 2.3rem); /* 2.3rem is gap and width of side buttons. Title should be centered. */

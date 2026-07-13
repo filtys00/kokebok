@@ -605,6 +605,13 @@ Vue.createApp({
             });
         },
 
+        /** Toggle weather the step is done, as long as no text is selected.
+         * @param {Step} step */
+        step_toggle_done(step) {
+            if (document.getSelection().toString()) { return; }
+            step.done = !step.done;
+        },
+
         /** Share recipe. */
         async recipe_share() {
             let title = `Oppskrift på ${this.recipe.name[0].toLowerCase()}${this.recipe.name.slice(1)}`;
