@@ -494,12 +494,9 @@ Vue.createApp({
         async recipe_open(recipe_id) {
             await this.ensure_dialogs_are_closed(async () => {
                 await this.while_loading(async () => {
-                    const old_recipe = this.recipe;
+                    // Push history before the tab title changes, so the history entry has the correct title.
+                    window.history.pushState(null, '', `?recipe=${recipe_id}`);
                     await this.update_recipe(recipe_id);
-                    // Push new history state with old tab title, to have the correct name in the log.
-                    this.update_title(old_recipe);
-                    window.history.pushState({ recipe_id }, '', `?recipe=${recipe_id}`);
-                    this.update_title(this.recipe);
                 });
             });
         },
@@ -769,8 +766,11 @@ Vue.createApp({
         },
 
         async popstate_event_listener(e) {
+            let recipe_id = new URLSearchParams(window.location.search).get('recipe');
+            if (recipe_id === null) { return; }
+
             await this.while_loading(async () => {
-                await this.update_recipe(e.state.recipe_id);
+                await this.update_recipe(Number(recipe_id));
             });
         },
 
