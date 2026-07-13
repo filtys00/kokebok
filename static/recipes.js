@@ -69,7 +69,7 @@ Vue.createApp({
              * @type {'hidden'|'pending'|'visible'} */
             loading: 'hidden',
             /** Confirmation request for the user.
-             * @type {{ question: string, action: () => Promise<void> }?} */
+             * @type {{ question: string, yes_action: () => Promise<void>, no_action: () => Promise<void> }?} */
             confirm: null,
 
             /** List of all recipes owned by the logged in user.
@@ -137,29 +137,39 @@ Vue.createApp({
 
         /** Ask the user to confirm something.
          * @param {string} question what to confirm
-         * @param {() => Promise<void>} action function to run if they answer 'yes' */
-        open_confirm_dialog(question, action) {
+         * @param {() => Promise<void>} yes_action function to run if they answer 'yes'
+         * @param {() => Promise<void>} [no_action] function to run if they answer 'no' */
+        open_confirm_dialog(question, yes_action, no_action) {
             this.$refs.card.scroll({ top: 0, behavior: 'instant' });
-            this.confirm = { question, action: async () => {
-                await action();
-                this.confirm = null;
-            } };
+            this.confirm = { question,
+                yes_action: async () => {
+                    await yes_action();
+                    this.confirm = null;
+                },
+                no_action: async () => {
+                    if (no_action) { await no_action(); }
+                    this.confirm = null;
+                },
+            };
         },
 
         /** Run `action`, ensuring that pending recipe and confirm are cleared.
-         * @param {() => Promise<void>} action */
-        async ensure_dialogs_are_closed(action) {
+         * @param {() => Promise<void>} action function to run
+         * @param {() => Promise<void>} [or_else] function to run if running `action` is cancelled */
+        async ensure_dialogs_are_closed(action, or_else) {
             hide_recipes();
             if (this.pending_recipe && this.has_pending_recipe_changed()) {
-                this.open_confirm_dialog('Vil du lukka utan å lagra?', async () => {
-                    this.remove_pending_recipe();
-                    this.confirm = null;
-                    await action();
-                });
+                this.open_confirm_dialog(
+                    'Vil du lukka utan å lagra?',
+                    async () => {
+                        this.remove_pending_recipe();
+                        await action();
+                    },
+                    or_else,
+                );
                 return;
             }
             this.remove_pending_recipe();
-            this.confirm = null;
             await action();
         },
 
@@ -769,8 +779,12 @@ Vue.createApp({
             let recipe_id = new URLSearchParams(window.location.search).get('recipe');
             if (recipe_id === null) { return; }
 
-            await this.while_loading(async () => {
-                await this.update_recipe(Number(recipe_id));
+            await this.ensure_dialogs_are_closed(async () => {
+                await this.while_loading(async () => {
+                    await this.update_recipe(Number(recipe_id));
+                });
+            }, async () => {
+                window.history.pushState(null, '', `?recipe=${this.recipe.id}`);
             });
         },
 
