@@ -484,6 +484,15 @@ Vue.createApp({
             });
         },
 
+        /** Transform `text` into safe HTML with URLs placed into {@link HTMLAnchorElement anchor elements}.
+         * @param {string} text
+         * @returns {string} */
+        format_as_html_with_links(text) {
+            const url_regex = /https?:\/\/[\p{Letter}0-9-]+(\.[\p{Letter}0-9-]+)+(\/(\S*[^\s\p{Terminal_Punctuation}])?)?/gu;
+            const html = new Option(text).innerHTML;
+            return html.replaceAll(url_regex, '<a href="$&" target="_blank">$&</a>');
+        },
+
         /** Trim empty lines, as well as whitespace from the start and end of each line.
          *  Returns `null` if `text` is `null`.
          * @param {string|null} text

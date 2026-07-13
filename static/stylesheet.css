@@ -805,6 +805,14 @@ label:has(input[type="file"]:focus-visible) {
     background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
 }
 
+#note a {
+    color: currentColor;
+    text-decoration: underline 1px dotted currentColor;
+}
+#note a:hover {
+    text-decoration-style: solid;
+}
+
 /* Images */
 
 #card #images {

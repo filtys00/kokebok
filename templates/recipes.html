@@ -342,7 +342,7 @@
             </div>
         </div>
 
-        <p v-if="recipe.note" id="note">{{recipe.note}}</p>
+        <p v-if="recipe.note" id="note" v-html="format_as_html_with_links(recipe.note)"></p>
 
         <ol id="images" v-if="recipe.image_file_names.length > 0">
             <li v-for="image_file_name in recipe.image_file_names">
