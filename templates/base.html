@@ -13,7 +13,7 @@
 
     {% block content %}{% endblock %}
 
-    {% if user_id != None %}
+    {% if logged_in %}
         <nav id="bottom-navbar">
             <a id="show-recipes" href="/recipes?show-recipes=true">
                 <img src="/static/icons/list_alt.svg">

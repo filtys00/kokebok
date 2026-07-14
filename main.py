@@ -27,36 +27,36 @@ def before_request():
 
 @app.route('/', methods=['GET'])
 def route_index():
-    return render_template('index.html')
+    return render_template('index.html', logged_in='user_id' in session)
 
 @app.route('/login', methods=['GET'])
 def route_login():
-    return render_template('login.html')
+    return render_template('login.html', logged_in='user_id' in session)
 
 @app.route('/register', methods=['GET'])
 def route_register():
-    return render_template('register.html')
+    return render_template('register.html', logged_in='user_id' in session)
 
 @app.route('/recipes', methods=['GET'])
 def route_recipes():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template('recipes.html')
+    return render_template('recipes.html', logged_in=True)
 
 @app.route('/profile', methods=['GET'])
 def route_profile():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template('profile.html')
+    return render_template('profile.html', logged_in=True)
 
 @app.route('/profile/edit', methods=['GET'])
 def route_profile_edit():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template('editprofile.html', username=session['username'])
+    return render_template('editprofile.html', logged_in=True, username=session['username'])
 
 @app.route('/api/user/session', methods=['POST'])
 def api_user_login():
