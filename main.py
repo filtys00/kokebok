@@ -42,7 +42,7 @@ def route_recipes():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template('recipes.html', username=session['username'])
+    return render_template('recipes.html')
 
 @app.route('/profile', methods=['GET'])
 def route_profile():
