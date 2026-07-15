@@ -13,7 +13,7 @@ from flask import (
 )
 
 from db import *
-from export import export_recipes, export_user_data, import_user_data
+from export import export_user_recipes, import_user_recipes
 
 app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
@@ -141,23 +141,23 @@ def api_user_delete():
 
     return '', 204
 
-@app.route('/api/user/download/all', methods=['GET'])
-def api_user_download_all():
+@app.route('/api/user/recipes.zip', methods=['GET'])
+def api_user_recipes_download():
     if not 'user_id' in session:
         return 'Not logged in', 401
     user_id = session['user_id']
 
-    zip_file = export_user_data(g.conn, user_id)
+    zip_file = export_user_recipes(g.conn, user_id)
 
     return send_file(
         zip_file,
         as_attachment=True,
-        download_name=f'{session['username']}.zip',
+        download_name=f'{session['username']} sine oppskrifter.zip',
         mimetype='application/zip',
     )
 
-@app.route('/api/user/upload/all', methods=['POST'])
-def api_user_upload_all():
+@app.route('/api/user/recipes.zip', methods=['POST'])
+def api_user_recipes_upload():
     if not 'user_id' in session:
         return 'Not logged in', 401
     user_id = session['user_id']
@@ -166,27 +166,11 @@ def api_user_upload_all():
     file = next(iter(request.files.values()))
 
     try:
-        import_user_data(g.conn, user_id, file.stream)
+        import_user_recipes(g.conn, user_id, file.stream)
     except Exception as e:
-        print('Could not import user data', e)
         return str(e), 400
 
     return '', 204
-
-@app.route('/api/user/download/recipes', methods=['GET'])
-def api_user_download_recipes():
-    if not 'user_id' in session:
-        return 'Not logged in', 401
-    user_id = session['user_id']
-
-    zip_file = export_recipes(g.conn, user_id)
-
-    return send_file(
-        zip_file,
-        as_attachment=True,
-        download_name=f'{session['username']}.zip',
-        mimetype='application/zip',
-    )
 
 @app.route('/api/users', methods=['GET'])
 def api_users():

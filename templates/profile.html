@@ -26,7 +26,7 @@
             input.oninput = e => {
                 const form_data = new FormData();
                 form_data.set('file', input.files[0]);
-                fetch('/api/user/upload/all', { method: 'POST', body: form_data }).then(async response => {
+                fetch('/api/user/recipes.zip', { method: 'POST', body: form_data }).then(async response => {
                     if (response.status >= 400) {
                         window.alert('Fila er ugyldig.\n\nÅrsak:\n' + await response.text());
                     } else {
@@ -59,9 +59,8 @@
         <h1>Brukar</h1>
         <div>
             <a class="button" href="#" onclick="logout(event)">Logg ut</a>
-            <a class="button" href="/api/user/download/recipes">Last ned oppskrifter</a>
-            <a class="button" href="/api/user/download/all">Last ned brukardata</a>
-            <a class="button" href="#" onclick="upload(event)">Last opp brukardata</a>
+            <a class="button" href="#" onclick="upload(event)">Importèr oppskrifter</a>
+            <a class="button" href="/api/user/recipes.zip">Eksportèr oppskrifter</a>
             <a class="button" href="/profile/edit">Rediger brukar</a>
             <a class="button destructive" href="#" onclick="delete_user(event)">Slett brukar</a>
         </div>
