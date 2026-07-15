@@ -9,6 +9,9 @@
                 if (response.status >= 400) {
                     window.alert(await response.text());
                 } else {
+                    localStorage.removeItem('recipe_id');
+                    localStorage.removeItem('selected_tag');
+                    localStorage.removeItem('selected_cookbook');
                     window.location.href = '/';
                 }
             });
