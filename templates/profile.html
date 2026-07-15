@@ -14,6 +14,26 @@
             });
         }
 
+        async function upload(event) {
+            event.preventDefault();
+
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/zip';
+            input.oninput = e => {
+                const form_data = new FormData();
+                form_data.set('file', input.files[0]);
+                fetch('/api/user/upload/all', { method: 'POST', body: form_data }).then(async response => {
+                    if (response.status >= 400) {
+                        window.alert('Fila er ugyldig.\n\nÅrsak:\n' + await response.text());
+                    } else {
+                        window.location.href = '/recipes';
+                    }
+                });
+            }
+            input.click();
+        }
+
         async function delete_user(event) {
             event.preventDefault();
 
@@ -38,6 +58,7 @@
             <a class="button" href="#" onclick="logout(event)">Logg ut</a>
             <a class="button" href="/api/user/download/recipes">Last ned oppskrifter</a>
             <a class="button" href="/api/user/download/all">Last ned brukardata</a>
+            <a class="button" href="#" onclick="upload(event)">Last opp brukardata</a>
             <a class="button" href="/profile/edit">Rediger brukar</a>
             <a class="button destructive" href="#" onclick="delete_user(event)">Slett brukar</a>
         </div>

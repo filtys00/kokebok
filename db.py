@@ -5,7 +5,7 @@ from typing import Any, Callable, NamedTuple, Self, TypeGuard, TypeVar, cast
 
 import filetype # type: ignore
 from sqlite3 import Connection, connect
-from werkzeug.datastructures import FileStorage, ImmutableMultiDict
+from werkzeug.datastructures import FileStorage
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
@@ -29,11 +29,13 @@ class NewRecipe(NamedTuple):
     image_file_names: list[str]
     ingredient_groups: list[IngredientGroup]
     steps: list[Step]
+    time_created: None|int
+    time_changed: None|int
 
     class DeserializeError(RuntimeError): pass
 
     @classmethod
-    def from_any(cls, object: Any) -> Self:
+    def from_any(cls, object: Any, include_timestamps: bool = False) -> Self:
         """Deserialize 'object' into 'NewRecipe', raising 'NewRecipe.DeserializeError' if it is invalid."""
 
         T = TypeVar('T')
@@ -48,6 +50,7 @@ class NewRecipe(NamedTuple):
         def is_str_or_none(o: Any) -> TypeGuard[str|None]: return is_str(o) or o is None
         def is_list(o: Any) -> TypeGuard[list[Any]]: return isinstance(o, list)
         def is_str_list(o: Any) -> TypeGuard[list[str]]: return is_list(o) and all(map(is_str, o))
+        def is_int(o: Any) -> TypeGuard[int]: return isinstance(o, int)
 
         def get_list(o: Any, key: str, mapping: Callable[[Any, int], T]) -> list[T]:
             values = get(o, key, is_list)
@@ -73,17 +76,19 @@ class NewRecipe(NamedTuple):
             image_file_names = get(object, 'image_file_names', is_str_list),
             ingredient_groups = get_list(object, 'ingredient_groups', map_ingredient_group),
             steps = get_list(object, 'steps', map_step),
+            time_created = get(object, 'time_created', is_int) if include_timestamps else None,
+            time_changed = get(object, 'time_changed', is_int) if include_timestamps else None,
         )
 
     class MissingImageError(RuntimeError): pass
 
-    def ensure_image_file_names(self, user_id: int, request_files: ImmutableMultiDict[str, FileStorage]) -> Self:
+    def ensure_image_file_names(self, user_id: int, request_files: dict[str, FileStorage]) -> Self:
         """
         Returns a `NewRecipe` where all image files are saved in `user_images_path`,
         filling in any missing image files from `request_files`.
         """
 
-        files = cast(dict[str, FileStorage|None], request_files.to_dict())
+        files = cast(dict[str, FileStorage|None], request_files)
 
         def ensure_image_file_name(image_file_name: str) -> str:
             key = f'newimage_{image_file_name}'
@@ -119,6 +124,8 @@ class NewRecipe(NamedTuple):
             image_file_names = list(map(ensure_image_file_name, self.image_file_names)),
             ingredient_groups = self.ingredient_groups,
             steps = list(map(ensure_step, self.steps)),
+            time_created = self.time_created,
+            time_changed = self.time_changed,
         )
 
 class Recipe(NamedTuple):
@@ -173,7 +180,7 @@ def add_recipe(conn: Connection, user_id: int, recipe: NewRecipe) -> int:
     now = int(time())
     conn.execute(
         'INSERT INTO Recipes(user_id, name, note, time_created, time_changed) VALUES (?, ?, ?, ?, ?);',
-        (user_id, recipe.name, recipe.note, now, now),
+        (user_id, recipe.name, recipe.note, recipe.time_created or now, recipe.time_changed or now),
     )
     recipe_id: int = conn.execute('SELECT last_insert_rowid();').fetchone()[0]
     for i, tag in enumerate(recipe.tags):
@@ -198,6 +205,9 @@ def add_recipe(conn: Connection, user_id: int, recipe: NewRecipe) -> int:
 
 def update_recipe(conn: Connection, recipe_id: int, user_id: int, recipe: NewRecipe) -> None:
     """Save `recipe` as `recipe_id`, if it exists and is owned by `user_id`."""
+
+    if recipe.time_created is not None or recipe.time_changed is not None:
+        raise ValueError('Updating recipe timestamps is not supported')
 
     if not has_recipe(conn, recipe_id, user_id):
         return None

@@ -13,7 +13,7 @@ from flask import (
 )
 
 from db import *
-from export import export_recipes, export_user_data
+from export import export_recipes, export_user_data, import_user_data
 
 app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
@@ -156,6 +156,23 @@ def api_user_download_all():
         mimetype='application/zip',
     )
 
+@app.route('/api/user/upload/all', methods=['POST'])
+def api_user_upload_all():
+    if not 'user_id' in session:
+        return 'Not logged in', 401
+    user_id = session['user_id']
+    if len(request.files) != 1:
+        return 'Must upload one file', 400
+    file = next(iter(request.files.values()))
+
+    try:
+        import_user_data(g.conn, user_id, file.stream)
+    except Exception as e:
+        print('Could not import user data', e)
+        return str(e), 400
+
+    return '', 204
+
 @app.route('/api/user/download/recipes', methods=['GET'])
 def api_user_download_recipes():
     if not 'user_id' in session:
@@ -198,7 +215,7 @@ def api_recipe_new():
     try:
         recipe = json.loads(recipe)
         recipe = NewRecipe.from_any(recipe)
-        recipe = recipe.ensure_image_file_names(user_id, request.files)
+        recipe = recipe.ensure_image_file_names(user_id, request.files.to_dict())
     except json.JSONDecodeError as e:
         return f'Invalid recipe: {e}', 400
     except NewRecipe.DeserializeError as e:
@@ -224,7 +241,7 @@ def api_recipe_update(id: int):
     try:
         recipe = json.loads(recipe)
         recipe = NewRecipe.from_any(recipe)
-        recipe = recipe.ensure_image_file_names(user_id, request.files)
+        recipe = recipe.ensure_image_file_names(user_id, request.files.to_dict())
     except json.JSONDecodeError as e:
         return f'Invalid recipe: {e}', 400
     except NewRecipe.DeserializeError as e:

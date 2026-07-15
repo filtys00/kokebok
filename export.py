@@ -1,11 +1,12 @@
 from sqlite3 import Connection
-from db import user_images_path, Recipe, get_recipe, get_tags, get_recipe_summaries, get_username
-from typing import Any
+from typing import Any, IO
 import os
 import json as json_lib
 import zipfile
 import io
 from datetime import datetime
+
+from db import *
 
 def _format_timestamp(timestamp: int) -> str:
     """Returns `timestamp` as human-readable string."""
@@ -112,3 +113,16 @@ def export_user_data(conn: Connection, user_id: int):
     zip_bytes.seek(0)
 
     return zip_bytes
+
+def import_user_data(conn: Connection, user_id: int, file: IO[bytes]|io.BytesIO):
+    with zipfile.ZipFile(file) as zip:
+        image_files = filter(lambda file: file.filename.startswith('images/'), zip.filelist)
+        image_files = map(lambda file: FileStorage(stream=io.BytesIO(zip.read(file)), filename=file.filename[7:]), image_files)
+        image_files = { f'newimage_{file.filename}': file for file in image_files }
+
+        data = zip.read('data.json')
+        data = json_lib.loads(data)
+        for data_recipe in data['recipes']:
+            recipe = NewRecipe.from_any(data_recipe, include_timestamps=True)
+            recipe = recipe.ensure_image_file_names(user_id, image_files)
+            add_recipe(conn, user_id, recipe)
