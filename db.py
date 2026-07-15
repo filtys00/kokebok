@@ -491,9 +491,12 @@ def save_image_file(file_storage: FileStorage, user_id: int) -> str:
     return file_name
 
 def delete_image_file(file_name: str, user_id: int) -> None:
-    """Delete `file_name` from the `user_images_path` folder."""
+    """Delete `file_name` from the `user_images_path` folder, it it exists."""
 
-    os.remove(os.path.join(user_images_path, f'u{user_id}_{file_name}'))
+    try:
+        os.remove(os.path.join(user_images_path, f'u{user_id}_{file_name}'))
+    except FileNotFoundError:
+        pass
 
 def has_image_file(file_name: str, user_id: int) -> bool:
     """Returns weather `file_name` exists in the `user_images_path` folder."""
