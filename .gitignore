@@ -1,4 +1,5 @@
 __pycache__/
 .venv/
 # Lot .env bli lastet opp fordi det trengs til oppgaven
-database.sqlite
+/data/*
+!/data/user_images/u1_*

@@ -9,8 +9,8 @@ from werkzeug.datastructures import FileStorage
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
-database_path = os.getenv('DATA_PATH', '.') + '/database.sqlite'
-user_images_path = os.getenv('DATA_PATH', '.') + '/user_images'
+database_path = os.getenv('DATA_PATH', './data') + '/database.sqlite'
+user_images_path = os.getenv('DATA_PATH', './data') + '/user_images'
 
 class IngredientGroup(NamedTuple):
     group_name: str|None
