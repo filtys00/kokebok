@@ -8,8 +8,11 @@ def add_default_values(conn: Connection):
     """Add default users and recipes"""
 
     user_id = add_user(conn, 'brukarnamn', 'passord')
+    assert user_id is not None
 
     add_recipe(conn, user_id, NewRecipe( # Bærpai
+        time_created = None,
+        time_changed = None,
         name = 'Bærpai',
         note = None,
         tags = {'Dessert', 'Pai'},
@@ -35,6 +38,8 @@ Flytende smør''')
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Flytende brownies
+        time_created = None,
+        time_changed = None,
         name = 'Flytende brownies',
         note = None,
         tags = {'Dessert', 'Kake'},
@@ -55,6 +60,8 @@ IngredientGroup(None, '''7 dl hvetemel
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Dronning Maud
+        time_created = None,
+        time_changed = None,
         name = 'Dronning Maud',
         note = 'Bør lage 1,4 porsjon for en stor skål.\nHusk tiden! Bland fort.',
         tags = set(),
@@ -80,6 +87,8 @@ IngredientGroup(None, '''5 dl kremfløte
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Karamellisert rabarbrapai med havre
+        time_created = None,
+        time_changed = None,
         name = 'Karamellisert rabarbrapai med havre',
         note = 'https://www.detsoteliv.no/oppskrift/karamellisert-rabarbrapai-med-havre',
         tags = {'Dessert', 'Pai'},
@@ -105,6 +114,8 @@ IngredientGroup('Smuldredeig', '''150 g smør
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Gulrotkake
+        time_created = None,
+        time_changed = None,
         name = 'Gulrotkake',
         note = '''Kaken er kjempefin å fryse, også med ostekrem. Ostekremen gjør kaken litt klissete med det samme. Jeg pleier å dele kaken forsiktig i biter og så sette kakestykkene i kjøleskapet til ostekremen har stivnet noe. Så har jeg stykkene forsiktig i en fryseboks (ikke oppå hverandre) eller i fryseposer. Når kaken er frossen kan du stable kakestykkene oppå hverandre som du ønsker.
 https://www.detsoteliv.no/oppskrift/gulrotkake-i-langpanne''',
@@ -133,6 +144,8 @@ IngredientGroup('Glasur', '''250 g smør
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Eplepai
+        time_created = None,
+        time_changed = None,
         name = 'Eplepai',
         note = 'https://www.tine.no/oppskrifter/kaker/frukt-og-barkaker/eplesmuldrepai',
         tags = {'Dessert', 'Pai'},
@@ -156,6 +169,8 @@ IngredientGroup('Smuldredeig', '''1,5 dl hvetemel
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Snickerdoodles
+        time_created = None,
+        time_changed = None,
         name = 'Snickerdoodles',
         note = 'Husk: Ta ut egget så den vert romtemperert',
         tags = {'Småkaker'},
@@ -186,6 +201,8 @@ Kanel''')
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Kakemenn
+        time_created = None,
+        time_changed = None,
         name = 'Kakemenn',
         note = '''1 porsjon gir rundt 45 kakemenn.
 Du kan med fordel lage dagen dagen før du skal bake. Den holder seg fint i kjøleskapet i to-tre dager.
@@ -212,6 +229,8 @@ IngredientGroup(None, '''100 g smelta smør
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Havreflarn
+        time_created = None,
+        time_changed = None,
         name = 'Havreflarn',
         note = '1 porsjon gir rundt 24 havreflarn\nhttps://www.matprat.no/oppskrifter/kos/havreflarn/',
         tags = {'Småkaker'},
@@ -234,6 +253,8 @@ IngredientGroup(None, '''75 g smør
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Ostekake
+        time_created = None,
+        time_changed = None,
         name = 'Ostekake',
         note = '''Merk: Ostemassa i denne kaka blir litt gul grunna sitrongeléen.
 Husk: Ta ut rømmen og kremosten så dei vert romtempererte.
@@ -272,6 +293,8 @@ IngredientGroup('Gelélokk', '''1 pk gelépulver med bringebærsmak, eventuelt e
         ],
     ))
     add_recipe(conn, user_id, NewRecipe( # Smultringar
+        time_created = None,
+        time_changed = None,
         name = 'Smultringar',
         note = '''NB NB NB! Dersom smulten tar fyr, må du ALDRI ha på vann! Legg på lokket og slå av platen og la kjelen stå til smulten av avkjølt.
 Smultringer smaker aller best helt nystekte. Den beste måten å oppbevare dem på er faktisk å fryse dem ned rett etter at de er avkjølte. De tiner raskt og smaker da nesten som ferske!
