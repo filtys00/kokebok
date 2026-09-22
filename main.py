@@ -300,7 +300,12 @@ def api_reverse_proxy(url: str):
     if not 'user_id' in session:
         return 'Not logged in', 401
 
-    requests_response = requests.get(url)
+    headers: dict[str, str] = {
+                 'Accept': request.headers['Accept'],
+        'Accept-Language': request.headers['Accept-Language'],
+             'User-Agent': request.headers['User-Agent'],
+    }
+    requests_response = requests.get(url, headers=headers)
 
     flask_response = Response(requests_response.content)
     flask_response.headers['Content-Type'] = requests_response.headers['Content-Type']
