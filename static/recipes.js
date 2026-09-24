@@ -544,7 +544,15 @@ Vue.createApp({
         /** Import a recipe from another website. */
         async recipe_import() {
             await this.ensure_dialogs_are_closed(async () => {
-                const url_text = window.prompt('Lim inn lenka til ei oppskrift frå ein av desse nettstadane:\n' + importer.supported_websites().join('\n'));
+                let supported_websites;
+                try {
+                    supported_websites = await importer.supported_websites();
+                } catch (e) {
+                    console.error(e);
+                    this.errors.push({ message: 'Klarte ikkje å henta lista over støtta nettstadar', error: e });
+                    return;
+                }
+                const url_text = window.prompt('Lim inn lenka til ei oppskrift frå ein av desse nettstadane:\n' + supported_websites.join('\n'));
                 if (!url_text) { return; }
 
                 let url;

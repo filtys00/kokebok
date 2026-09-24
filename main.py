@@ -3,6 +3,8 @@ import json
 import os
 import requests
 from typing import Any
+from urllib.parse import SplitResult, urlsplit
+import warnings
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -310,6 +312,82 @@ def api_reverse_proxy(url: str):
     flask_response = Response(requests_response.content)
     flask_response.headers['Content-Type'] = requests_response.headers['Content-Type']
     return flask_response, requests_response.status_code
+
+builtin_importers_path = './importers'
+custom_importers_path = os.getenv('DATA_PATH', './data') + '/importers'
+
+@app.route('/api/importers', methods=['GET'])
+def api_importers():
+    file_names: set[str] = set()
+    for file_name in os.listdir(builtin_importers_path):
+        if not file_name.endswith('.importer.js'): continue
+        file_names.add(file_name)
+
+    if os.path.isdir(custom_importers_path):
+        for file_name in os.listdir(custom_importers_path):
+            if not file_name.endswith('.importer.js.disabled'): continue
+            file_name = file_name[:-9]
+            if file_name in file_names:
+                file_names.remove(file_name)
+            else:
+                warnings.warn(f'Cannot disable importer \'{file_name}\'; no such built-in importer')
+        for file_name in os.listdir(custom_importers_path):
+            if not file_name.endswith('.importer.js'): continue
+            file_names.add(file_name)
+
+    sites: set[str] = set()
+    for file_name in file_names:
+        site = file_name[:-3].split('+', 1)[0]
+        if site.startswith('www.'): site = site[4:]
+        sites.add(site)
+
+    return jsonify(list(sites))
+
+@app.route('/api/importer/<path:url_or_name>', methods=['GET'])
+def api_importer(url_or_name: str):
+    if request.args.get('dir') == 'builtin' and url_or_name.endswith('.importer.js'):
+        return send_from_directory(builtin_importers_path, url_or_name)
+    if request.args.get('dir') == 'custom'  and url_or_name.endswith('.importer.js'):
+        return send_from_directory(custom_importers_path, url_or_name)
+
+    def find_importer(dir_path: str, url: SplitResult):
+        for file_name in os.listdir(dir_path):
+            if not file_name.endswith('.importer.js'): continue
+            names = file_name[:-12].split('+', 1)
+            hostname = names[0]
+            path = '/' + names[1].replace('+', '/') + '/' if len(names) > 1 else ''
+
+            if url.hostname == hostname and url.path.startswith(path):
+                return file_name
+
+        return None
+
+    url = urlsplit(url_or_name)
+    builtin_file_name = find_importer(builtin_importers_path, url)
+    custom_file_name = find_importer(custom_importers_path, url) if os.path.isdir(custom_importers_path) else None
+
+    if builtin_file_name and os.path.exists(f'{custom_importers_path}/{builtin_file_name}.disabled'):
+        builtin_file_name = None
+
+    if not builtin_file_name and not custom_file_name:
+        return Response('No importer for this URL', 404)
+    elif builtin_file_name and not custom_file_name:
+        return send_file(f'{builtin_importers_path}/{builtin_file_name}')
+    elif not builtin_file_name and custom_file_name:
+        return send_file(f'{custom_importers_path}/{custom_file_name}')
+    else:
+        glue_code = f'''\
+import * as builtin from '/api/importer/{builtin_file_name}?dir=builtin';
+import * as custom  from '/api/importer/{custom_file_name}?dir=custom';
+
+export const name = custom.name ?? builtin.name;
+export const note = custom.note ?? builtin.note;
+export const tags = custom.tags ?? builtin.tags;
+export const image_urls = custom.image_urls ?? builtin.image_urls;
+export const ingredient_groups = custom.ingredient_groups ?? builtin.ingredient_groups;
+export const steps = custom.steps ?? builtin.steps;\
+        '''
+        return Response(glue_code, 200, [('Content-Type', 'application/javascript')])
 
 if __name__ == "__main__":
     app.run()
