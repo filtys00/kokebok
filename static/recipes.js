@@ -568,7 +568,9 @@ Vue.createApp({
                 }
                 let fetched_recipe;
                 try {
-                    fetched_recipe = await importer.fetch_recipe(url);
+                    await this.while_loading(async () => {
+                        fetched_recipe = await importer.fetch_recipe(url);
+                    })
                 } catch (e) {
                     console.error(e);
                     this.errors.push({ message: 'Klarte ikkje å henta oppskrifta', error: e });
