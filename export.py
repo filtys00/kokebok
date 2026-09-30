@@ -70,7 +70,7 @@ def export_user_recipes(conn: Connection, user_id: int) -> io.BytesIO:
         recipe_dicts = list(map(lambda recipe: recipe.to_json_dict(), recipes))
         zip.writestr('.maskinlesbart/recipes.json', json.dumps(recipe_dicts, separators=(',', ':')))
 
-        image_renames: dict[str, str] = dict()
+        image_paths: dict[str, str] = dict()
         for recipe in recipes:
             if list(map(lambda r: r.name, recipes)).count(recipe.name) > 1:
                 name = f'{recipe.name} [{recipe.id}]'
@@ -82,20 +82,20 @@ def export_user_recipes(conn: Connection, user_id: int) -> io.BytesIO:
             for i, image_file_name in enumerate(recipe.image_file_names):
                 path = f'{user_images_path}/u{user_id}_{image_file_name}'
                 _, ext = os.path.splitext(image_file_name)
-                arcname = f'{name} ({i + 1}){ext}'
-                zip.write(path, f'bilde/{arcname}')
-                image_renames[arcname] = image_file_name
+                zip_path = f'bilde/{name} ({i + 1}){ext}'
+                zip.write(path, zip_path)
+                image_paths[image_file_name] = zip_path
 
             for i, step in enumerate(recipe.steps):
                 if step.image_file_name is None: continue
                 path = f'{user_images_path}/u{user_id}_{step.image_file_name}'
                 _, ext = os.path.splitext(step.image_file_name)
-                arcname = f'{name} (steg {i + 1}){ext}'
-                zip.write(path, f'bilde/{arcname}')
-                image_renames[arcname] = step.image_file_name
+                zip_path = f'bilde/{name} (steg {i + 1}){ext}'
+                zip.write(path, zip_path)
+                image_paths[step.image_file_name] = zip_path
             
-        if len(image_renames) > 0:
-            zip.writestr('.maskinlesbart/image_renames.json', json.dumps(image_renames, separators=(',', ':')))
+        if len(image_paths) > 0:
+            zip.writestr('.maskinlesbart/image_paths.json', json.dumps(image_paths, separators=(',', ':')))
 
     zip_bytes.seek(0)
 
@@ -103,14 +103,13 @@ def export_user_recipes(conn: Connection, user_id: int) -> io.BytesIO:
 
 def import_user_recipes(conn: Connection, user_id: int, file: IO[bytes]|io.BytesIO):
     with zipfile.ZipFile(file) as zip:
-        if '.maskinlesbart/image_renames.json' in zip.namelist():
-            image_renames: dict[str, str] = json.loads(zip.read('.maskinlesbart/image_renames.json'))
+        if '.maskinlesbart/image_paths.json' in zip.namelist():
+            image_paths: dict[str, str] = json.loads(zip.read('.maskinlesbart/image_paths.json'))
         else:
-            image_renames: dict[str, str] = dict()
+            image_paths: dict[str, str] = dict()
 
-        image_files = filter(lambda file: file.filename.startswith('bilde/'), zip.filelist)
-        image_files = map(lambda file: FileStorage(stream=io.BytesIO(zip.read(file)), filename=file.filename[6:]), image_files)
-        image_files = { f'newimage_{image_renames[file.filename] if file.filename in image_renames else file.filename}': file for file in image_files }
+        image_files = (map(lambda names: FileStorage(filename=names[0], stream=io.BytesIO(zip.read(names[1]))), image_paths.items()))
+        image_files = { f'newimage_{file.filename}': file for file in image_files }
 
         for data_recipe in json.loads(zip.read('.maskinlesbart/recipes.json')):
             recipe = NewRecipe.from_any(data_recipe, include_timestamps=True)
