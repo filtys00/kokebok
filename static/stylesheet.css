@@ -1130,6 +1130,9 @@ label:has(input[type="file"]:focus-visible) {
 /* Error messages */
 
 #errors {
+    pointer-events: none; /* don't cover add buttons from the mouse pointer */
+    > li { pointer-events: initial; }
+
     position: fixed;
     bottom: 1rem;
     width: 100%;
