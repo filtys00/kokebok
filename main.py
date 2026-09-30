@@ -320,24 +320,24 @@ custom_importers_path = os.getenv('DATA_PATH', './data') + '/importers'
 def api_importers():
     file_names: set[str] = set()
     for file_name in os.listdir(builtin_importers_path):
-        if not file_name.endswith('.importer.js'): continue
+        if not (file_name.startswith('importer-') and file_name.endswith('.js')): continue
         file_names.add(file_name)
 
     if os.path.isdir(custom_importers_path):
         for file_name in os.listdir(custom_importers_path):
-            if not file_name.endswith('.importer.js.disabled'): continue
+            if not (file_name.startswith('importer-') and file_name.endswith('.js.disabled')): continue
             file_name = file_name[:-9]
             if file_name in file_names:
                 file_names.remove(file_name)
             else:
                 warnings.warn(f'Cannot disable importer \'{file_name}\'; no such built-in importer')
         for file_name in os.listdir(custom_importers_path):
-            if not file_name.endswith('.importer.js'): continue
+            if not (file_name.startswith('importer-') and file_name.endswith('.js')): continue
             file_names.add(file_name)
 
     sites: set[str] = set()
     for file_name in file_names:
-        site = file_name[:-3].split('+', 1)[0]
+        site = file_name[9:-3].split('+', 1)[0]
         if site.startswith('www.'): site = site[4:]
         sites.add(site)
 
@@ -345,15 +345,15 @@ def api_importers():
 
 @app.route('/api/importer/<path:url_or_name>', methods=['GET'])
 def api_importer(url_or_name: str):
-    if request.args.get('dir') == 'builtin' and url_or_name.endswith('.importer.js'):
+    if request.args.get('dir') == 'builtin' and url_or_name.startswith('importer-') and url_or_name.endswith('.js'):
         return send_from_directory(builtin_importers_path, url_or_name)
-    if request.args.get('dir') == 'custom'  and url_or_name.endswith('.importer.js'):
+    if request.args.get('dir') == 'custom'  and url_or_name.startswith('importer-') and url_or_name.endswith('.js'):
         return send_from_directory(custom_importers_path, url_or_name)
 
     def find_importer(dir_path: str, url: SplitResult):
         for file_name in os.listdir(dir_path):
-            if not file_name.endswith('.importer.js'): continue
-            names = file_name[:-12].split('+', 1)
+            if not (file_name.startswith('importer-') and file_name.endswith('.js')): continue
+            names = file_name[9:-3].split('+', 1)
             hostname = names[0]
             path = '/' + names[1].replace('+', '/') + '/' if len(names) > 1 else ''
 

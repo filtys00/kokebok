@@ -90,8 +90,8 @@ function compare_recipes(
 // TypeScript implementation of 'api_importer.find_importer' in 'main.py'.
 async function find_importer(url: URL): Promise<Importer> {
     for (const dir_entry of Deno.readDirSync('.')) {
-        if (!dir_entry.name.endsWith('.importer.js')) { continue; }
-        const file_name = dir_entry.name.slice(0, -12);
+        if (!(dir_entry.name.startsWith('importer-') && dir_entry.name.endsWith('.js'))) { continue; }
+        const file_name = dir_entry.name.slice(9, -3);
         const plus_index = file_name.indexOf('+');
         const hostname = plus_index === -1 ? file_name : file_name.slice(0, plus_index);
         const path = plus_index === -1 ? '' : file_name.slice(plus_index).replaceAll('+', '/') + '/';
