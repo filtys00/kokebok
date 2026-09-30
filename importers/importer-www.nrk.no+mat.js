@@ -5,7 +5,12 @@ export function name(page, { extract_content }) {
 
 export function tags(page, { extract_content }) {
     const els = page.querySelectorAll('.recipe-list-meta > li');
-    return [...els].map(el => extract_content(el));
+    return [...els].map(el => {
+        if (el.firstChild.tagName === 'STRONG') {
+            el.removeChild(el.firstChild);
+        }
+        return extract_content(el);
+    });
 }
 
 export function note(page, { extract_content }) {
