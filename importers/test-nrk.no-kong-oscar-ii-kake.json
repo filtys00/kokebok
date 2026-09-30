@@ -1,0 +1,108 @@
+{
+    "url": "https://www.nrk.no/mat/kong-oscar-ii_s-kake-1.15735841",
+
+    "name": "Kong Oscar II's kake",
+    "tags": [
+        "Type: Søtt",
+        "Hovedingrediens: Nøtter/mandler",
+        "Karakteristika: Kake",
+        "Opprinnelsesland: Sverige"
+    ],
+    "note": "Om den folkekjære kong Oscar II noen gang fikk smake denne kaken vet man ikke, men går man innom et svensk konditori, er det stor sannsynlighet for at de serverer Oscar II's tårta. Vi henter fram kaken i anledning kong Haralds bursdag.",
+    "image_urls": [
+        "https://gfx.nrk.no/lhxPrR4ElwuewvIGkupw8QHfvD_QTivf0sCJeProzl0w.jpg",
+        "https://gfx.nrk.no/xI1xOoqXQDPRb4ao8ywd3QPZZ_fqqT--DGqjmJjNm-Iw.jpg"
+    ],
+    "ingredient_groups": [
+        {
+            "group_name": null,
+            "ingredients": "glutenfri"
+        },
+        {
+            "group_name": "Mandelbunner",
+            "ingredients": "150 g mandler\n5 eggehviter\n2 dl sukker"
+        },
+        {
+            "group_name": "Smørkrem",
+            "ingredients": "5 eggeplommer\n1 dl melk eller fløte\n1 dl sukker\n175 g smør"
+        },
+        {
+            "group_name": "Garnering",
+            "ingredients": "50 g mandelflak"
+        }
+    ],
+    "steps": [
+        {
+            "text": "Oppskriften holder til 5–6 mandelbunner (diameter cirka 20 cm).",
+            "title": "Mandelbunner",
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Mal mandlene i en kvern eller hurtigmikser.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Visp eggehvitene stive. Vend sukkeret forsiktig inn og fortsett å vispe til du kan snu bollen uten at innholdet renner ut. Det tar noen minutter.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Vend inn de malte mandlene og rør forsiktig til en jevn røre.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Smør røren jevnt ut innenfor opptegnede sirkler på et bakepapir. (Du kan få til to bunner på et papir.)",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Stek bunnene i midten av ovnen på 175 grader i cirka 20 minutter.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Snu straks bunnene over på et nytt papir og fjern bakepapiret som har vært i ovnen. La bunnene avkjøles på bakepapiret på en rist.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Ha eggeplommene i en kasserolle og hell oppi melk eller fløte, samt sukker. Visp til en jevn blanding og kok forsiktig opp under omrøring. La kremen trekke, uten at den koker, til den har tyknet. Visp kraftig hele tiden.",
+            "title": "Smørkrem",
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Når kremen er tykk, tar du kasserollen bort fra varmen og lar den avkjøles noen minutter før du tilsetter det kalde smøret, litt om gangen, og visper til en jevn krem mellom hver smørklump. Fortsett til alt smøret er vispet inn og kremen er jevn og blank.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Sett kremen i kjøleskapet og la den bli kald.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Rist mandelflakene på svak varme i en stekepanne. Avkjøl.",
+            "title": "Montering",
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Ha smørkrem mellom alle bunnene og avslutt med smørkrem rundt hele kaken. Garner med mandelflakene.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        }
+    ]
+}

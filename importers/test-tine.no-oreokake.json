@@ -1,0 +1,70 @@
+{
+    "url": "https://www.tine.no/oppskrifter/kaker/krem-og-sjokoladekaker/oreokake",
+
+    "name": "Oreokake",
+    "tags": [],
+    "note": "Lag på lag med gode, søte smaker, denne Oreokaken imponerer! Her får du nemlig knasende Oreobunn, frisk ostekrem, syndig sjokolademousse og fløyelsmyk krem toppet med Oreo, alt i ett. Bedre blir det ikke!",
+    "image_urls": ["https://www.tine.no/_/recipeimage/w_1200,h_900,c_fill,x_1500,y_937,g_xy_center/recipeimage/403622.jpg"],
+    "ingredient_groups": [
+        {
+            "group_name": "Bunn",
+            "ingredients": "300 g oreokjeks\n100 g TINE® Meierismør"
+        },
+        {
+            "group_name": "Ostekrem",
+            "ingredients": "250 g TINE® Kremgo® Naturell\n2.5 dl melis\n2 dl TINE® Kremfløte\n100 g oreokjeks"
+        },
+        {
+            "group_name": "Sjokolademousse",
+            "ingredients": "100 g kokesjokolade\n2 stk egg\n1.5 dl TINE® Kremfløte\n½ ts vaniljesukker"
+        },
+        {
+            "group_name": "Topping",
+            "ingredients": "2 dl TINE® Kremfløte\n1 ss sukker\n150 g oreokjeks"
+        }
+    ],
+    "steps": [
+        {
+            "text": "Lag bunnen først. Smelt smør og kjør kjeks til fine smuler i en kjøkkenmaskin med knivblad. Ha i smeltet smør og bland godt.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Sett en kakering eller springform uten bunn, 18-22 cm, rett på et kakefat og press kjeksbunnen godt nedi så den fyller hele formen. Sett i kjøleskapet mens du lager ostekremen.",
+            "title": null,
+            "tip": "Du kan fint bruke en litt større kakeform, men da vil kaka bli litt lavere.",
+            "image_url": null
+        },
+        {
+            "text": "Visp sammen romtemperert kremost og melis til en kremete og jevn blanding. Pisk kremfløte til stiv krem, ha i osteblandingen og visp til akkurat blandet. Fordel ostekremen utover kjeksbunnen. Grovhakk Oreokjeks og fordel utover i et lag. Sett kaken kaldt i kjøleskapet i 30 minutter.",
+            "title": "Ostekrem",
+            "tip": "Ønsker du en stivere ostekrem kan du røre inn 3 plater gelatin som er smeltet med 3 ss vann.",
+            "image_url": null
+        },
+        {
+            "text": "Sett en bolle over vannbad (en kjele med kokende vann) og smelt sjokoladen i vannbadet. Skill egg. Ta bollen ut av vannbadet og rør en eggeplomme om gangen inn i sjokoladen. Pass på at sjokoladen ikke er for varm når du rører inn eggeplommene.",
+            "title": "Sjokolademousse",
+            "tip": "Det er viktig at sjokoladen ikke er varmere enn 60 °C. Er sjokoladen for varm koagulerer eggene.",
+            "image_url": null
+        },
+        {
+            "text": "Pisk fløte og vaniljesukker til krem. Bland kremen med sjokoladen.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Visp eggehviter stive og bland inn til slutt. Fordel sjokolademoussen utover ostekremen og sett kaken tilbake i kjøleskapet i 1-2 timer.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Gjør toppingen klar ved å stivpiske kremfløte med sukker og grovhakke Oreokjeks. Bruk en skarp, tynn kniv og skjær forsiktig langs kanten på kakeformen. Fordel krem utover, topp med knust kjeks og løsne formen fra kaken. Server med en gang.",
+            "title": "Topping",
+            "tip": null,
+            "image_url": null
+        }
+    ]
+}

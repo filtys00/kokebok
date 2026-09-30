@@ -17,7 +17,7 @@ export function image_urls(page, { extract_src }) {
 
 export function ingredient_groups(page) {
     const el = page.querySelector('script[type="application/ld+json"]');
-    const data = JSON.parse(el.innerText);
+    const data = JSON.parse(el.innerHTML);
     return [{ group_name: null, ingredients: data.recipeIngredient.join('\n') }];
 }
 
@@ -27,7 +27,7 @@ export function steps(page, { extract_content, extract_src }) {
         const text_el = step_el.querySelector('div > span');
         let text = extract_content(text_el, true);
         let title = null;
-        if (text_el.children.length > 0 && text_el.children[0].tagName === 'STRONG' && text_el.children[0].innerText.endsWith(':')) {
+        if (text_el.children.length > 0 && text_el.children[0].tagName === 'STRONG' && text_el.children[0].textContent.endsWith(':')) {
             title = extract_content(text_el.children[0]).slice(0, -1);
             text = text.slice(title.length + 2);
         }

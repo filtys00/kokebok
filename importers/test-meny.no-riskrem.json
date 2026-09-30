@@ -1,0 +1,46 @@
+{
+    "url": "https://meny.no/oppskrifter/dessert/riskrem-med-rod-saus",
+
+    "name": "Riskrem med rød saus",
+    "tags": [],
+    "note": "Hjemmelaget riskrem med rød saus er en av våre mest populære desserter til jul. Vi gir deg en klassisk oppskrift med en liten vri! Vi har hatt ristede og hakkede mandler oppi for ekstra god smak. Ønsker du en tradisjonell oppskrift, kan du sløyfe mandlene. Topp med hjemmelaget rød saus - en perfekt dessert på julaften!",
+    "image_urls": ["https://res.cloudinary.com/norgesgruppen/image/upload/c_fill,dpr_auto,f_auto,q_auto:eco,w_640,g_auto/wq3shlfa6pt5mux72bkp"],
+    "ingredient_groups": [
+        {
+            "group_name": null,
+            "ingredients": "2 dl rød saft\n3 dl vann\n1 ss potetmel\n5 dl ferdig risengrynsgrøt\n2 dl kremfløte\n2 ss sukker\n2 ts vaniljesukker\n1 stk vaniljestang\nmandler"
+        }
+    ],
+    "steps": [
+        {
+            "text": "Kok opp saft og vann. Rør ut 1 ss potetmel med 2 ss kaldt vann og tilsett under omrøring. Kok opp sausen og la den tykne. Ta straks av platen og avkjøl.",
+            "title": "Rød saus",
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Ha hakkede mandler i en tørr, varm panne til de blir ristet.",
+            "title": "Riskrem",
+            "tip": null,
+            "image_url": "https://res.cloudinary.com/norgesgruppen/image/upload/c_fill,dpr_auto,f_auto,q_auto:eco,w_640,g_auto/yumkzj1wewtqkng5gjrh"
+        },
+        {
+            "text": "Stivpisk kremfløte med sukker og vanilje.",
+            "title": null,
+            "tip": null,
+            "image_url": "https://res.cloudinary.com/norgesgruppen/image/upload/c_fill,dpr_auto,f_auto,q_auto:eco,w_640,g_auto/w1ls2hqi3jqcnlhn0x7t"
+        },
+        {
+            "text": "Bland kremen med kald risengrynsgrøt og halvparten av mandlene.",
+            "title": null,
+            "tip": "Lag gjerne ekstra mye grøt om dere skal ha grøt før risgrøten serveres. Da slipper du å lage grøt flere ganger.",
+            "image_url": null
+        },
+        {
+            "text": "Ha riskrem over i en fin bolle eller et fat med høy kant. Topp med rød saus, eller ha denne ved siden av.",
+            "title": null,
+            "tip": "Pynt gjerne med friske bringebær og resten av de ristene mandlene. Du kan også toppe med dessertkirsebær.",
+            "image_url": "https://res.cloudinary.com/norgesgruppen/image/upload/c_fill,dpr_auto,f_auto,q_auto:eco,w_640,g_auto/tesh1mbc5fdrhov2a1xq"
+        }
+    ]
+}

@@ -1,11 +1,11 @@
 /**
- * @typedef Source
- * @prop {() => string|null} name
- * @prop {() => string[]} tags
- * @prop {() => string|null} note
- * @prop {() => string[]} image_urls
- * @prop {() => { group_name: string|null, ingredients: string }[]} ingredient_groups
- * @prop {() => { text: string, title: string|null, tip: string|null, image_url: string|null }[]} steps
+ * @typedef Importer
+ * @prop {(document: Document, functions: any) => string|null} name
+ * @prop {(document: Document, functions: any) => string[]} tags
+ * @prop {(document: Document, functions: any) => string|null} note
+ * @prop {(document: Document, functions: any) => string[]} image_urls
+ * @prop {(document: Document, functions: any) => { group_name: string|null, ingredients: string }[]} ingredient_groups
+ * @prop {(document: Document, functions: any) => { text: string, title: string|null, tip: string|null, image_url: string|null }[]} steps
  *
  * @typedef Recipe
  * @prop {string|null} name
@@ -58,9 +58,9 @@ async function supported_websites() {
  * @param {URL} url
  * @returns {Recipe|null} the recipe or `null` if the url is not supported */
 async function fetch_recipe(url) {
-    /** @type {Source} */
-    let source;
-    try { source = await import('/api/importer/' + url.href); } catch (_) { return null; }
+    /** @type {Importer} */
+    let importer;
+    try { importer = await import('/api/importer/' + url.href); } catch (_) { return null; }
 
     const response = await fetch('/api/reverseproxy/' + url.href);
     const response_text = await response.text();
@@ -74,12 +74,12 @@ async function fetch_recipe(url) {
     const args = [page, { extract_content, extract_src }];
 
     return {
-        name: source.name(...args),
-        tags: source.tags(...args),
-        note: source.note(...args),
-        images: await Promise.all(source.image_urls(...args).map(fetch_file)),
-        ingredient_groups: source.ingredient_groups(...args),
-        steps: await Promise.all(source.steps(...args).map(async step => {
+        name: importer.name(...args),
+        tags: importer.tags(...args),
+        note: importer.note(...args),
+        images: await Promise.all(importer.image_urls(...args).map(fetch_file)),
+        ingredient_groups: importer.ingredient_groups(...args),
+        steps: await Promise.all(importer.steps(...args).map(async step => {
             step.image = step.image_url ? await fetch_file(step.image_url) : null;
             delete step.image_url;
             return step;

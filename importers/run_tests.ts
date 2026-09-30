@@ -1,0 +1,155 @@
+#!/usr/bin/env -S deno run --check --allow-net --allow-write="." --allow-read=".,../static/importer.js"
+
+import { JSDOM } from 'npm:jsdom@30.1.1';
+import type { Importer } from '../static/importer.js';
+
+type Recipe = {
+    name: ReturnType<Importer['name']>;
+    tags: ReturnType<Importer['tags']>;
+    note: ReturnType<Importer['note']>;
+    image_urls: ReturnType<Importer['image_urls']>;
+    ingredient_groups: ReturnType<Importer['ingredient_groups']>;
+    steps: ReturnType<Importer['steps']>;
+}
+
+const functions: Record<string, unknown> = {};
+Deno.readTextFileSync('../static/importer.js')
+    .matchAll(/^function (.+?)\([\s\S]+?^}$/gm)
+    .forEach(match => { functions[match[1]] = eval(match[0] + match[1]); });
+
+async function fetch_recipe(importer: Importer, url: URL): Promise<Recipe> {
+    const response = await fetch(url);
+    const response_text = await response.text();
+    const page = new JSDOM(response_text).window.document;
+
+    return {
+        name: importer.name(page, functions),
+        tags: importer.tags(page, functions),
+        note: importer.note(page, functions),
+        image_urls: importer.image_urls(page, functions),
+        ingredient_groups: importer.ingredient_groups(page, functions),
+        steps: importer.steps(page, functions),
+    };
+}
+
+function compare_recipes(
+    old_recipe: Recipe,
+    new_recipe: Recipe,
+    on_error: (title: `Different ${string}`, old_value: unknown, new_value: unknown) => void,
+) {
+    if (old_recipe.name !== new_recipe.name) {
+        on_error('Different recipe names', old_recipe.name, new_recipe.name);
+    }
+    if (new Set(old_recipe.tags).symmetricDifference(new Set(new_recipe.tags)).size > 0) {
+        on_error('Different recipe tags', old_recipe.tags, new_recipe.tags);
+    }
+    if (old_recipe.note !== new_recipe.note) {
+        on_error('Different recipe notes', old_recipe.note, new_recipe.note);
+    }
+    if (old_recipe.image_urls.length !== new_recipe.image_urls.length || old_recipe.image_urls.some((url, i) => url !== new_recipe.image_urls[i])) {
+        on_error('Different image urls', old_recipe.image_urls, new_recipe.image_urls);
+    }
+
+    if (old_recipe.ingredient_groups.length !== new_recipe.ingredient_groups.length) {
+        on_error('Different amounts of ingredient groups', old_recipe.ingredient_groups.length, new_recipe.ingredient_groups.length);
+    }
+    for (let i = 0; i < old_recipe.ingredient_groups.length; i++) {
+        const old_ingredient_group = old_recipe.ingredient_groups[i];
+        const new_ingredient_group = new_recipe.ingredient_groups[i];
+
+        if (old_ingredient_group.group_name !== new_ingredient_group.group_name) {
+            on_error(`Different group names for ingredient group nr. ${i+1}`, old_ingredient_group.group_name, new_ingredient_group.group_name);
+        }
+        if (old_ingredient_group.ingredients !== new_ingredient_group.ingredients) {
+            on_error(`Different ingredients for ingredient group nr. ${i+1}`, old_ingredient_group.ingredients, new_ingredient_group.ingredients);
+        }
+    }
+
+    if (old_recipe.steps.length !== new_recipe.steps.length) {
+        on_error('Different amounts of steps', old_recipe.steps.length, new_recipe.steps.length);
+    }
+    for (let i = 0; i < old_recipe.steps.length; i++) {
+        const old_step = old_recipe.steps[i];
+        const new_step = new_recipe.steps[i];
+
+        if (old_step.text !== new_step.text) {
+            on_error(`Different texts for step nr. ${i+1}`, old_step.text, new_step.text);
+        }
+        if (old_step.title !== new_step.title) {
+            on_error(`Different titles for step nr. ${i+1}`, old_step.title, new_step.title);
+        }
+        if (old_step.tip !== new_step.tip) {
+            on_error(`Different tips for step nr. ${i+1}`, old_step.tip, new_step.tip);
+        }
+        if (old_step.image_url !== new_step.image_url) {
+            on_error(`Different image urls for step nr. ${i+1}`, old_step.image_url, new_step.image_url);
+        }
+    }
+}
+
+// TypeScript implementation of 'api_importer.find_importer' in 'main.py'.
+async function find_importer(url: URL): Promise<Importer> {
+    for (const dir_entry of Deno.readDirSync('.')) {
+        if (!dir_entry.name.endsWith('.importer.js')) { continue; }
+        const file_name = dir_entry.name.slice(0, -12);
+        const plus_index = file_name.indexOf('+');
+        const hostname = plus_index === -1 ? file_name : file_name.slice(0, plus_index);
+        const path = plus_index === -1 ? '' : file_name.slice(plus_index).replaceAll('+', '/') + '/';
+
+        if (url.hostname == hostname && url.pathname.startsWith(path)) {
+            return await import(`./${dir_entry.name}`);
+        }
+    }
+    throw new Error(`No importer for URL '${url}'`);
+}
+
+const error = (msg: string) => { console.error(`\x1b[31m${msg}\x1b[0m`); }
+const replace_line_above = '\x1b[A\r\x1b[0K';
+
+if (Deno.args.length === 0 || Deno.args[0] === 'test') {
+    for (const dir_entry of Deno.readDirSync('.')) {
+        if (!(dir_entry.name.startsWith('test-') && dir_entry.name.endsWith('.json'))) { continue; }
+        const test_name = dir_entry.name.slice(5, -5);
+        if (!(Deno.args.length === 0 || Deno.args.slice(1).some(arg => test_name.includes(arg)))) {
+            continue;
+        }
+
+        console.error(`\x1b[1;34mRunning\x1b[0m test '${test_name}'...`);
+
+        const test_recipe: { url: string } & Recipe = JSON.parse(Deno.readTextFileSync(`./${dir_entry.name}`));
+
+        const url = new URL(test_recipe.url);
+        const importer = await find_importer(url);
+        const current_recipe = await fetch_recipe(importer, url);
+
+        let has_failed = false;
+        compare_recipes(test_recipe, current_recipe, (title, test_value, current_value) => {
+            if (!has_failed) {
+                console.error(`${replace_line_above}\x1b[1;31mFailed\x1b[0m test '${test_name}'`);
+            }
+            has_failed = true;
+            error(`${title}:\n  In Test: ${JSON.stringify(test_value)}\n  Current: ${JSON.stringify(current_value)}`);
+        });
+        if (!has_failed) {
+            console.error(`${replace_line_above}\x1b[1;32mFinished\x1b[0m test '${test_name}'`);
+        }
+    }
+} else if (Deno.args[0] === 'create') {
+    if (Deno.args.length !== 3) { error('Invalid arg count'); Deno.exit(1); }
+
+    const url = new URL(Deno.args[1]);
+    const importer = await find_importer(url);
+    const recipe = await fetch_recipe(importer, url);
+
+    const hostname = url.hostname.startsWith('www.') ? url.hostname.slice(4) : url.hostname;
+    const test_name = `${hostname}-${Deno.args[2]}`;
+    Deno.writeTextFileSync(
+        `./test-${test_name}.json`,
+        JSON.stringify({ url: url, ...recipe }, undefined, 4),
+    );
+
+    console.error(`\x1b[1;32mCreated\x1b[0m test '${test_name}'`);
+} else {
+    error(`Invalid arg '${Deno.args[0]}'`);
+    Deno.exit(1);
+}

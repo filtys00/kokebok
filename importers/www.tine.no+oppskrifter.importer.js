@@ -17,7 +17,7 @@ export function note(page, { extract_content }) {
 
 export function image_urls(page) {
     const el = page.querySelector('script[type="application/ld+json"]');
-    const data = JSON.parse(el.innerText);
+    const data = JSON.parse(el.innerHTML);
     return [data.image[0].url];
 }
 
