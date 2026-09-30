@@ -79,21 +79,25 @@ def export_user_recipes(conn: Connection, user_id: int) -> io.BytesIO:
 
             zip.writestr(f'{name}.txt', _format_recipe(recipe))
 
-            for i, image_file_name in enumerate(recipe.image_file_names):
-                path = f'{user_images_path}/u{user_id}_{image_file_name}'
-                _, ext = os.path.splitext(image_file_name)
-                zip_path = f'Bilde/{name} ({i + 1}){ext}'
-                zip.write(path, zip_path)
-                image_paths[image_file_name] = zip_path
-
+            has_step_image = False
             for i, step in enumerate(recipe.steps):
                 if step.image_file_name is None: continue
+                has_step_image = True
+
                 path = f'{user_images_path}/u{user_id}_{step.image_file_name}'
                 _, ext = os.path.splitext(step.image_file_name)
                 zip_path = f'Bilde/{name} (steg {i + 1}){ext}'
                 zip.write(path, zip_path)
                 image_paths[step.image_file_name] = zip_path
-            
+
+            for i, image_file_name in enumerate(recipe.image_file_names):
+                path = f'{user_images_path}/u{user_id}_{image_file_name}'
+                _, ext = os.path.splitext(image_file_name)
+                zip_path = (f'Bilde/{name}{ext}' if len(recipe.image_file_names) == 1 and not has_step_image
+                            else f'Bilde/{name} ({i + 1}){ext}')
+                zip.write(path, zip_path)
+                image_paths[image_file_name] = zip_path
+
         if len(image_paths) > 0:
             zip.writestr('.maskinlesbart/image_paths.json', json.dumps(image_paths, separators=(',', ':')))
 
