@@ -82,7 +82,7 @@ def export_user_recipes(conn: Connection, user_id: int) -> io.BytesIO:
             for i, image_file_name in enumerate(recipe.image_file_names):
                 path = f'{user_images_path}/u{user_id}_{image_file_name}'
                 _, ext = os.path.splitext(image_file_name)
-                zip_path = f'bilde/{name} ({i + 1}){ext}'
+                zip_path = f'Bilde/{name} ({i + 1}){ext}'
                 zip.write(path, zip_path)
                 image_paths[image_file_name] = zip_path
 
@@ -90,7 +90,7 @@ def export_user_recipes(conn: Connection, user_id: int) -> io.BytesIO:
                 if step.image_file_name is None: continue
                 path = f'{user_images_path}/u{user_id}_{step.image_file_name}'
                 _, ext = os.path.splitext(step.image_file_name)
-                zip_path = f'bilde/{name} (steg {i + 1}){ext}'
+                zip_path = f'Bilde/{name} (steg {i + 1}){ext}'
                 zip.write(path, zip_path)
                 image_paths[step.image_file_name] = zip_path
             
