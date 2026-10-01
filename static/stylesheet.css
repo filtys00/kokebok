@@ -159,7 +159,7 @@ label:has(input[type="file"]:focus-visible) {
         background-color: color-mix(in srgb, var(--primary-color) 20%, white);
     }
     h1 {
-        padding: 0 1rem;
+        padding: 0 2.5rem;
         padding-bottom: 0.1rem;
         border-bottom: 1.5px solid var(--primary-color);
         text-align: center;
@@ -315,7 +315,7 @@ label:has(input[type="file"]:focus-visible) {
             padding: 0;
         }
         h1 {
-            width: calc(100% - 2rem);
+            width: calc(100% - 5rem); /* 5rem = h1 sideways paddings */
             padding-bottom: 0.5rem;
         }
         input, a.button {

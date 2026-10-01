@@ -51,7 +51,7 @@ def route_profile():
     if not 'user_id' in session:
         return redirect(url_for('route_login', redirected_from=request.full_path.removesuffix('?')))
 
-    return render_template('profile.html', logged_in=True)
+    return render_template('profile.html', logged_in=True, username=session['username'])
 
 @app.route('/profile/edit', methods=['GET'])
 def route_profile_edit():
