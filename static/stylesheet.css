@@ -399,7 +399,6 @@ label:has(input[type="file"]:focus-visible) {
     }
     #card {
         width: 100vw !important;
-        height: unset !important;
         padding: 0 !important;
         box-shadow: none !important;
     }
