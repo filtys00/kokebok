@@ -1,0 +1,56 @@
+{
+    "url": "https://oppskrift.klikk.no/budapestrull/5651",
+
+    "name": "Budapestrull",
+    "tags": ["Kake"],
+    "note": "Oppskrift av Anita Bakker",
+    "image_urls": ["https://static.klikk.no/recipe/2015.07.13/55a3b0ca0cf2c6aaf118ba1d/BRIMI_rulle-_kaker-9307 (2)_BIG.jpg&w=3840&q=75"],
+    "ingredient_groups": [
+        {
+            "group_name": null,
+            "ingredients": "6 stk Eggehviter\n3 dl sukker\n1 pk Kakefyll med vaniljesmak, uten koking"
+        },
+        {
+            "group_name": "Fyll",
+            "ingredients": "3 dl kremfløte\n2 ss melis\n2 stk Små bokser hermetiske mandariner"
+        }
+    ],
+    "steps": [
+        {
+            "text": "Pisk eggehviter og sukker til stiv marengs. Vend inn i kakefyllet. Ha deigen i en bakepapirkledd langpanne.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Stek kaken midt i ovnen ved 175 grader i 20 min.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Hvelv kaken på et sukret kjøkkenhåndkle eller bakepapir. Fjern bakepapiret (som langpannen var kledd med) og avkjøl kaken med den varme langpannen over.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Pisk kremfløte og melis til krem. La mandarinene renne godt av og hakk dem opp i små biter.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Bland mandarinene inn i kremen.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Bre fyllet over den kalde kaken. Rull sammen kaken fra langsiden og legg den på et fat.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        }
+    ]
+}
