@@ -20,7 +20,8 @@ Deno.readTextFileSync('../static/importer.js')
 async function fetch_recipe(importer: Importer, url: URL): Promise<Recipe> {
     const response = await fetch(url);
     const response_text = await response.text();
-    const page = new JSDOM(response_text).window.document;
+    const dom = new JSDOM(response_text);
+    const page = dom.window.document;
 
     return {
         name: importer.name(page, functions),
@@ -120,7 +121,14 @@ if (Deno.args.length === 0 || Deno.args[0] === 'test') {
 
         const url = new URL(test_recipe.url);
         const importer = await find_importer(url);
-        const current_recipe = await fetch_recipe(importer, url);
+
+        let current_recipe: Recipe;
+        try {
+            current_recipe = await fetch_recipe(importer, url);
+        } catch (e) {
+            error('Error in importer function');
+            throw e;
+        }
 
         let has_failed = false;
         compare_recipes(test_recipe, current_recipe, (title, test_value, current_value) => {
