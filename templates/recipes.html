@@ -360,7 +360,7 @@
 
         <h3>Framgangsmåte:</h3>
         <ol id="steps" :style="{ 'padding-left': `${recipe.steps.length.toString().length + 1}ch` }">
-            <li v-for="step in recipe.steps" @click="step_toggle_done(step)" :class="{ done: step.done }">
+            <li v-for="step in recipe.steps" @click="step_toggle_done(step)" :class="{ done: step.done, all_done: step.all_done }">
                 <h4 v-if="step.title" @click.stop class="title">{{step.title}}</h4>
                 <p>{{step.text}}</p>
                 <img v-if="step.image_file_name" :src="`/api/image/${step.image_file_name}?user_id=${recipe.user_id}`">

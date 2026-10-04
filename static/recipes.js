@@ -620,6 +620,18 @@ Vue.createApp({
         step_toggle_done(step) {
             if (document.getSelection().toString()) { return; }
             step.done = !step.done;
+
+            // Mark steps with title as 'all_done', when all under title is done
+            let title_step = null;
+            for (const s of this.recipe.steps) {
+                if (s.title) {
+                    title_step = s;
+                    title_step.all_done = true;
+                }
+                if (!s.done && title_step) {
+                    title_step.all_done = false;
+                }
+            }
         },
 
         /** Share recipe. */
