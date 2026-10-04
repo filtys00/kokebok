@@ -405,7 +405,7 @@ label:has(input[type="file"]:focus-visible) {
     #card #tags, #card #note, #card .tip {
         print-color-adjust: exact;
     }
-    #card #metadata .buttons {
+    #card #metadata .buttons, #card #keep-screen-awake {
         display: none !important;
     }
     #card #images {
@@ -932,6 +932,30 @@ label:has(input[type="file"]:focus-visible) {
 }
 #card #add-image:hover {
     background-color: color-mix(in srgb, var(--primary-color) 40%, white);
+}
+
+/* Keep screen awake button */
+
+#keep-screen-awake {
+    display: flex;
+    justify-content: center;
+}
+
+#keep-screen-awake button {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+
+    transition: all 100ms ease-in;
+}
+
+#keep-screen-awake button.enabled {
+    background-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
+    box-shadow: 0 0 0.5rem color-mix(in srgb, var(--primary-color-dark) 20%, transparent);
+
 }
 
 /* Ingredients and steps */

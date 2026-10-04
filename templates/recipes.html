@@ -350,6 +350,12 @@
             </li>
         </ol>
 
+        <div id="keep-screen-awake">
+            <button :class="{ enabled: wake_lock !== null }" @click="toggle_screen_awake()">
+                Hald skjermen på
+            </button>
+        </div>
+
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
             <template v-for="{ group_name, ingredients } in recipe.ingredient_groups">

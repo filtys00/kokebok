@@ -85,6 +85,11 @@ Vue.createApp({
              * @type {Recipe} */
             recipe: null,
 
+            /** Wake Lock to keep the screen awake.  
+             *  Is set to `'released'` when the browser releases the wake lock.
+             * @type {WakeLockSentinel|'released'|null} */
+            wake_lock: null,
+
             /** Recipe that is pending to be uploaded to the server.
              * @type {PendingRecipe} */
             pending_recipe: null,
@@ -634,6 +639,18 @@ Vue.createApp({
             }
         },
 
+        /** Toggle weather to keep the screen awake, using a
+         *  [Screen Wake Lock](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API). */
+        async toggle_screen_awake() {
+            if (this.wake_lock === null || this.wake_lock === 'released') {
+                this.wake_lock = await navigator.wakeLock.request();
+                this.wake_lock.onrelease = () => { this.wake_lock = 'released'; }
+            } else {
+                await this.wake_lock.release();
+                this.wake_lock = null;
+            }
+        },
+
         /** Share recipe. */
         async recipe_share() {
             let title = `Oppskrift på ${this.recipe.name[0].toLowerCase()}${this.recipe.name.slice(1)}`;
@@ -832,6 +849,14 @@ Vue.createApp({
                 hide_recipes();
             }
         },
+
+        async visibilitychange_event_listener() {
+            if (document.hidden) { return; }
+
+            if (this.wake_lock === 'released') {
+                this.toggle_screen_awake();
+            }
+        },
     },
     watch: {
         recipe(value) {
@@ -891,11 +916,13 @@ Vue.createApp({
         window.addEventListener('keydown', this.keydown_event_listener);
         window.addEventListener('popstate', this.popstate_event_listener);
         window.addEventListener('beforeunload', this.beforeunload_event_listener);
+        window.addEventListener('visibilitychange', this.visibilitychange_event_listener);
     },
     destroyed() {
         window.removeEventListener('keydown', this.keydown_event_listener);
         window.removeEventListener('popstate', this.popstate_event_listener);
         window.removeEventListener('beforeunload', this.beforeunload_event_listener);
+        window.removeEventListener('visibilitychange', this.visibilitychange_event_listener);
     },
 })
 .directive('focus-if', {
