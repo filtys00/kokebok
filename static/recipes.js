@@ -85,6 +85,10 @@ Vue.createApp({
              * @type {Recipe} */
             recipe: null,
 
+            /** Constant for weather the browser supports the
+             *  [Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API).
+             * @type {boolean} */
+            supports_wake_lock: !!navigator.wakeLock,
             /** Wake Lock to keep the screen awake.  
              *  Is set to `'released'` when the browser releases the wake lock.
              * @type {WakeLockSentinel|'released'|null} */

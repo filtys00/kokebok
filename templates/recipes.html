@@ -350,7 +350,7 @@
             </li>
         </ol>
 
-        <div id="keep-screen-awake">
+        <div id="keep-screen-awake" v-if="supports_wake_lock">
             <button :class="{ enabled: wake_lock !== null }" @click="toggle_screen_awake()">
                 Hald skjermen på
             </button>
