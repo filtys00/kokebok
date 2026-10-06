@@ -31,6 +31,8 @@ def _format_recipe(recipe: Recipe) -> str:
         text += 'Sist endra den ' + _format_timestamp(recipe.time_changed) + '\n'
     if (recipe.note):
         text += '\nNotat:\n' + recipe.note + '\n'
+    if (len(recipe.image_file_names) > 0):
+        text += '\n[har ' + str(len(recipe.image_file_names)) + ' bilete]\n'
     text += '\nIngrediensar:\n'
     for group_name, ingredients in recipe.ingredient_groups:
         if group_name:
@@ -46,6 +48,8 @@ def _format_recipe(recipe: Recipe) -> str:
         text += '\n' + str(i) + '.\n' + step.text
         if step.tip:
             text += '\n\nRåd:\n' + step.tip
+        if (step.image_file_name):
+            text += '\n\n[har bilete]'
         i += 1
     return text + '\n'
 
