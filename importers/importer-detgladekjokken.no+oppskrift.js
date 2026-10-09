@@ -40,6 +40,6 @@ export function ingredient_groups(page, { extract_content }) {
 export function steps(page, { extract_content }) {
     const els = page.querySelectorAll('.directions-list > li');
     return [...els].map(el => {
-        return { text: extract_content(el), title: null, tip: null, image: null };
+        return { text: extract_content(el), title: null, tip: null, image_url: null };
     });
 }
