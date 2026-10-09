@@ -800,6 +800,40 @@ Vue.createApp({
             }
         },
 
+        /** Prompt for an URL, download it, and push it to the list of images. */
+        async add_image_from_url() {
+            const url_text = window.prompt('Lim inn lenka til biletet:');
+            if (!url_text) { return; }
+            let url;
+            try {
+                url = new URL(url_text);
+            } catch (e) {
+                console.error(`Invalid URL '${url}'`);
+                this.errors.push({ message: 'Kan ikkje lasta ned bilete: ugyldig nettadresse', error: e });
+                return;
+            }
+
+            const response = await fetch('/api/reverseproxy/' + url, { headers: { 'Accept': 'image/*' } });
+            if (response.status >= 400) {
+                console.error(`Could not download image from '${url}': HTTP ${response.status}`);
+                this.errors.push({
+                    message: response.status === 404 ? 'Klarte ikkje lasta ned bilete: fann ikkje biletet'
+                                                     : 'Klarte ikkje lasta ned bilete'
+                });
+                return;
+            }
+            const blob = await response.blob();
+            if (!blob.type.startsWith('image/')) {
+                console.error(`Image from '${url}' has MIME type '${blob.type}'`);
+                this.errors.push({ message: 'Kan ikkje lasta ned bilete: lenka fører ikkje til eit bilete' });
+                return;
+            }
+
+            const image = {};
+            this.set_image_file(image, blob);
+            this.pending_recipe.images.push(image);
+        },
+
         // Listeners
 
         async keydown_event_listener(e) {

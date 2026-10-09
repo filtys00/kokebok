@@ -836,7 +836,6 @@ label:has(input[type="file"]:focus-visible) {
 }
 #card:not(.editing) :is(#images, #steps) img,
 #card.editing #images > li,
-#card.editing #images #add-image,
 #card.editing #steps .image {
     width: fit-content;
     width: auto;
@@ -844,10 +843,6 @@ label:has(input[type="file"]:focus-visible) {
     max-height: 20ch;
     border-radius: 0.5rem;
     overflow-x: hidden;
-}
-#card.editing #images li:has(#add-image > input:focus-visible) {
-    padding: 2px 0;
-    overflow-x: unset;
 }
 
 #card.editing #images > li,
@@ -913,25 +908,28 @@ label:has(input[type="file"]:focus-visible) {
 #card.editing #steps .image .buttons {
     grid-template: auto 7ch auto / auto 7ch 7ch auto;
 }
-#card #add-image {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: color-mix(in srgb, var(--primary-color) 30%, white);
 
-    color: white;
-    font-weight: bold;
-    font-size: 1.5rem;
-
-    img {
-        width: 70%;
-        height: 70%;
-        filter: invert(1);
-    }
+#images + #add-image-buttons {
+    margin-top: 0.5rem;
 }
-#card #add-image:hover {
-    background-color: color-mix(in srgb, var(--primary-color) 40%, white);
+#add-image-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+#add-image-buttons > * {
+    flex-grow: 1;
+    width: 0; /* Make buttons grow to the same width */
+
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+
+    font-size: 1rem;
+    text-align: center;
+
+    background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
+}
+#add-image-buttons > *:hover {
+    background-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
 }
 
 /* Keep screen awake button */

@@ -171,7 +171,7 @@
             </textarea>
         </div>
 
-        <ol id="images">
+        <ol id="images" v-if="pending_recipe.images.length > 0">
             <li v-for="(image, i) in pending_recipe.images" :class="{ single: pending_recipe.images.length === 1 }">
                 <div class="content">
                     <img :src="image.image_url ?? `/api/image/${image.image_file_name}`">
@@ -201,18 +201,20 @@
                     </button>
                 </div>
             </li>
-            <li>
-                <label id="add-image" title="Legg til bilete">
-                    <input type="file" accept="image/*;capture=camera" @input="e => {
-                        const image = {};
-                        set_image_file(image, e.target.files[0]);
-                        pending_recipe.images.push(image);
-                    }">
-                    <img src="/static/icons/add_photo_alternate.svg">
-                    Legg til bilete
-                </label>
-            </li>
         </ol>
+        <div id="add-image-buttons">
+            <label title="Legg til bilete">
+                <input type="file" accept="image/*;capture=camera" @input="e => {
+                    const image = {};
+                    set_image_file(image, e.target.files[0]);
+                    pending_recipe.images.push(image);
+                }">
+                Legg til bilete
+            </label>
+            <button type="button" title="Legg til bilete frå nettstad" @click="add_image_from_url()">
+                Legg til bilete frå URL
+            </button>
+        </div>
 
         <h3>Ingrediensar:</h3>
         <ol id="ingredients">
