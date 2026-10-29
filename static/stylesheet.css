@@ -648,6 +648,7 @@ label:has(input[type="file"]:focus-visible) {
     width: 65ch; /* Recommended line width is about 60-70 characters. */
     padding: 1rem;
     font-size: 1.1rem;
+    overflow-wrap: break-word;
 }
 #card:not(.editing)  > :not(ol, :first-child),
 #card.editing > form > :not(ol, :first-child) {
