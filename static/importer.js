@@ -44,6 +44,50 @@ function extract_src(el) {
     }
 }
 
+function query_content(page, query, multiline) {
+    const el = page.querySelector(query);
+    if (!el) { return null; }
+    return extract_content(el, multiline);
+}
+
+function query_contents(page, query) {
+    const els = page.querySelectorAll(query);
+    return [...els].map(el => extract_content(el));
+}
+
+function query_src(page, query) {
+    const el = page.querySelector(query);
+    if (!el) { return null; }
+    return extract_src(el);
+}
+
+function query_srcs(page, query) {
+    const els = page.querySelectorAll(query);
+    return [...els].map(el => extract_src(el));
+}
+
+function query_titled_contents(page, query, multiline_or_is_title, maybe_is_title) {
+    const multiline = maybe_is_title ? multiline_or_is_title : undefined;
+    const is_title = maybe_is_title ?? multiline_or_is_title;
+
+    const els = page.querySelectorAll(query);
+    const groups = [];
+    let current_title = null;
+    let contents = [];
+    for (const el of els) {
+        if (is_title(el)) {
+            if (contents.length > 0) { groups.push({ title: current_title, contents }); }
+            current_title = extract_content(el, multiline);
+            contents = [];
+            continue;
+        }
+        contents.push(extract_content(el, multiline));
+    }
+    if (contents.length > 0) { groups.push({ title: current_title, contents }); }
+
+    return groups;
+}
+
 /** Returns a list of websites that can be imported from.
  * @returns {string[]} list of primary parts of the URL hostname */
 async function supported_websites() {
@@ -71,7 +115,12 @@ async function fetch_recipe(url) {
         return new File([await response.blob()], url.split('/').at(-1));
     }
 
-    const args = [page, { extract_content, extract_src }];
+    const args = [page, {
+        extract_content, extract_src,
+        query_content, query_contents,
+        query_src, query_srcs,
+        query_titled_contents,
+    }];
 
     return {
         name: importer.name(...args),

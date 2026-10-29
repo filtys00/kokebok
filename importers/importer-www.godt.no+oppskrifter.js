@@ -1,24 +1,7 @@
-export function is_disabled() { return false; }
-
-export function name(page, { extract_content }) {
-    const el = page.querySelector('h1');
-    return el ? extract_content(el) : null;
-}
-
-export function tags(page, { extract_content }) {
-    const els = page.querySelectorAll('a[variant="tag"]');
-    return [...els].map(el => extract_content(el));
-}
-
-export function note(page, { extract_content }) {
-    const el = page.querySelector(':has(> h1) p');
-    return el ? extract_content(el, true) : null;
-}
-
-export function image_urls(page, { extract_src }) {
-    const els = page.querySelectorAll('figure img');
-    return [...els].map(el => extract_src(el));
-}
+export function name(page, { query_content })    { return  query_content(page, 'h1'); }
+export function tags(page, { query_contents })   { return query_contents(page, 'a[variant="tag"]'); }
+export function note(page, { query_content })    { return  query_content(page, ':has(> h1) p', true); }
+export function image_urls(page, { query_srcs }) { return     query_srcs(page, 'figure img'); }
 
 export function ingredient_groups(page, { extract_content }) {
     const els = page.querySelectorAll('div:has(> #addIngredients) :is(h3, ul)');

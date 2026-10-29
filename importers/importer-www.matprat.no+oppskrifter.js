@@ -1,24 +1,7 @@
-export function is_disabled() { return false; }
-
-export function name(page, { extract_content }) {
-    const el = page.querySelector('h1');
-    return el ? extract_content(el) : null;
-}
-
-export function tags(page, { extract_content }) {
-    const els = page.querySelectorAll('a.caption--S');
-    return [...els].map(el => extract_content(el));
-}
-
-export function note(page, { extract_content }) {
-    const el = page.querySelector('h1 ~ div p');
-    return el ? extract_content(el, true) : null;
-}
-
-export function image_urls(page, { extract_src }) {
-    const els = page.querySelectorAll(':has(> h1) + div img');
-    return [...els].map(el => extract_src(el));
-}
+export function name(page, { query_content })    { return  query_content(page, 'h1'); }
+export function tags(page, { query_contents })   { return query_contents(page, 'a.caption--S'); }
+export function note(page, { query_content })    { return  query_content(page, 'h1 ~ div p', true); }
+export function image_urls(page, { query_srcs }) { return     query_srcs(page, ':has(> h1) + div img'); }
 
 export function ingredient_groups(page, { extract_content }) {
     const els = page.querySelectorAll('#ingredients li:has(> ul)');
@@ -33,15 +16,12 @@ export function ingredient_groups(page, { extract_content }) {
     });
 }
 
-export function steps(page, { extract_content }) {
-    const el = page.querySelector('#instructions ol');
-    return [...el.children].map(el => {
-        const text_el = el.querySelector('label > span:last-child > span:last-child');
-        const tip_el = el.querySelector('label + div');
+export function steps(page, { query_content }) {
+    return [...page.querySelector('#instructions ol').children].map(el => {
         return {
-            text: extract_content(text_el, true),
+            text: query_content(el, 'label > span:last-child > span:last-child', true),
             title: null,
-            tip: tip_el ? extract_content(tip_el, true) : null,
+            tip: query_content(el, 'label + div', true),
             image_url: null,
         };
     });

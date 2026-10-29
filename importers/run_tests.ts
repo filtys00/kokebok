@@ -12,10 +12,10 @@ type Recipe = {
     steps: ReturnType<Importer['steps']>;
 }
 
-const functions: Record<string, unknown> = {};
-Deno.readTextFileSync('../static/importer.js')
-    .matchAll(/^function (.+?)\([\s\S]+?^}$/gm)
-    .forEach(match => { functions[match[1]] = eval(match[0] + match[1]); });
+const matches = [...Deno.readTextFileSync('../static/importer.js').matchAll(/^function (.+?)\([\s\S]+?^}$/gm)];
+const code = matches.map(m => m[0]).join('\n')
+           + '\n({ ' + matches.map(m => m[1]).join(', ') + ' })';
+const functions: Record<string, unknown> = eval(code);
 
 async function fetch_recipe(importer: Importer, url: URL): Promise<Recipe> {
     const response = await fetch(url);

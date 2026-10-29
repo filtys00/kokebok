@@ -1,52 +1,22 @@
-export function name(page, { extract_content }) {
-    const el = page.querySelector('h1');
-    return el ? extract_content(el) : null;
+export function name(page, { query_content })  { return  query_content(page, 'h1'); }
+export function tags(page, { query_contents }) { return query_contents(page, '.recipe_attributes a'); }
+export function note(page, { query_content })
+    { return query_content(page, '.recipe_chef')?.replace(':', ''); }
+
+export function image_urls(page, { query_srcs }) {
+    return query_srcs(page, '.recipe_image img')
+        .map(url => decodeURIComponent(url.slice('/_next/image?url='.length)));
 }
 
-export function tags(page, { extract_content }) {
-    const els = page.querySelectorAll('.recipe_attributes a');
-    return [...els].map(el => extract_content(el));
-}
-
-export function note(page, { extract_content }) {
-    const el = page.querySelector('.recipe_chef');
-    return el ? extract_content(el).replace(':', '') : null;
-}
-
-export function image_urls(page, { extract_src }) {
-    const els = page.querySelectorAll('.recipe_image img');
-    return [...els].map(el => decodeURIComponent(extract_src(el).slice('/_next/image?url='.length)));
-}
-
-export function ingredient_groups(page, { extract_content }) {
-    const els = page.querySelectorAll('.recipe_ingredients_table > *');
-    const ingredient_groups = [];
-    let group_name = null;
-    let ingredients = "";
-    for (const el of els) {
-        if (el.tagName === 'H3') {
-            if (ingredients.length !== 0) { ingredient_groups.push({ group_name, ingredients }); }
-            group_name = extract_content(el).slice(0, -1);
-            ingredients = "";
-            continue;
-        }
-        if (ingredients.length !== 0) { ingredients += '\n'; }
-        ingredients += extract_content(el);
-    }
-    if (ingredients.length !== 0) { ingredient_groups.push({ group_name, ingredients }); }
-    return ingredient_groups;
-}
-
-export function steps(page, { extract_content }) {
-    const els = page.querySelectorAll('.recipe_approach_table > div > div');
-    const steps = [];
-    for (const el of els) {
-        steps.push({
-            text: extract_content(el),
-            title: null,
-            tip: null,
-            image_url: null,
+export function ingredient_groups(page, { query_titled_contents }) {
+    return query_titled_contents(page, '.recipe_ingredients_table > *', el => el.tagName === 'H3')
+        .map(({ title, contents }) => {
+            return { group_name: title?.slice(0, -1) ?? null, ingredients: contents.join('\n') };
         });
-    }
-    return steps;
+}
+
+export function steps(page, { query_contents }) {
+    return query_contents(page, '.recipe_approach_table > div > div').map(text => {
+        return { text, title: null, tip: null, image_url: null }
+    });
 }

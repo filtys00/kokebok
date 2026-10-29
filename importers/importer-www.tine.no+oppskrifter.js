@@ -1,19 +1,7 @@
-export function is_disabled() { return false; }
-
-export function name(page, { extract_content }) {
-    const el = page.querySelector('section h1');
-    return el ? extract_content(el) : null;
-}
-
-export function tags(page, { extract_content }) {
-    const els = page.querySelectorAll('#main-content > section:nth-of-type(2) > div:nth-of-type(3) a');
-    return [...els].map(el => extract_content(el));
-}
-
-export function note(page, { extract_content }) {
-    const el = page.querySelector('section h1 ~ p');
-    return el ? extract_content(el, true) : null;
-}
+export function name(page, { query_content }) { return query_content(page, 'section h1'); }
+export function tags(page, { query_contents })
+    { return query_contents(page, '#main-content > section:nth-of-type(2) > div:nth-of-type(3) a'); }
+export function note(page, { query_content }) { return query_content(page, 'section h1 ~ p', true); }
 
 export function image_urls(page) {
     const el = page.querySelector('script[type="application/ld+json"]');
@@ -34,18 +22,15 @@ export function ingredient_groups(page, { extract_content }) {
     });
 }
 
-export function steps(page, { extract_content }) {
+export function steps(page, { query_content }) {
     const steps = []
     for (const section_el of page.querySelectorAll('#main-content :has(> ol)')) {
-        const title_el = section_el.querySelector('h3');
-        const title = section_el.children.length > 1 && title_el ? extract_content(title_el) : null;
+        const title = section_el.children.length > 1 ? query_content(section_el, 'h3') : null;
 
         let first = true;
         for (const step_el of section_el.querySelector('ol').children) {
-            const tip_el = step_el.querySelector('article h3 + *');
-            const tip = tip_el ? extract_content(tip_el, true) : null;
-            const text_el = step_el.querySelector('label p');
-            const text = extract_content(text_el, true).replace(/^\d+\. /, '');
+            const tip = query_content(step_el, 'article h3 + *', true);
+            const text = query_content(step_el, 'label p', true).replace(/^\d+\. /, '');
             steps.push({ text, title: first ? title : null, tip, image_url: null });
             if (first) { first = false; }
         }
