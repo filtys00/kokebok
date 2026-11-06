@@ -9,11 +9,33 @@ from werkzeug.datastructures import FileStorage
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
-database_path = os.getenv('DATA_PATH', './data') + '/database.sqlite'
-user_images_path = os.getenv('DATA_PATH', './data') + '/user_images'
+data_path = os.getenv('DATA_PATH', './data')
+database_path = data_path + '/database.sqlite'
+user_images_path = data_path + '/user_images'
+custom_importers_path = data_path + '/importers'
 
 def create_db_connection() -> Connection:
     return connect(database_path)
+
+def ensure_init():
+    """Ensure that data paths and evironmental variables are correct."""
+
+    if os.getenv('DATA_PATH') is None: raise LookupError('Environmental variable \'DATA_PATH\' is missing')
+    if os.getenv('SECRET_KEY') is None: raise LookupError('Environmental variable \'SECRET_KEY\' is missing')
+    if os.getenv('PEPPER') is None: raise LookupError('Environmental variable \'PEPPER\' is missing')
+
+    if not os.path.exists(data_path):
+        raise FileNotFoundError(f'Data path \'{data_path}\' does not exist')
+    if not os.path.isdir(data_path):
+        raise FileNotFoundError(f'Data path \'{data_path}\' does not exist')
+
+    if not os.path.exists(database_path):
+        with connect(database_path) as conn:
+            with open('./tables.sql', 'r') as file: sql = file.read()
+            conn.executescript(sql)
+
+    if not os.path.exists(user_images_path): os.mkdir(user_images_path)
+    if not os.path.exists(custom_importers_path): os.mkdir(custom_importers_path)
 
 class IngredientGroup(NamedTuple):
     group_name: str|None

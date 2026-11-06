@@ -7,7 +7,6 @@ from urllib.parse import SplitResult, urlsplit
 import warnings
 
 from dotenv import load_dotenv
-load_dotenv()
 from flask import (
     Response, Flask,
     g, request, session,
@@ -16,6 +15,9 @@ from flask import (
 
 from db import *
 from export import export_user_recipes, import_user_recipes
+
+load_dotenv()
+ensure_init()
 
 app = Flask(__name__)
 app.permanent_session_lifetime = datetime.timedelta(days=30)
@@ -314,7 +316,6 @@ def api_reverse_proxy(url: str):
     return flask_response, requests_response.status_code
 
 builtin_importers_path = './importers'
-custom_importers_path = os.getenv('DATA_PATH', './data') + '/importers'
 
 @app.route('/api/importers', methods=['GET'])
 def api_importers():
