@@ -12,6 +12,9 @@ from werkzeug.utils import secure_filename
 database_path = os.getenv('DATA_PATH', './data') + '/database.sqlite'
 user_images_path = os.getenv('DATA_PATH', './data') + '/user_images'
 
+def create_db_connection() -> Connection:
+    return connect(database_path)
+
 class IngredientGroup(NamedTuple):
     group_name: str|None
     ingredients: str
@@ -21,6 +24,47 @@ class Step(NamedTuple):
     title: str|None = None
     tip: str|None = None
     image_file_name: str|None = None
+
+class Recipe(NamedTuple):
+    id: int
+    user_id: int
+    name: str
+    note: str|None
+    tags: set[str]
+    image_file_names: list[str]
+    ingredient_groups: list[IngredientGroup]
+    steps: list[Step]
+    time_created: int
+    time_changed: int
+
+    def to_json_dict(self) -> dict[str, Any]:
+        """Returns a dict that are meant to be serialized into JSON."""
+
+        def map_ingredient_group(group: IngredientGroup) -> dict[str, Any]:
+            return {
+                'group_name': group.group_name,
+                'ingredients': group.ingredients,
+            }
+        def map_step(step: Step) -> dict[str, Any]:
+            return {
+                'text': step.text,
+                'title': step.title,
+                'tip': step.tip,
+                'image_file_name': step.image_file_name,
+            }
+        object: dict[str, Any] = {
+            'id': self.id,
+            'user_id': self.user_id,
+            'name': self.name,
+            'note': self.note,
+            'tags': list(self.tags),
+            'image_file_names': self.image_file_names,
+            'ingredient_groups': list(map(map_ingredient_group, self.ingredient_groups)),
+            'steps': list(map(map_step, self.steps)),
+            'time_created': self.time_created,
+            'time_changed': self.time_changed,
+        }
+        return object
 
 class NewRecipe(NamedTuple):
     name: str
@@ -127,50 +171,6 @@ class NewRecipe(NamedTuple):
             time_created = self.time_created,
             time_changed = self.time_changed,
         )
-
-class Recipe(NamedTuple):
-    id: int
-    user_id: int
-    name: str
-    note: str|None
-    tags: set[str]
-    image_file_names: list[str]
-    ingredient_groups: list[IngredientGroup]
-    steps: list[Step]
-    time_created: int
-    time_changed: int
-
-    def to_json_dict(self) -> dict[str, Any]:
-        """Returns a dict that are meant to be serialized into JSON."""
-
-        def map_ingredient_group(group: IngredientGroup) -> dict[str, Any]:
-            return {
-                'group_name': group.group_name,
-                'ingredients': group.ingredients,
-            }
-        def map_step(step: Step) -> dict[str, Any]:
-            return {
-                'text': step.text,
-                'title': step.title,
-                'tip': step.tip,
-                'image_file_name': step.image_file_name,
-            }
-        object: dict[str, Any] = {
-            'id': self.id,
-            'user_id': self.user_id,
-            'name': self.name,
-            'note': self.note,
-            'tags': list(self.tags),
-            'image_file_names': self.image_file_names,
-            'ingredient_groups': list(map(map_ingredient_group, self.ingredient_groups)),
-            'steps': list(map(map_step, self.steps)),
-            'time_created': self.time_created,
-            'time_changed': self.time_changed,
-        }
-        return object
-
-def create_db_connection() -> Connection:
-    return connect(database_path)
 
 # Recipe functions
 
