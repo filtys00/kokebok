@@ -986,6 +986,9 @@ label:has(input[type="file"]:focus-visible) {
 }
 
 #card #ingredients {
+    li {
+        min-height: 1lh;
+    }
     h4 {
         margin-top: 0.5rem;
     }
@@ -1042,6 +1045,9 @@ label:has(input[type="file"]:focus-visible) {
         margin-bottom: 0.2rem;
         font-size: 1rem;
         text-align: center;
+    }
+    li p {
+        white-space: pre-wrap;
     }
     li.done > :not(h4), li.done::marker, li.all_done > h4 {
         --primary-color: #D0D0D0;
