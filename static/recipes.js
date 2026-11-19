@@ -287,7 +287,7 @@ Vue.createApp({
         },
 
         /** Save the pending recipe to the server.
-         * @returns {number} the ID of the saved recipe */
+         * @returns {Promise<number>} the ID of the saved recipe */
         async upload_pending_recipe() {
             try {
                 const form_data = new FormData();
