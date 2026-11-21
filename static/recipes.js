@@ -97,6 +97,9 @@ Vue.createApp({
             /** Recipe that is pending to be uploaded to the server.
              * @type {PendingRecipe} */
             pending_recipe: null,
+            /** The tag the selected recipe is under if `group_by_tag` is true.
+             * @type {string?} */
+            selected_recipe_tag: null,
 
             /** Search string for the recipe list.
              * @type {string} */
@@ -421,8 +424,9 @@ Vue.createApp({
 
         // Other
 
-        /** Get a list of recipes filtered according to the settings.
-         * @returns {({ tag: string }|{ id: number, name: string })[]} */
+        /** Get a list of recipes filtered according to the settings.  
+         * The tag of recipes when `group_by_tag` is `true` may be random.
+         * @returns {({ tag: string }|{ id: number, name: string, tag: string? })[]} */
         filtered_recipes() {
             const search_lowercase = this.search.toLowerCase();
             let recipes = this.recipes.filter(recipe => recipe.name.toLowerCase().includes(search_lowercase));
@@ -443,9 +447,10 @@ Vue.createApp({
             }
 
             if (this.group_by_tag) {
+                /** @type {{ tag: string?, recipes: Recipe[] }[]} */
                 const tag_groups = [];
                 for (const recipe of recipes) {
-                    for (const tag of recipe.tags.length > 0 ? recipe.tags : ['Utan etikett']) {
+                    for (const tag of recipe.tags.length ? recipe.tags : [null]) {
                         let group = tag_groups.find(group => group.tag === tag);
                         if (!group) {
                             group = { tag, recipes: [] };
@@ -454,7 +459,16 @@ Vue.createApp({
                         group.recipes.push(recipe);
                     }
                 }
-                recipes = tag_groups.flatMap(group => [{ tag: group.tag }, ...group.recipes]);
+                recipes = tag_groups.flatMap(group => {
+                    const recipes = group.recipes.map(recipe => {
+                        return { ...recipe, tag: group.tag };
+                    });
+                    return [{ tag: group.tag ?? 'Utan etikett' }, ...recipes];
+                });
+            } else {
+                recipes = recipes.map(recipe => {
+                    return { ...recipe, tag: recipe.tags.length ? recipe.tags[0] : null };
+                });
             }
 
             return recipes;
@@ -518,13 +532,15 @@ Vue.createApp({
         // Actions
 
         /** Open `recipe_id`.
-         * @param {number} recipe_id */
-        async recipe_open(recipe_id) {
+         * @param {number} recipe_id
+         * @param {string?} tag tag that the recipe was opened under */
+        async recipe_open(recipe_id, tag) {
             await this.ensure_dialogs_are_closed(async () => {
                 await this.while_loading(async () => {
                     // Push history before the tab title changes, so the history entry has the correct title.
                     window.history.pushState(null, '', `?recipe=${recipe_id}`);
                     await this.update_recipe(recipe_id);
+                    this.selected_recipe_tag = tag;
                 });
             });
         },
@@ -949,6 +965,12 @@ Vue.createApp({
             await this.while_loading(async () => {
                 await this.update_recipe(recipe_id);
             });
+        }
+
+        if (this.recipe) {
+            const tag = this.filtered_recipes()
+                .find(r => !('id' in r) && this.recipe.tags.includes(r.tag))?.tag ?? null;
+            this.selected_recipe_tag = tag;
         }
 
         window.addEventListener('keydown', this.keydown_event_listener);

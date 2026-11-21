@@ -574,6 +574,9 @@ label:has(input[type="file"]:focus-visible) {
     a:hover, a.selected {
         background-color: color-mix(in srgb, var(--primary-color) 20%, transparent);
     }
+    a.indirectly.selected:not(:hover) {
+        background-color: color-mix(in srgb, var(--primary-color) 8%, transparent);
+    }
 }
 #list-buttons {
     position: relative;
