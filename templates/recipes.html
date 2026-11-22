@@ -99,7 +99,9 @@
     </div>
 
     <ol :class="{ center: !recipes.length }">
-        <li v-for="{ id, name, tag } in filtered_recipes()">
+        <li v-for="{ id, name, tag } in filtered_recipes()" v-scroll-into-view-if="
+            (pending_recipe ?? recipe)?.id === id && !(group_by_tag && tag !== selected_recipe_tag)
+        ">
             <h3 v-if="!id" :title="tag">{{tag}}</h3>
             <a v-else
                :title="name"

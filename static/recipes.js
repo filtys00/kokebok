@@ -987,6 +987,15 @@ Vue.createApp({
 .directive('focus-if', {
     mounted: (el, { value }) => { if (value) { el.focus(); } },
 })
+.directive('scroll-into-view-if', (el, { value, oldValue }) => {
+    if (value && !oldValue) {
+        el.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+            container: 'nearest',
+        });
+    }
+})
 .directive('dialog-show', (el, { value, oldValue }) => {
     if (value && !oldValue) {
         el.show();
