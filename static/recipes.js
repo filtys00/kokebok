@@ -65,35 +65,19 @@ const NEW_RECIPE_TEMPLATE = {
 Vue.createApp({
     data() {
         return {
-            /** Weather the loading spinner is visible.
-             * @type {'hidden'|'pending'|'visible'} */
-            loading: 'hidden',
-            /** Confirmation request for the user.
-             * @type {{ question: string, yes_action: () => Promise<void>, no_action: () => Promise<void> }?} */
-            confirm: null,
-
+            /** List of all users.
+             * @type {{ name: string, id: number }[]} */
+            users: [],
             /** List of all recipes owned by the logged in user.
              * @type {RecipeSummary[]} */
             recipes: [],
             /** List of all tags used by logged in user.
              * @type {string[]} */
             tags: [],
-            /** List of all users.
-             * @type {{ name: string, id: number }[]} */
-            users: [],
+
             /** Selected recipe.
              * @type {Recipe} */
             recipe: null,
-
-            /** Constant for weather the browser supports the
-             *  [Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API).
-             * @type {boolean} */
-            supports_wake_lock: !!navigator.wakeLock,
-            /** Wake Lock to keep the screen awake.  
-             *  Is set to `'released'` when the browser releases the wake lock.
-             * @type {WakeLockSentinel|'released'|null} */
-            wake_lock: null,
-
             /** Recipe that is pending to be uploaded to the server.
              * @type {PendingRecipe} */
             pending_recipe: null,
@@ -120,6 +104,21 @@ Vue.createApp({
              * @type {{ name: string, id: number }?} */
             selected_cookbook: null,
 
+            /** Constant for weather the browser supports the
+             *  [Screen Wake Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API).
+             * @type {boolean} */
+            supports_wake_lock: !!navigator.wakeLock,
+            /** Wake Lock to keep the screen awake.  
+             *  Is set to `'released'` when the browser releases the wake lock.
+             * @type {WakeLockSentinel|'released'|null} */
+            wake_lock: null,
+
+            /** Weather the loading spinner is visible.
+             * @type {'hidden'|'pending'|'visible'} */
+            loading: 'hidden',
+            /** Confirmation request for the user.
+             * @type {{ question: string, yes_action: () => Promise<void>, no_action: () => Promise<void> }?} */
+            confirm: null,
             /** List of error messages.
              * @type {{ message: string, error?: Error }[]} */
             errors: [],
