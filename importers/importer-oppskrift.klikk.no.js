@@ -2,13 +2,13 @@ export function name(page, { query_content })  { return  query_content(page, 'h1
 export function tags(page, { query_contents }) { return query_contents(page, 'h1 ~ div > a'); }
 
 export function note(page, { query_content }) {
-    const note = query_content(page, 'h1 + p', true);
+    const note = query_content(page, 'h1 ~ p:not(.sr-only)', true);
     const author = query_content(page, 'h1 ~ a');
     return `Oppskrift av ${author}\n\n${note}`;
 }
 
 export function image_urls(page, { query_srcs }) {
-    return query_srcs(page, 'img.object-cover')
+    return query_srcs(page, 'article img')
         .map(url => decodeURIComponent(url.slice('/_next/image?url='.length)));
 }
 
