@@ -10,6 +10,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
 data_path = os.getenv('DATA_PATH', './data')
+dotenv_path = data_path + '/.env'
 database_path = data_path + '/database.sqlite'
 user_images_path = data_path + '/user_images'
 custom_importers_path = data_path + '/importers'
@@ -21,13 +22,17 @@ def ensure_init():
     """Ensure that data paths and evironmental variables are correct."""
 
     if os.getenv('DATA_PATH') is None: raise LookupError('Environmental variable \'DATA_PATH\' is missing')
-    if os.getenv('SECRET_KEY') is None: raise LookupError('Environmental variable \'SECRET_KEY\' is missing')
-    if os.getenv('PEPPER') is None: raise LookupError('Environmental variable \'PEPPER\' is missing')
 
     if not os.path.exists(data_path):
         raise FileNotFoundError(f'Data path \'{data_path}\' does not exist')
     if not os.path.isdir(data_path):
         raise FileNotFoundError(f'Data path \'{data_path}\' does not exist')
+
+    # Create '.env' before checking the other environmental variables
+    if not os.path.exists(dotenv_path): open(dotenv_path, 'a').close()
+
+    if os.getenv('SECRET_KEY') is None: raise LookupError('Environmental variable \'SECRET_KEY\' is missing')
+    if os.getenv('PEPPER') is None: raise LookupError('Environmental variable \'PEPPER\' is missing')
 
     if not os.path.exists(database_path):
         with connect(database_path) as conn:

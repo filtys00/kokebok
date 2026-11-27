@@ -13,10 +13,12 @@ from flask import (
     jsonify, redirect, render_template, send_file, send_from_directory, url_for
 )
 
+# Load '.env' before importing 'db' so path constants are correctly initialized.
+load_dotenv(os.getenv('DATA_PATH', './data') + '/.env')
+
 from db import *
 from export import export_user_recipes, import_user_recipes
 
-load_dotenv()
 ensure_init()
 
 app = Flask(__name__)

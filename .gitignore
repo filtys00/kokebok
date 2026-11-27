@@ -1,5 +1,4 @@
 __pycache__/
 .venv/
-# Lot .env bli lastet opp fordi det trengs til oppgaven
-/data/*
-!/data/user_images/u1_*
+data/
+!data/user_images/u1_*
