@@ -576,7 +576,7 @@ Vue.createApp({
                     this.errors.push({ message: 'Klarte ikkje å henta lista over støtta nettstadar', error: e });
                     return;
                 }
-                const url_text = window.prompt('Lim inn lenka til ei oppskrift frå ein av desse nettstadane:\n' + supported_websites.join('\n'));
+                const url_text = window.prompt('Lim inn lenka til ei oppskrift frå ein av desse nettstadane:\n' + supported_websites.join('  '));
                 if (!url_text) { return; }
 
                 let url;
