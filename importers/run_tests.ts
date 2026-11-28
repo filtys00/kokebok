@@ -36,7 +36,7 @@ async function fetch_recipe(importer: Importer, url: URL): Promise<Recipe> {
 function compare_recipes(
     old_recipe: Recipe,
     new_recipe: Recipe,
-    on_error: (title: `Different ${string}`, old_value: unknown, new_value: unknown) => void,
+    on_error: (title: string, old_value: unknown, new_value: unknown) => void,
 ) {
     if (old_recipe.name !== new_recipe.name) {
         on_error('Different recipe names', old_recipe.name, new_recipe.name);
@@ -51,12 +51,18 @@ function compare_recipes(
         on_error('Different image urls', old_recipe.image_urls, new_recipe.image_urls);
     }
 
-    if (old_recipe.ingredient_groups.length !== new_recipe.ingredient_groups.length) {
-        on_error('Different amounts of ingredient groups', old_recipe.ingredient_groups.length, new_recipe.ingredient_groups.length);
-    }
-    for (let i = 0; i < old_recipe.ingredient_groups.length; i++) {
+    for (let i = 0; i < Math.max(old_recipe.ingredient_groups.length, new_recipe.ingredient_groups.length); i++) {
         const old_ingredient_group = old_recipe.ingredient_groups[i];
         const new_ingredient_group = new_recipe.ingredient_groups[i];
+
+        if (old_ingredient_group === undefined) {
+            on_error('Too many ingredient groups', old_ingredient_group, new_ingredient_group);
+            continue;
+        }
+        if (new_ingredient_group === undefined) {
+            on_error('Too few ingredient groups', old_ingredient_group, new_ingredient_group);
+            continue;
+        }
 
         if (old_ingredient_group.group_name !== new_ingredient_group.group_name) {
             on_error(`Different group names for ingredient group nr. ${i+1}`, old_ingredient_group.group_name, new_ingredient_group.group_name);
@@ -66,12 +72,18 @@ function compare_recipes(
         }
     }
 
-    if (old_recipe.steps.length !== new_recipe.steps.length) {
-        on_error('Different amounts of steps', old_recipe.steps.length, new_recipe.steps.length);
-    }
-    for (let i = 0; i < old_recipe.steps.length; i++) {
+    for (let i = 0; i < Math.max(old_recipe.steps.length, new_recipe.steps.length); i++) {
         const old_step = old_recipe.steps[i];
         const new_step = new_recipe.steps[i];
+
+        if (old_step === undefined) {
+            on_error('Too many steps', old_step, new_step);
+            continue;
+        }
+        if (new_step === undefined) {
+            on_error('Too few steps', old_step, new_step);
+            continue;
+        }
 
         if (old_step.text !== new_step.text) {
             on_error(`Different texts for step nr. ${i+1}`, old_step.text, new_step.text);
