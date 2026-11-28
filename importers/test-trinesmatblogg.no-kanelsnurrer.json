@@ -1,0 +1,78 @@
+{
+    "url": "https://trinesmatblogg.no/recipe/kanelsnurrer",
+
+    "name": "Kanelsnurrer",
+    "tags": ["Enkel", "Kan fryses", "Norsk", "Søt gjærbakst"],
+    "note": "Kan jeg få friste med deilig gjærbakst? Prøv disse nydelige kanelsnurrene! Som utgangspunkt benytter jeg grunnoppskriften min på søt gjærdeig. Ta gjerne en titt på matkanalen min på YouTube for å se hvordan jeg gjør det.",
+    "image_urls": ["https://trinesmatblogg.no/wp-content/uploads/2012/04/IMG_1382-kopi-3.jpg"],
+    "ingredient_groups": [
+        {
+            "group_name": "Bolledeig",
+            "ingredients": "900 g hvetemel\n5 dl melk\n25 g gjær (eller ca. 1/2 pose tørrgjær)\n125 g sukker\n1 ts kardemomme\n1/2 ts salt\n1 egg\n150 g smør , i terninger"
+        },
+        {
+            "group_name": "Kanelfyll",
+            "ingredients": "6 ss brunt sukker (eller hvitt)\n2 ss kanel\n125 g smør , mykt"
+        },
+        {
+            "group_name": "Til pensling og dekor",
+            "ingredients": "1 egg , sammenvispet\nperlesukker (kan sløyfes)"
+        }
+    ],
+    "steps": [
+        {
+            "text": "Ha alle ingrediensene til bolledeigen, med unntak av smøret, i bakebollen. Bruk gjere kjøleskapskald melk eller varm den opp til ca. 20 grader. Det er ikke nødvendig å røre ut fersk gjær i væsken, bare smuldre den lett opp med hendene. Det beste resultatet får du dersom du benytter en kjøkkenmaskin med eltekroker. La deigen elte i 10-15 minutter på sakte til middels fart. Juster eventuelt med mer mel dersom deigen virker løs.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Tilsett så smøret i små terninger og elt til deigen slipper kantene i eltebollen og alt smøret er eltet godt inn i deigen, etter 5-10 minutter. Øk gjerne farten underveis. (Har du ikke kjøkkenmaskin kan du fint lage bollene for hånd. Ta en titt her for nærmere beskrivelse.)",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Kle bakebollen med plast eller ha på lokk, og sett deigen på et trekkfritt sted for heving, i ca. en times tid. Det er viktig at deigen får heve seg i sitt eget tempo. En tommelfingerregel er å la den heve til omtrent dobbel størrelse. Du skal nå ha en elastisk og smidig deig som lett lar seg forme.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Ha bolledeigen på melet underlag, del den i to, og kjevle hver del ut til en rektangulær leiv som er 50-60 cm bred. Bre smøret utover halvparten av leiven, og strø sukker og kanel over (eller du kan røre sammen ingrediensene og bre det utover), og brett den «rene» delen over. Kjevle lett over den brettede deigen.",
+            "title": null,
+            "tip": null,
+            "image_url": "https://trinesmatblogg.no/wp-content/uploads/2012/04/Kollasjer.jpg"
+        },
+        {
+            "text": "Del hver leiv opp i ca. 12 remser. Tvinn remsene og slå deretter en knute på dem, se bildene under.",
+            "title": null,
+            "tip": null,
+            "image_url": "https://trinesmatblogg.no/wp-content/uploads/2012/04/Kollasjer1.jpg"
+        },
+        {
+            "text": "Legg kanelsnurrene på bakepapirkledt stekebrett og la dem etterheve under klede i 30-60 minutter. Pensle de ferdighevede kanelsnurrene forsiktig med sammenvispet egg og strø eventuelt litt perlesukker over.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Stek kanelbollene midt i ovnen ved ca. 225 grader (over- og undervarme) i 10-12 minutter. Steketiden vil variere alt etter hvor stort bakverket ditt er og hvilke stekeegenskaper ovnen din har, så følg med mot slutten av steketiden. Snurrene er ferdigstekte når de har en gylden overflate og er lett brune under.",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        },
+        {
+            "text": "Avkjøl kanelsnurrene på rist. Dersom du ikke skal spise alle samme dag bør de fryses ned straks de er avkjølt. Frosne kanelsnurrer tines i romtemperatur og varmes ved ca. 175 grader varmluft i ca. 4 minutter. Da smaker de som nybakte igjen!",
+            "title": null,
+            "tip": null,
+            "image_url": "https://trinesmatblogg.no/wp-content/uploads/2012/04/IMG_1382-kopi-2.jpg"
+        },
+        {
+            "text": "(TIPS: En leser tipset meg om at denne oppskriften fint kan gjøres glutenfri. Erstatt melet med Semper glutenfri mix + tilsett 1 egg og 1 ts bakepulver i tillegg.)",
+            "title": null,
+            "tip": null,
+            "image_url": null
+        }
+    ]
+}
