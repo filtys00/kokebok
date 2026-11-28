@@ -15,7 +15,7 @@ export function image_urls(page, { query_srcs }) { return    query_srcs(page, '.
 
 export function ingredient_groups(page, { query_titled_contents }) {
     return query_titled_contents(page,
-        '.recipe-meta-title, .recipe-list:not(.recipe-list-meta)', true,
+        '.recipe-meta-title, .recipe-meta-title + .recipe-list', true,
         el => el.tagName === 'H4',
     )
     .map(({ title, contents }) => {

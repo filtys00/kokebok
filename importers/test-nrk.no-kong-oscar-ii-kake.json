@@ -10,10 +10,6 @@
     ],
     "ingredient_groups": [
         {
-            "group_name": null,
-            "ingredients": "glutenfri"
-        },
-        {
             "group_name": "Mandelbunner",
             "ingredients": "150 g mandler\n5 eggehviter\n2 dl sukker"
         },
