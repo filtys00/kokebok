@@ -88,6 +88,22 @@ function compare_recipes(
     }
 }
 
+/** Fill some required but undefined fields with `null`. */
+function fill_recipe(recipe: Recipe) {
+    recipe.ingredient_groups
+        .filter(group => group.group_name === undefined)
+        .forEach(group => { group.group_name = null; });
+    recipe.steps
+        .filter(step => step.title === undefined)
+        .forEach(step => { step.title = null; });
+    recipe.steps
+        .filter(step => step.tip === undefined)
+        .forEach(step => { step.tip = null; });
+    recipe.steps
+        .filter(step => step.image_url === undefined)
+        .forEach(step => { step.image_url = null; });
+}
+
 // TypeScript implementation of 'api_importer.find_importer' in 'main.py'.
 async function find_importer(url: URL): Promise<Importer> {
     for (const dir_entry of Deno.readDirSync('.')) {
@@ -118,6 +134,7 @@ if (Deno.args.length === 0 || Deno.args[0] === 'test') {
         console.error(`\x1b[1;34mRunning\x1b[0m test '${test_name}'...`);
 
         const test_recipe: { url: string } & Recipe = JSON.parse(Deno.readTextFileSync(`./${dir_entry.name}`));
+        fill_recipe(test_recipe);
 
         const url = new URL(test_recipe.url);
         const importer = await find_importer(url);

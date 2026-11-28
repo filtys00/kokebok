@@ -24,29 +24,9 @@
         }
     ],
     "steps": [
-        {
-            "title": null,
-            "text": "Pisk lys og tykk eggedosis av egg og sukker (ca 20 min). Sikt i det tørre og bland i forsiktig. Tilsett vannet til slutt og rør deigen forsiktig sammen. Hell deigen i en rund kakeform (26 cm i diameter) med bakepapir i bunnen. Stek kaken nederst i ovnen ved 180°C i 45 min.",
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "title": null,
-            "text": "Avkjøl sukkerbrødet helt i formen. Skjær forsiktig langs kanten på formen med en kniv, og ta kaken ut av formen. Fjern bakepapiret og del kaken i 3 bunner.",
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "title": null,
-            "text": "Pisk kremfløten til fyllet. Smak til med bringebærsyltetøy (se tips). Fyll begge kakelag med et lag bringebærkrem og et lag med bananskiver oppå kremen.",
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "title": null,
-            "text": "Pisk kremfløten til pynten og dekk hele kaken med kremen. Pynt med marsipanlokk, rosa marsipanhjerter og et lite melisdryss.",
-            "tip": null,
-            "image_url": null
-        }
+        { "text": "Pisk lys og tykk eggedosis av egg og sukker (ca 20 min). Sikt i det tørre og bland i forsiktig. Tilsett vannet til slutt og rør deigen forsiktig sammen. Hell deigen i en rund kakeform (26 cm i diameter) med bakepapir i bunnen. Stek kaken nederst i ovnen ved 180°C i 45 min." },
+        { "text": "Avkjøl sukkerbrødet helt i formen. Skjær forsiktig langs kanten på formen med en kniv, og ta kaken ut av formen. Fjern bakepapiret og del kaken i 3 bunner." },
+        { "text": "Pisk kremfløten til fyllet. Smak til med bringebærsyltetøy (se tips). Fyll begge kakelag med et lag bringebærkrem og et lag med bananskiver oppå kremen." },
+        { "text": "Pisk kremfløten til pynten og dekk hele kaken med kremen. Pynt med marsipanlokk, rosa marsipanhjerter og et lite melisdryss."  }
     ]
 }

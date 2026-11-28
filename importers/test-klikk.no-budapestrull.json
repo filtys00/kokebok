@@ -16,41 +16,11 @@
         }
     ],
     "steps": [
-        {
-            "text": "Pisk eggehviter og sukker til stiv marengs. Vend inn i kakefyllet. Ha deigen i en bakepapirkledd langpanne.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Stek kaken midt i ovnen ved 175 grader i 20 min.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Hvelv kaken på et sukret kjøkkenhåndkle eller bakepapir. Fjern bakepapiret (som langpannen var kledd med) og avkjøl kaken med den varme langpannen over.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Pisk kremfløte og melis til krem. La mandarinene renne godt av og hakk dem opp i små biter.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Bland mandarinene inn i kremen.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Bre fyllet over den kalde kaken. Rull sammen kaken fra langsiden og legg den på et fat.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        }
+        { "text": "Pisk eggehviter og sukker til stiv marengs. Vend inn i kakefyllet. Ha deigen i en bakepapirkledd langpanne." },
+        { "text": "Stek kaken midt i ovnen ved 175 grader i 20 min." },
+        { "text": "Hvelv kaken på et sukret kjøkkenhåndkle eller bakepapir. Fjern bakepapiret (som langpannen var kledd med) og avkjøl kaken med den varme langpannen over." },
+        { "text": "Pisk kremfløte og melis til krem. La mandarinene renne godt av og hakk dem opp i små biter." },
+        { "text": "Bland mandarinene inn i kremen." },
+        { "text": "Bre fyllet over den kalde kaken. Rull sammen kaken fra langsiden og legg den på et fat." }
     ]
 }

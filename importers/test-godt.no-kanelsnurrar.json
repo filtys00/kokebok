@@ -20,65 +20,15 @@
         }
     ],
     "steps": [
-        {
-            "text": "Skrell eplene til eplemosen, fjern kjernehus og del dem opp i mindre biter. Legg eplebitene i en kjele sammen med vannet. La eplene koke helt møre under lokk, rør ofte. Tilsett mer vann dersom eplene koker tørre. Smak eplemosen til med sukker og kanel.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Smuldre gjæren i bollen til en kjøkkenmaskin. Varm opp eplejuicen til den blir fingervarm, ca 37 grader.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Ha den i kjøkkenmaskinen og rør til gjæren er oppløst. Tilsett sukker, kardemomme, salt og mesteparten av melet. Elt deigen i 5 minutter og tilsett så smøret, litt om gangen.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Elt videre i ca 10 minutter til du har en glatt og smidig deig. Tilsett evt resten av melet dersom deigen blir for bløt. La deigen heve i 30 minutter.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Rør sammen smør, sukker, kanel og maizena til fyllet i en bolle. Bland inn omtrent 1/2 dl av den avkjølte eplemosen.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Legg deigen på et melet bord og kjevle den ut til et rektangel. Smør fyllet utover den nederste halvdelen av rektangelet og brett den øverste delen over. Press lett sammen med hendene.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Bruk en skarp kniv eller et pizzahjul til å skjære ca 2 cm brede remser i lengden av rektangelet. Del remsene i to, men ikke skjær helt igjennom. La det være igjen noen cm øverst, slik at remsen likner et par bukser.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Tvinn de to remsene sammen, og snurr de sammentvinnede remsene sammen til en knute.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Legg knuten med skjøten ned på et stekebrett dekket med bakepapir. La snurrene heve i 30 minutter.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Pensle snurrene med et sammenvispet egg og strø over perlesukker. Stek i 7-8 minutter på 250 grader.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        }
+        { "text": "Skrell eplene til eplemosen, fjern kjernehus og del dem opp i mindre biter. Legg eplebitene i en kjele sammen med vannet. La eplene koke helt møre under lokk, rør ofte. Tilsett mer vann dersom eplene koker tørre. Smak eplemosen til med sukker og kanel." },
+        { "text": "Smuldre gjæren i bollen til en kjøkkenmaskin. Varm opp eplejuicen til den blir fingervarm, ca 37 grader." },
+        { "text": "Ha den i kjøkkenmaskinen og rør til gjæren er oppløst. Tilsett sukker, kardemomme, salt og mesteparten av melet. Elt deigen i 5 minutter og tilsett så smøret, litt om gangen." },
+        { "text": "Elt videre i ca 10 minutter til du har en glatt og smidig deig. Tilsett evt resten av melet dersom deigen blir for bløt. La deigen heve i 30 minutter." },
+        { "text": "Rør sammen smør, sukker, kanel og maizena til fyllet i en bolle. Bland inn omtrent 1/2 dl av den avkjølte eplemosen." },
+        { "text": "Legg deigen på et melet bord og kjevle den ut til et rektangel. Smør fyllet utover den nederste halvdelen av rektangelet og brett den øverste delen over. Press lett sammen med hendene." },
+        { "text": "Bruk en skarp kniv eller et pizzahjul til å skjære ca 2 cm brede remser i lengden av rektangelet. Del remsene i to, men ikke skjær helt igjennom. La det være igjen noen cm øverst, slik at remsen likner et par bukser." },
+        { "text": "Tvinn de to remsene sammen, og snurr de sammentvinnede remsene sammen til en knute." },
+        { "text": "Legg knuten med skjøten ned på et stekebrett dekket med bakepapir. La snurrene heve i 30 minutter." },
+        { "text": "Pensle snurrene med et sammenvispet egg og strø over perlesukker. Stek i 7-8 minutter på 250 grader." }
     ]
 }

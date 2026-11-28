@@ -16,35 +16,14 @@
         }
     ],
     "steps": [
-        {
-            "text": "Ha kjøttdeig, salt, pepper og vann i en bolle og rør deigen sammen. Ikke rør for lenge, deigen skal ikke bli seig.",
-            "title": null,
-            "tip": null,
-            "image_url": null
+        { "text": "Ha kjøttdeig, salt, pepper og vann i en bolle og rør deigen sammen. Ikke rør for lenge, deigen skal ikke bli seig." },
+        { "text": "Ha litt vann på en fjøl og form deigen til runde kaker som klemmes ut til store flate burgere." },
+        { "text": "Stek burgere i en stekepanne med margarin eller olje. Bruk sterk varme og stek på den ene siden til det pipler ut kjøttsaft. Snu burgerne og stek videre på den andre siden til det igjen pipler ut klar kjøttsaft og burgerne er gjennomstekt. Skru ned varmen, og legg et par osteskiver på hver burger. Legg på et lokk til osten har smeltet.",
+            "tip": "Pensle gjerne burgerne med litt olje og legg dem på grillen. Da får du en ekstra god smak på burgerne."
         },
-        {
-            "text": "Ha litt vann på en fjøl og form deigen til runde kaker som klemmes ut til store flate burgere.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Stek burgere i en stekepanne med margarin eller olje. Bruk sterk varme og stek på den ene siden til det pipler ut kjøttsaft. Snu burgerne og stek videre på den andre siden til det igjen pipler ut klar kjøttsaft og burgerne er gjennomstekt. Skru ned varmen, og legg et par osteskiver på hver burger. Legg på et lokk til osten har smeltet.",
-            "title": null,
-            "tip": "Pensle gjerne burgerne med litt olje og legg dem på grillen. Da får du en ekstra god smak på burgerne.",
-            "image_url": null
-        },
-        {
-            "text": "Gjør klar tilbehøret. Varm hamburgerbrød som anvist på pakken. Vask salat. Kutt tomat, rødløk og syltet agurk i skiver.",
-            "title": null,
-            "tip": null,
-            "image_url": null
-        },
-        {
-            "text": "Fyll brødene med ruccula, burgere, tomat, rødløk og syltet agurk. Ha gjerne på en god bbq-saus, hjemmelaget ketchup eller en dressing du liker godt.",
-            "title": null,
-            "tip": "Må hamburger gjennomstekes? Mattilsynet anbefaler at hamburgere av kjøttdeig skal gjennomstekes. Ved tilberedning av medium stekte hamburgere, blir ikke temperaturen nødvendigvis høy nok til å drepe potensielt skadelige bakterier. Varmebehandling til en kjernetemperatur på 70 °C vil være godt nok.",
-            "image_url": null
+        { "text": "Gjør klar tilbehøret. Varm hamburgerbrød som anvist på pakken. Vask salat. Kutt tomat, rødløk og syltet agurk i skiver." },
+        { "text": "Fyll brødene med ruccula, burgere, tomat, rødløk og syltet agurk. Ha gjerne på en god bbq-saus, hjemmelaget ketchup eller en dressing du liker godt.",
+            "tip": "Må hamburger gjennomstekes? Mattilsynet anbefaler at hamburgere av kjøttdeig skal gjennomstekes. Ved tilberedning av medium stekte hamburgere, blir ikke temperaturen nødvendigvis høy nok til å drepe potensielt skadelige bakterier. Varmebehandling til en kjernetemperatur på 70 °C vil være godt nok."
         }
     ]
 }
