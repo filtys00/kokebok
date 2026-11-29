@@ -1,0 +1,34 @@
+{
+    "url": "https://www.coop.no/oppskrifter/dessert/riskrem-brulee-med-multesaus",
+
+    "name": "Riskrem brûlée med multesaus",
+    "tags": ["Dessert", "Middels"],
+    "note": "Slik har du aldri spist riskrem før! Her har vi slått sammen to dessertfavoritter, og laget en fyldig riskrem med et sprøtt karamellisert sukkerlag på toppen, akkurat som på crème brûlée. Servert med en deilig multesaus er dette en juledessert du sent vil glemme.",
+    "image_urls": ["https://www.coop.no/assets/contentful/69zmfo9ko3qk/2IIhPt7b87SFGI7SVf5LHc/f2e147678f8ba4fb4389caec4fa653a9/riskrem_br_lee_med_multesaus_og_tytteber.jpg?preset=large&dpr=2&q=75"],
+    "ingredient_groups": [
+        {
+            "group_name": "Dette trenger du",
+            "ingredients": "400 g kald risgrøt\n4 ss sukker\n1 stk vaniljestang\n3 stk eggeplommer\n3 dl kremfløte\n4 ts sukker, til karamellisering"
+        },
+        {
+            "group_name": "Multesaus",
+            "ingredients": "200 g multer\n2 ss sukker\n1 ss vann"
+        }
+    ],
+    "steps": [
+        { "text": "Bland kald risgrøt og sukker." },
+        { "text": "Del vaniljestangen, skrap ut frøene og bland dem inn." },
+        { "text": "Visp eggeplommene lett sammen og rør dem inn i grøten." },
+        { "text": "Pisk kremfløten stiv og vend den forsiktig inn." },
+        { "text": "Fordel blandingen i fire små ildfaste former og sett dem i en større ildfast form. Hell kokende vann rundt til det står omtrent halvveis opp på formene." },
+        { "text": "Stek på 150 °C i ca. 25 minutter og avkjøl helt. Riskremen skal disse lett når du beveger på formen." },
+        { "text": "Ha multer, sukker og vann i en liten kjele og la småkoke i 5 minutter.",
+            "title": "Multesaus"
+        },
+        { "text": "Mos bærene lett og avkjøl sausen." },
+        { "text": "Vil du ha en helt glatt saus kan du sile av bærene." },
+        { "text": "Dryss sukker over hver riskrem brûlée og karamelliser med en crème brûlée-brenner rett før servering.",
+            "title": "Servering"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "url": "https://www.coop.no/oppskrifter/suppe/enkel-hjemmelaget-tomatsuppe",
+
+    "name": "Enkel hjemmelaget tomatsuppe",
+    "tags": ["Suppe", "Enkel"],
+    "note": "Med en boks tomater lager du raskt en frisk hjemmelaget tomatsuppe. Topp den med rømme og pesto for ekstra god smak.",
+    "image_urls": ["https://www.coop.no/assets/contentful/69zmfo9ko3qk/6Zhi6PvQt9J72VCdCVWnFY/231d16699db9f0f91919de610cacb0b5/enkel_tomatsuppe.png?preset=medium&dpr=2&q=75"],
+    "ingredient_groups": [
+        { "ingredients": "1 stk løk\n2 ss olivenolje\n3 ss tomatpuré\n2 bokser hakkede tomater\n1 stk buljongterning\n5 dl vann\n4 ss rømme\n4 ss pesto" }
+    ],
+    "steps": [
+        { "text": "Hakk 1 løk. Ha den i en kjele og fres den med 2 ss olivenolje i ca. 2 minutter, til den er myk. Ha i 3 ss tomatpuré og rør i 30 sekunder." },
+        { "text": "Tilsett 2 bokser knuste tomater, 1 buljongterning og 5 dl vann. Kok opp og la småkoke i ca. 10 minutter." },
+        { "text": "Kjør suppen glatt med en stavmikser og server rykende varm med rømme og pesto." }
+    ]
+}
