@@ -16,6 +16,13 @@
  * @prop {{ text: string, title: string|null, tip: string|null, image: File|null }[]} steps
  */
 
+function capitalize(name) {
+    if (!name) { return name; }
+    if (name.length === 1) { return name.toUpperCase(); }
+    name = name.toLowerCase();
+    return name[0].toUpperCase() + name.slice(1);
+}
+
 function extract_content(el, multiline) {
     return el.textContent
         .split('\n')
@@ -117,6 +124,7 @@ async function fetch_recipe(url) {
     }
 
     const args = [page, {
+        capitalize,
         extract_content, extract_src,
         query_content, query_contents,
         query_src, query_srcs,

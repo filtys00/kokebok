@@ -1,15 +1,8 @@
-function capitalize(name) {
-    if (!name) { return name; }
-    if (name.length <= 1) { return name.toUpperCase(); }
-    name = name.toLowerCase();
-    return name[0].toUpperCase() + name.slice(1);
-}
-
-export function name(page, { query_content }) {
+export function name(page, { capitalize, query_content }) {
     return capitalize(query_content(page, '.page-header h2'));
 }
 
-export function tags(page, { extract_content }) {
+export function tags(page, { capitalize, extract_content }) {
     const els = page.querySelectorAll('.single-recipe__meta__value')
     const tags = [];
     for (const el of els) {

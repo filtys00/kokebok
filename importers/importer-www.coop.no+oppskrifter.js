@@ -1,13 +1,6 @@
-function capitalize(name) {
-    if (!name) { return name; }
-    if (name.length <= 1) { return name.toUpperCase(); }
-    name = name.toLowerCase();
-    return name[0].toUpperCase() + name.slice(1);
-}
-
 export function name(page, { query_content  }) { return  query_content(page, 'h1'); }
 
-export function tags(page, { query_content, query_contents }) {
+export function tags(page, { capitalize, query_content, query_contents }) {
     return [
         capitalize(query_content(page, 'span:has(~ div > h1)')),
         query_contents(page, 'p [aria-hidden] ~ span')
