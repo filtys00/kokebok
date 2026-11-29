@@ -1,0 +1,18 @@
+{
+    "url": "https://godtnoe.no/kaiserschmarrn",
+
+    "name": "Kaiserschmarrn",
+    "tags": ["Dessert"],
+    "note": "Herlige og tykke pannekaker som blir servert i opprevne biter med melis og syltetøy. Ingen grunn til å lage perfekte pannekaker her, ettersom de bare rives i mindre biter.",
+    "image_urls": ["https://godtnoe.no/wp-content/uploads/2026/11/kaiserschmarrn-hero.jpg"],
+    "ingredient_groups": [
+        { "ingredients": "4 egg\n1 vaniljestang\n5 ss sukker\n1 knippe salt\n4 dl melk\n100 g hvetemel\nSkallet fra ½ sitron\nSmør til steking\nMelis og syltetøy/kompott til servering … eller is" }
+    ],
+    "steps": [
+        { "text": "Separer eggene med plommene i en bolle og hvittene i en annen" },
+        { "text": "Skrap ut frøene fra vaniljestangen, og tilsett dem i eggeplommene sammen med sukker og salt før du pisker blandingen lyst" },
+        { "text": "Bland inn melk, sitronskall og melet til en klumpfri røre" },
+        { "text": "Stivpisk eggehvittene før du forsiktig vender dem inn i røren – pass på så du ikke slår ut luften av eggene" },
+        { "text": "Smelt smøret i en stekepanne før du steker tykke pannekaker. De trenger ikke å se fine ut for de serveres i mindre biter" }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "url": "https://godtnoe.no/tomatsuppe/",
+
+    "name": "Tomatsuppe",
+    "tags": ["Suppe"],
+    "note": "Lag enkelt en hjemmelaget suppe. Jeg bruker tomater på boks og nyter den med biter og sterk smak. Her bruker jeg også pasta.",
+    "image_urls": ["https://godtnoe.no/wp-content/uploads/2026/11/tomatsuppe-2026.jpg"],
+    "ingredient_groups": [
+        { "ingredients": "2 fedd hvitløk\n1 rød chili\n1-2 røde paprika\nLitt olivenolje\n1 ss rødvinseddik\n2 bokser hakkede tomater\n1½ l grønnsaksbuljong\n250 g pasta – f.eks tortellini\nParmesan\nSalt og pepper" }
+    ],
+    "steps": [
+        { "text": "Finhakk hvitløksfeddene" },
+        { "text": "Finhakk paprika og chili med eller uten kjerner i chili for ekstra styrke" },
+        { "text": "Stek hvitøk i litt olivenolje i en gryte i ca. 1 minutt" },
+        { "text": "Tilsett paprika og rødvinseddik og la blandingen simre i ca. 10 minutter" },
+        { "text": "Tilsett tomater og la blandingen simre i 15 minutter til" },
+        { "text": "Tilsett til slutt buljong med pasta og la koke videre til pastaen er gjennomkokt" },
+        { "text": "Smak til med salt og pepper" }
+    ]
+}
