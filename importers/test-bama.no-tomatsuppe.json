@@ -1,0 +1,23 @@
+{
+    "url": "https://www.bama.no/oppskrifter/tomater-og-lok/hjemmelaget-tomatsuppe",
+
+    "name": "Hjemmelaget tomatsuppe",
+    "tags": ["Middag", "Mellommåltid", "Snacking", "Suppe"],
+    "note": "En hjemmelaget tomatsuppe blir ekstra god når den lages med ferske, smakfulle tomater. Topp suppen med noen sprø krutonger og litt frisk basilikum.",
+    "image_urls": ["https://cdn.sanity.io/images/v038fuva/production/02a893fd534aea3c8e9ecc04c8e0d47dc42ecc7f-5000x3335.jpg?w=1920&q=80&fit=clip"],
+    "ingredient_groups": [
+        {
+            "group_name": "Tomatsuppe",
+            "ingredients": "1 kg plommetomat, (godt modne)\n2 fedd hvitløk\n1 stk. gul løk, (mellomstor)\n1 stk. gulrot, (mellomstor)\n1 stilk stangselleri, (mellomstor)\n2 ss tomatpuré\n0.5 l grønnsakskraft\ntimian, (en kvast)\nsukker, (en klype)\nsalt og pepper, (etter smak)\nolivenolje, (etter smak)"
+        }
+    ],
+    "steps": [
+        { "text": "Forbered grønnsakene. Skrell og finhakk løk og hvitløk. Skjær gulrot og selleri i små biter. Grovhakk tomatene og sett til side." },
+        { "text": "Fres løk, hvitløk, selleri og gulrot i litt olje. Tilsett tomatpure når grønnsakene begynner å bli blanke og lett myke. Rør godt." },
+        { "text": "Ha i tomatene, en god klype sukker, salt og kvernet pepper. Bland godt sammen, tilsett urter og ha på lokk. Kok over middels varme i 10 minutter. Rør av og til." },
+        { "text": "Hell i kraften, rør rundt og skru opp varmen. La lokket sitte halvveis på og la suppen småkoke videre i 10 minutter." },
+        { "text": "Kjør den ferdigkokte suppen helt glatt og jevn med en stavmikser. Smak til med salt og pepper.",
+            "tip": "Vil du ha en litt sterkere tomatsuppe? Tilsett litt chili eller kayennepepper!"
+        }
+    ]
+}

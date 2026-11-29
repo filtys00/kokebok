@@ -1,0 +1,28 @@
+{
+    "url": "https://www.bama.no/oppskrifter/blomkal-og-brokkoli/gronn-lasagne-med-brokkoli-og-squash",
+
+    "name": "Grønn lasagne med brokkoli og squash",
+    "tags": ["Middag"],
+    "note": "Squash og brokkoli er kjempegodt fyll i en hvit lasagne. Fyllet består også av sjampinjong, vårløk og stangselleri, slik at det blir ekstra smakfullt.",
+    "image_urls": ["https://cdn.sanity.io/images/v038fuva/production/0c85fe866a5de6e2587393c7cc7722db3c6f2298-5740x2180.jpg?rect=1307,0,3339,2180&w=1920&q=80&fit=clip"],
+    "ingredient_groups": [
+        {
+            "group_name": "Grønn lasagne",
+            "ingredients": "1 stk. brokkoli\n1 fedd hvitløk\n0.5 stk. grønn squash\n2 stilk vårløk\n2 stilk stangselleri\n8 stk. champignon\n150 g hvitost, gulost\n10 stk. lasagneplate\nolje til steking\nsalt og pepper"
+        },
+        {
+            "group_name": "Hvit saus",
+            "ingredients": "3 ss smør\n3 ss hvetemel\n5 dl melk\n0.5 stk. muskat, kan sløyfes\nsalt og pepper"
+        }
+    ],
+    "steps": [
+        { "text": "Sett ovnen på 180 grader." },
+        { "text": "Finhakk hvitløk, kutt små buketter av brokkoli, og skjær resten av grønnsakene i smale skiver." },
+        { "text": "Stek alle grønnsakene i litt olje, i 3-4 minutter." },
+        { "text": "Lag hvit saus ved å smelte smøret på middels varme, og rør inn hvetemelet. Spe i melken. Rør kontinuerlig med en visp, og la blandingen småkoke noen minutter. Smak til med salt, pepper og muskat." },
+        { "text": "Nå har du både hvit saus og grønnsaksblanding. Finn frem lasagneplatene. Legg dette lag på lag i en ildfast form. Begynn og avslutt med grønnsaksblanding og saus, før du drysser litt av osten på toppen, men ikke alt – spar noe til slutt." },
+        { "text": "Dekk formen med folie, og stek den i ovnen i ca. 20 min." },
+        { "text": "Ta av folien og ha over resten av osten. Stek videre i ca. 15 minutter." },
+        { "text": "Server gjerne med litt godt brød og en frisk salat til." }
+    ]
+}
