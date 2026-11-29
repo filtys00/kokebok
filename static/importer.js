@@ -27,7 +27,8 @@ function extract_content(el, multiline) {
 function extract_src(el) {
     if (el.srcset) {
         const src = el.srcset
-            .split(', ')
+            .split('w,')
+            .map(p => p.trim())
             .map(src => {
                 const parts = src.split(' ');
                 if (parts.length === 1) { return { size: '', src }; }
