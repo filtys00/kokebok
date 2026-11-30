@@ -1,0 +1,49 @@
+{
+    "url": "https://www.godtlevert.no/oppskrift/138119/storfeburger-med-mozzarella-smashede-krydderpoteter-sylteagurk-ruccola-og-tomat",
+
+    "name": "Storfeburger med mozzarella",
+    "tags": [],
+    "note": "Italia møter USA. Storfeburger fra Strøm-Larsen-ovnsbakt med mozzarella, servert med smashede krydderpoteter, syltet agurk, urtedressing og ruccola.",
+    "image_urls": ["https://www.godtlevert.no/_next/image?url=https%3A%2F%2Fpimimages.azureedge.net%2Fimages%2FlargeResized%2F415194a2-ef98-45d8-bf84-2350daa367b2.jpg&w=3840&q=75"],
+    "ingredient_groups": [
+        {
+            "group_name": "Smashede krydderpoteter",
+            "ingredients": "300 g Småpoteter\n½ pakke Kryddermiks med fennikel og pepper\n1 pakke Grana Padano\n1 ss Smør"
+        },
+        {
+            "group_name": "Sylteagurk",
+            "ingredients": "1 pakke Kryddermiks med sennep og dill\n1 stk Agurk\n1 stk Sjalottløk\n2 pose Hvitvinseddik 30ml\n1 dl Vann\n3 ss Sukker"
+        },
+        {
+            "group_name": "Tilbehør",
+            "ingredients": "½ pakke Aioli\n½ pakke Lett urtedressing\n1 stk Tomat\n60 g Ruccola"
+        },
+        {
+            "group_name": "Storfeburger med mozzarella",
+            "ingredients": "280 g Klassisk hamburger\n80 g Mozzarella"
+        },
+        {
+            "group_name": "Brioche burgerbrød",
+            "ingredients": "2 stk Brioche hamburgerbrød"
+        }
+    ],
+    "steps": [
+        { "text": "Varm opp stekeovnen til 210 grader varmluft. Ta frem burgerne og 1 ss smør, og la det ligge på benken så det blir romtemperert." },
+        { "text": "Skyll potetene, og fordel dem utover et stekebrett med bakepapir. Ha over litt olje og salt, og stek potetene i ovnen i omtrent 20 minutter, eller til de er møre. Rør sammen smøret fra punkt 1 med kryddermiksen i en skål. Ta brettet med potetene ut av ovnen, og knus dem flate med en kopp. Fordel kryddersmøret over potetene, og riv osten på et rivjern over. Stek dem videre i ovnen i 5 minutter, til de er gylne og sprø.",
+            "title": "Smashede krydderpoteter"
+        },
+        { "text": "Ha eddiken, 1 dl vann, 3 ss sukker og kryddermiksen i en kjele, og kok det i 3 minutter. Skyll og kutt agurken i skiver. Skrell og kutt løken i ringer. Ha agurken og løken i et sylteglass eller en skål og hell syltelaken over. La det stå frem til servering.",
+            "title": "Sylteagurk"
+        },
+        { "text": "Rør sammen aiolien og urtedressingen i en skål. Skyll ruccolaen og tomaten, og kutt tomaten i tynne skiver.",
+            "title": "Tilbehør"
+        },
+        { "text": "Varm opp en stekepanne til middels høy varme, og ha i litt olje. Krydre burgerne med litt salt og pepper, og stek dem i 2 minutter på hver side. Kutt mozzarellaosten i tynne skiver. Legg burgerne i en ildfast form, og fordel mozzarellaen over. Stek dem videre i ovnen i omtrent 2 minutter, eller til osten er litt smeltet og burgerne er stekt etter eget ønske.",
+            "title": "Storfeburger med mozzarella"
+        },
+        { "text": "Del burgerbrødene, og varm dem i ovnen i 3 minutter eller i stekepannen fra forrige punkt med snittflatene ned.",
+            "title": "Brioche burgerbrød"
+        },
+        { "text": "Sett sammen burgerne etter eget ønske, og server de smashede potetene ved siden av." }
+    ]
+}

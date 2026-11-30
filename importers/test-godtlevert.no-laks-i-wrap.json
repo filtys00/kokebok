@@ -1,0 +1,42 @@
+{
+    "url": "https://www.godtlevert.no/oppskrift/40332/krydderstekt-laks-i-wrap-med-friske-gronnsaker-og-curry-og-mangodressing",
+
+    "name": "Krydderstekt laks i wrap",
+    "tags": [],
+    "note": "Sprø grønnsaker med perfekt stekt laks i en varm wrap. En rask og enkel middag for hele familien!",
+    "image_urls": ["https://www.godtlevert.no/_next/image?url=https%3A%2F%2Fpimimages.azureedge.net%2Fimages%2FlargeResized%2Fd4357b37-961b-40b2-a299-60a51a0ec671.jpg&w=3840&q=75"],
+    "ingredient_groups": [
+        {
+            "group_name": "Grønnsaker",
+            "ingredients": "1 stk Rød paprika\n1 stk Agurk\n1 pakke Mais\n30 g Ruccola"
+        },
+        {
+            "group_name": "Krydderstekt laks",
+            "ingredients": "2 stk Laksefilet\n1 pakke Sitruskrydder"
+        },
+        {
+            "group_name": "Tortillaer",
+            "ingredients": "4 stk Tortillalefser"
+        },
+        {
+            "group_name": "Tilbehør",
+            "ingredients": "1 stk Lime\n1 pakke Curry- og mangodressing"
+        }
+    ],
+    "steps": [
+        { "text": "Sett stekeovnen på 230 grader varmluft." },
+        { "text": "Les gjennom oppskriften, finn frem og skyll de ingrediensene som trenger det." },
+        { "text": "Kutt paprikaen i strimler og agurken i terninger. Hell laken av maisen. Ha grønnsakene og ruccolaen i hver sin skål, eller bland alt sammen i en stor salatbolle.",
+            "title": "Grønnsaker"
+        },
+        { "text": "Kutt fisken i store terninger. Legg fisken i en smurt ildfast form, og krydre med sitruskrydderet. Stek fisken i ovnen i 5–6 minutter, eller til den så vidt er gjennomstekt.",
+            "title": "Kydderstekt laks"
+        },
+        { "text": "Pakk tortillalefsene i aluminiumsfolie, og varm dem i ovnen i ca. 5 minutter før servering.",
+            "title": "Tortillaer"
+        },
+        { "text": "Kutt limen i båter. Sett sammen tortillaene etter eget ønske, topp med curry- og mangodressingen og skvis saften fra limebåtene over.",
+            "title": "Servering"
+        }
+    ]
+}
