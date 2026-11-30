@@ -1,0 +1,20 @@
+{
+    "url": "https://www.rema.no/oppskrifter/gronnsaker/hjemmelaget-tomatsuppe/",
+
+    "name": "Hjemmelaget tomatsuppe",
+    "tags": ["Enkel", "For hele familien", "Grønnsaker", "Middag", "Suppe"],
+    "note": "Hjemmelaget tomatsuppe er en klassiker som varmer hele familien. Denne oppskriften gir deg en rik og smakfull suppe laget med tomater og gode grønnsaker, perfekt for en rask middag. Vi gir deg også smarte tips til hvordan du kan variere suppen, samt forslag til enkle tilbehør som kokt egg eller sprøstekt brød. Følg guiden for en deilig tomatsuppe som imponerer både store og små!",
+    "image_urls": ["https://www.rema.no/_img/production/f16b639e2673fbd0f8d2cdb05c7c8a194ce3a050-1499x1000.jpg?q=75&fit=max&w=3840&fm=webp"],
+    "ingredient_groups": [
+        { "ingredients": "Egg, 6 stykk\nLøk, 1 stykk\nHvitløk, 2 fedd\nTimian , tørket, 1 teskje\nHakkede tomater, 2 boks\nBasilikum , tørket, 1 teskje\nGrønnsaksbuljong, 1 terning\nMakaroni, 80 gram\nOlivenolje, 2 spiseskje\nVann, 4 desiliter\nSukker, 0,5 spiseskje\nSalt, 0,5 teskje\nKvernet sort pepper, 0,3 teskje" }
+    ],
+    "steps": [
+        { "text": "Kok egg i 8 minutter. Avkjøl i kaldt vann og skrell dem." },
+        { "text": "Finhakk løk og hvitløk. Fres finhakket løk, hvitløk og timian myk og blank i en kjele med litt olje." },
+        { "text": "Ha i hakket tomat, vann, buljong og sukker. Kok opp og la det småkoke i ca. 10 minutter." },
+        { "text": "Kjør suppen til ønsket konsistens med stavmikser eller hurtigmikser. Tilsett basilikum og smak til med salt og pepper." },
+        { "text": "Kok makaroni som anvist på pakken. Del eggene i to. Ha suppen i serveringstallerkner og anrett med makaroni og egg.",
+            "tip": "For å gi tomatsuppen ekstra smak og variasjon kan du prøve å tilsette et lite dryss chiliflak eller litt fersk basilikum – det gir en deilig aroma og et lite kick som hever retten. Hvis du ønsker en røkt smak, kan du bytte ut noen av tomatene med grillede paprikaer, noe som gir en spennende vri på klassikeren. Når det kommer til servering, anbefaler vi å prøve tomatsuppen med kokt egg eller sprøstekt brød ved siden av. Det gjør måltidet mer mettende og tilfører ekstra tekstur og smak. Suppen er også perfekt for å lage i større porsjoner; den kan oppbevares i kjøleskapet i opptil tre dager, eller fryses ned for enkel middag en annen dag.\n\nLes også våre <a href=\"https:\/\/www.rema.no\/laermer\/hvordan-koke-egg\/\" target=\"_blank\" rel=\"noopener noreferrer\">beste tips for å koke egg</a> for å få perfekt resultat hver gang."
+        }
+    ]
+}

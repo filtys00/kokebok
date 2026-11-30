@@ -1,0 +1,22 @@
+{
+    "url": "https://www.rema.no/oppskrifter/bakst/sjokoladecupcakes-med-sjokoladekrem/",
+
+    "name": "Sjokoladecupcakes med sjokoladekrem",
+    "tags": ["Avansert", "Dessert", "Til kos"],
+    "note": "Glad i sjokolade? Disse sjokoladecupcakesene med sjokoladekrem kan gi hvem som helst vann i munnen.",
+    "image_urls": ["https://www.rema.no/_img/production/ea2a5c26feba8b48f54f1e5e5ab4aa2a689b5d0b-1600x1067.jpg?q=75&fit=max&w=3840&fm=webp"],
+    "ingredient_groups": [
+        {
+            "group_name": "Sjokoladecupcakes",
+            "ingredients": "Egg, 1 stykk\nKakaopulver, 50 gram\nKefir, 1 desiliter\nSukker, 125 gram\nHvetemel, 125 gram\nSalt, 1 klype\nNatron, 1 teskje\nBakepulver, 0,5 teskje\nRapsolje, 1,5 spiseskje\nVann, 0,8 desiliter"
+        },
+        {
+            "group_name": "Sjokoladekrem",
+            "ingredients": "Bakekakao, 3 spiseskje\nMørk kokesjokolade 70%, 200 gram\nKaffe, 2 teskje\nPeanøtter , hakkede, 1 neve\nSmør , romtemperert, 260 gram\nMelis, 250 gram\nSalt, 1 teskje"
+        }
+    ],
+    "steps": [
+        { "text": "Cupcakerøre: Pisk sukker og egg til eggedosis, det tar ca. 5 minutter på høy hastighet i med en kjøkkenmaskin eller håndmikser. Bruk ballongvispen. Bland sammen mel, salt, natron, bakepulver og kakaopulver i en stor bolle. Ha de tørre ingrediensene i eggedosisen sammen med vann, kefir og rapsolje. Miks alt sammen i 1 minutt. Fordeler røren i muffinsformer, 3/4 røre i hver form. Stek på 180 grader i ca. 15 minutter. Avkjøl cupcakene helt før du har på sjokoladekrem." },
+        { "text": "Sjokoladekrem: Miks smør og melis i ca. 5 minutter på høy hastighet med en k-visp til du har en hvit og luftig krem. Tilsett kakaopulver og visp litt til. Smelt sjokolade over vannbad og tilsett i kremen. Ha så i salt og espressopulver og miks alt i 2 minutter til du har en luftig sjokoladekrem. Hvis sjokoladekremen er litt “løs” sett den i kjøleskapet i 15 min. Skjær toppen av hver cupcake. Sprøyt hver cupcake med kremen og strø hakkede peanøtter og litt av “toppene” du skar av over. Disse cupcakene bør spises romtemperert. Du kan fint lage dem noen dager før du skal servere dem, men sett dem da ut på kjøkkenbenken 3 timer før de skal spises." }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "url": "https://www.rema.no/oppskrifter/bakst/kaker/gulrotkake-med-ostekrem/",
+
+    "name": "Gulrotkake med ostekrem",
+    "tags": ["Middels", "Bakst", "Dessert og søtt", "Gjester", "Høst"],
+    "note": "Saftig gulrotkake med ostekrem er en klassiker som aldri slår feil – full av smak og elsket av både store og små. Denne oppskriften på gulrotkake gir et saftig resultat hver gang, med en fløyelsmyk ostekremglasur som løfter kaken til nye høyder. Lær triksene som gjør ostekremen ekstra luftig og balansert – perfekt til både bursdag og kaffekos.",
+    "image_urls": ["https://www.rema.no/_img/production/5df55c31efa4681d1ebdfb8f0417dcb056a5f66b-1280x900.jpg?q=75&fit=max&w=3840&fm=webp"],
+    "ingredient_groups": [
+        {
+            "group_name": null,
+            "ingredients": "Egg, 4 stykk\nSukker, 2 desiliter\nSolsikkeolje, 2 desiliter\nGulrot , revet, 300 gram\nHvetemel, 3 desiliter\nSmør , til formen, 1 spiseskje\nHvetemel , til formen, 1 spiseskje\nBakepulver, 2 teskje\nKanel , malt, 1 teskje\nMuskatnøtt, revet, 0,5 teskje"
+        },
+        {
+            "group_name": "Glasur",
+            "ingredients": "Mykt smør, 125 gram\nKremost naturell, 125 gram\nMelis, 100 gram\nSitronsaft, 1 spiseskje\nRevet gulrot , til pynt (valgfritt), 0,5 stykk"
+        }
+    ],
+    "steps": [
+        { "text": "Sett ovnen på 170 grader varmluft. Pisk egg og sukker til eggedosis i 5 min. Tilsett solsikkeolje og revet gulrot." },
+        { "text": "Sikt mel, bakepulver og krydder i kakemiksen og bland godt. Smør en rund springform, 25 cm. i diameter, med smør. Ha 1 ss hvetemel i formen og fordel utover." },
+        { "text": "Ha i kakerøren og stek kaken i ovnen i 40 min. Hvelv kaken på en rist og avkjøl." },
+        { "text": "Lag glasur. Pisk mykt smør, romtemperert kremost, melis og sitronsaft til luftig krem i 5 min. Smør glasuren på avkjølt kake og pynt evt. med revet gulrot." }
+    ]
+}
