@@ -1,5 +1,6 @@
-export function name(page, { query_content }) { return query_content(page, 'h1.title'); }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'h1.title');
+}
 export function tags(page, { extract_content }) {
     const els = page.querySelectorAll('.recipe-list-meta > li');
     return [...els].map(el => {
@@ -9,10 +10,12 @@ export function tags(page, { extract_content }) {
         return extract_content(el);
     });
 }
-
-export function note(page, { query_content })    { return query_content(page, '.article-preamble', true); }
-export function image_urls(page, { query_srcs }) { return    query_srcs(page, '.image.rich img'); }
-
+export function note(page, { query_content }) {
+    return query_content(page, '.article-preamble', true);
+}
+export function image_urls(page, { query_srcs }) {
+    return query_srcs(page, '.image.rich img');
+}
 export function ingredient_groups(page, { query_titled_contents }) {
     return query_titled_contents(page,
         '.recipe-meta-title, .recipe-meta-title + .recipe-list', true,
@@ -22,7 +25,6 @@ export function ingredient_groups(page, { query_titled_contents }) {
         return { group_name: title, ingredients: contents.join('\n') };
     });
 }
-
 export function steps(page, { extract_content }) {
     const els = page.querySelectorAll('.text-body > :is(h2, p)');
     let title = null;

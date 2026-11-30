@@ -1,7 +1,6 @@
 export function name(page, { capitalize, query_content }) {
     return capitalize(query_content(page, '.page-header h2'));
 }
-
 export function tags(page, { capitalize, extract_content }) {
     const els = page.querySelectorAll('.single-recipe__meta__value')
     const tags = [];
@@ -13,15 +12,12 @@ export function tags(page, { capitalize, extract_content }) {
     }
     return tags;
 }
-
 export function note(page, { query_content }) {
     return query_content(page, '.single-content__description', true);
 }
-
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, 'header > img');
 }
-
 export function ingredient_groups(page, { extract_content, query_contents }) {
     return [...page.querySelectorAll('.ingredients-group')].map(el => {
         return {
@@ -30,7 +26,6 @@ export function ingredient_groups(page, { extract_content, query_contents }) {
         };
     });
 }
-
 export function steps(page, { extract_content, query_src }) {
     const steps = [];
     const container_el = page.querySelector('.single-recipe__instructions');

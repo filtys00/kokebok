@@ -2,7 +2,9 @@ export function name(page) {
     const h1 = page.querySelector('h1');
     return h1.childNodes[0].textContent;
 }
-export function tags() { return []; }
+export function tags() {
+    return [];
+}
 export function note(page, { query_content }) {
     return query_content(page, 'h1 + *');
 }

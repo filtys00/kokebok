@@ -1,8 +1,15 @@
-export function name(page, { query_content })  { return query_content(page, 'h1'); }
-export function tags(page, { query_contents }) { return query_contents(page, '#suitable-pairings-content > li'); }
-export function note(page, { query_content })  { return query_content(page, 'h1 + *'); }
-export function image_urls(page, { query_srcs }) { return query_srcs(page, 'header + div img'); }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'h1');
+}
+export function tags(page, { query_contents }) {
+    return query_contents(page, '#suitable-pairings-content > li');
+}
+export function note(page, { query_content }) {
+    return query_content(page, 'h1 + *');
+}
+export function image_urls(page, { query_srcs }) {
+    return query_srcs(page, 'header + div img');
+}
 export function ingredient_groups(page, { extract_content, query_content }) {
     return [...page.querySelectorAll('aside [class$="__group"]')].map(el => {
         let ingredients = '';
@@ -22,7 +29,6 @@ export function ingredient_groups(page, { extract_content, query_content }) {
         return { group_name, ingredients };
     });
 }
-
 export function steps(page, { query_contents, query_content }) {
     const steps = query_contents(page, '[class$="__desktopOnly"] [class$="__listStepItem"]').map(text => {
         text = text.match(/^\d+\. (.*)/)[1].replaceAll('\u00a0', ' ');

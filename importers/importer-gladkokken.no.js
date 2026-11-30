@@ -1,14 +1,15 @@
-export function name(page, { query_content })  { return query_content(page, 'h1').split(' - ')[0]; }
-export function tags() { return []; }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'h1').split(' - ')[0];
+}
+export function tags() {
+    return [];
+}
 export function note(page, { query_contents }) {
     return query_contents(page, '.recipe__ingress, .recipe__blocks > :first-child', true).join('\n\n');
 }
-
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, '.recipe__head picture source');
 }
-
 export function ingredient_groups(page, { query_content, query_contents }) {
     return [...page.querySelectorAll('.ingredients-panel__ingredients-block')].map(el => {
         return {
@@ -17,7 +18,6 @@ export function ingredient_groups(page, { query_content, query_contents }) {
         };
     });
 }
-
 export function steps(page, { extract_content, query_srcs }) {
     const steps = [];
     for (const el of page.querySelector('.recipe__blocks').children) {

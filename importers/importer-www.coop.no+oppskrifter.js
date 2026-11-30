@@ -1,5 +1,6 @@
-export function name(page, { query_content  }) { return  query_content(page, 'h1'); }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'h1');
+}
 export function tags(page, { capitalize, query_content, query_contents }) {
     return [
         capitalize(query_content(page, 'span:has(~ div > h1)')),
@@ -8,14 +9,13 @@ export function tags(page, { capitalize, query_content, query_contents }) {
             ?.slice(19),
     ];
 }
-
-export function note(page, { query_content }) { return query_content(page, 'h1 ~ p'); }
-
+export function note(page, { query_content }) {
+    return query_content(page, 'h1 ~ p');
+}
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, 'main > article img').map(path => 'https://www.coop.no' + path);
 }
-
-export function ingredient_groups(page, { query_content, query_contents }) {
+export function ingredient_groups(page, { query_content }) {
     return [...page.querySelectorAll('h2 ~ :has(> p)')].map(el => {
         const concat = parent_node => {
             let text = '';
@@ -39,7 +39,6 @@ export function ingredient_groups(page, { query_content, query_contents }) {
         return { group_name: query_content(el, 'h4')?.slice(0, -1) ?? null, ingredients };
     });
 }
-
 export function steps(page, { extract_content }) {
     const steps = [];
     let title = null;

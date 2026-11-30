@@ -1,14 +1,17 @@
-export function name(page, { query_content }) { return query_content(page, 'section h1'); }
-export function tags(page, { query_contents })
-    { return query_contents(page, '#main-content > section:nth-of-type(2) > div:nth-of-type(3) a'); }
-export function note(page, { query_content }) { return query_content(page, 'section h1 ~ p', true); }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'section h1');
+}
+export function tags(page, { query_contents }) {
+    return query_contents(page, '#main-content > section:nth-of-type(2) > div:nth-of-type(3) a');
+}
+export function note(page, { query_content }) {
+    return query_content(page, 'section h1 ~ p', true);
+}
 export function image_urls(page) {
     const el = page.querySelector('script[type="application/ld+json"]');
     const data = JSON.parse(el.innerHTML);
     return [data.image[0].url];
 }
-
 export function ingredient_groups(page, { extract_content }) {
     const els = page.querySelectorAll('.origin-top > :last-child > div');
     return [...els].map(el => {
@@ -21,7 +24,6 @@ export function ingredient_groups(page, { extract_content }) {
         return { group_name, ingredients };
     });
 }
-
 export function steps(page, { query_content }) {
     const steps = []
     for (const section_el of page.querySelectorAll('#main-content :has(> ol)')) {

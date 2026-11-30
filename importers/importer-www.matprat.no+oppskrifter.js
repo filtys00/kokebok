@@ -1,8 +1,15 @@
-export function name(page, { query_content })    { return  query_content(page, 'h1'); }
-export function tags(page, { query_contents })   { return query_contents(page, 'a.caption--S'); }
-export function note(page, { query_content })    { return  query_content(page, 'h1 ~ div p', true); }
-export function image_urls(page, { query_srcs }) { return     query_srcs(page, ':has(> h1) + div img'); }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'h1');
+}
+export function tags(page, { query_contents }) {
+    return query_contents(page, 'a.caption--S');
+}
+export function note(page, { query_content }) {
+    return query_content(page, 'h1 ~ div p', true);
+}
+export function image_urls(page, { query_srcs }) {
+    return query_srcs(page, ':has(> h1) + div img');
+}
 export function ingredient_groups(page, { extract_content }) {
     const els = page.querySelectorAll('#ingredients li:has(> ul)');
     return [...els].map(el => {
@@ -15,7 +22,6 @@ export function ingredient_groups(page, { extract_content }) {
         return { group_name, ingredients };
     });
 }
-
 export function steps(page, { query_content }) {
     return [...page.querySelector('#instructions ol').children].map(el => {
         return {

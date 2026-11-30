@@ -1,14 +1,20 @@
-export function name(page, { query_content })    { return query_content(page, 'h1'); }
-export function tags() { return []; }
-export function note(page, { query_content })    { return query_content(page, 'header p', true); }
-export function image_urls(page, { query_srcs }) { return    query_srcs(page, 'header img'); }
-
+export function name(page, { query_content }) {
+    return query_content(page, 'h1');
+}
+export function tags() {
+    return [];
+}
+export function note(page, { query_content }) {
+    return query_content(page, 'header p', true);
+}
+export function image_urls(page, { query_srcs }) {
+    return query_srcs(page, 'header img');
+}
 export function ingredient_groups(page) {
     const el = page.querySelector('script[type="application/ld+json"]');
     const data = JSON.parse(el.innerHTML);
     return [{ group_name: null, ingredients: data.recipeIngredient.join('\n') }];
 }
-
 export function steps(page, { extract_content, query_content, query_src }) {
     const step_els = page.querySelectorAll('h2 + ol > li > ol > li');
     return [...step_els].map(step_el => {

@@ -1,13 +1,16 @@
-export function name(page, { query_content })  { return  query_content(page, '.node-title-details'); }
-export function tags(page, { query_contents }) { return query_contents(page, '.bottom * + .field__item'); }
-
+export function name(page, { query_content }) {
+    return query_content(page, '.node-title-details');
+}
+export function tags(page, { query_contents }) {
+    return query_contents(page, '.bottom * + .field__item');
+}
 export function note(page, { query_content }) {
     return query_content(page, '.field--name-field-tips > .field__item', true)
         ?.replaceAll(/^♥[  ]/ugm, '');
 }
-
-export function image_urls(page, { query_srcs }) { return query_srcs(page, '.details img'); }
-
+export function image_urls(page, { query_srcs }) {
+    return query_srcs(page, '.details img');
+}
 export function ingredient_groups(page, { extract_content }) {
     const els = page.querySelectorAll('.field--name-field-ingredients > .field__item > p');
     return [...els].map(el => {
@@ -17,7 +20,6 @@ export function ingredient_groups(page, { extract_content }) {
         return { group_name, ingredients: ingredients.replaceAll(/^♥[  ]/ugm, '') };
     });
 }
-
 export function steps(page, { extract_content }) {
     const els = page.querySelectorAll('.field--name-field-instructions > .field__item > p');
     return [...els].map(el => {
