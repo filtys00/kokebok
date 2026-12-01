@@ -21,7 +21,7 @@ export function ingredient_groups(page, { extract_content, query_content }) {
                 if (amount) { ingredients += amount + ' '; }
             } else if (piece_class.endsWith('__ingredientLink') || piece_class.endsWith('__ingredientName')) {
                 ingredients += extract_content(piece_el).toLowerCase();
-                if (ingredients.endsWith(' *')) { ingredients = ingredients.slice(0, -2); }
+                if (ingredients.endsWith('*')) { ingredients = ingredients.slice(0, -1).trimEnd(); }
             }
         }
 
