@@ -1,0 +1,90 @@
+{
+    "url": "https://www.matstart.no/oppskrifter/middag/tomatsuppe-med-egg",
+
+    "name": "Tomatsuppe med egg",
+    "tags": ["Middag", "Vanskelig"],
+    "note": "Tomatsuppe er en favoritt for mange. Vi skal lære deg å lage den fra bunnen av, for da smaker den ekstra godt. Oppskriften gir 4 porsjoner. Blir det suppe til overs, sett den i kjøleskapet og kos deg med den senere!",
+    "image_urls": ["https://images.matprat.no/vkgcarr6ru-main/lg"],
+    "ingredient_groups": [
+        {
+            "group_name": null,
+            "ingredients": "Egg, 4 stk.\nVann, til koking\nLøk, 1 stk.\nHvitløk, 2 båter\nHermetiske tomater, 2 bokser\nMargarin, 1 ss\nTomatpuré, 4 ss\nVann, 8 dl\nGrønnsaks- eller hønsebuljongterning, 2 stk.\nSukker, 1 ss\nTørket basilikum, 2 ts\nKvernet pepper, smak til med litt"
+        },
+        {
+            "group_name": "Utstyr",
+            "ingredients": "Målebeger\nKjele\nStoppeklokke\nGrytekluter\nKokkekniv\nSkjærefjøl\nKlut\nSaks\nKjele\nSpiseskje\nTresleiv\nDesilitermål\nTeskje\nGryteunderlag\nStavmikser\nTørkerull"
+        }
+    ],
+    "steps": [
+        { "text": "Sett en kjele på kokeplaten. Legg egg i kjelen og hell over vann, til det dekker eggene. Bruk et målebeger, eller noe annet du har på kjøkkenet.",
+            "image_url": "https://images.matstart.no/7fy2xdjcq4-step/md"
+        },
+        { "text": "Skru kokeplaten på høy varme. Sett tidsuret på 8 minutter når vannet begynner å koke. Når det koker, skru ned varmen til middels slik at det ikke koker over.",
+            "image_url": "https://images.matstart.no/h3jrqa6sn2-step/md"
+        },
+        { "text": "Husk å ta tiden!" },
+        { "text": "Hold kjelen med en gryteklut og hell av vannet. Skyll eggene i kaldt vann.",
+            "tip": "Hvorfor skyller vi eggene i kaldt vann?\nNår vi skyller kokte egg i kaldt vann, løsner skallet lettere.",
+            "image_url": "https://images.matstart.no/cy4qleeap7-step/md"
+        },
+        { "text": "Husk å skru av kokeplaten!" },
+        { "text": "Del løk i to, ta av skallet og hakk den i små biter. Legg løken til siden, på fjølen.",
+            "image_url": "https://images.matstart.no/ymu8kexepf-step/md"
+        },
+        { "text": "Rens hvitløk ved å ta av det ytterste skallet. Hakk hvitløken i små biter, og legg den til siden sammen med løken. Vask fjølen med en kjøkkenklut, og tørk av kniven.",
+            "image_url": "https://images.matstart.no/q8bqer6ppe-step/md"
+        },
+        { "text": "Klipp opp tomatboksene, og sett dem i nærheten. Du trenger dem litt senere i oppskriften.",
+            "image_url": "https://images.matstart.no/gytk8sjvkc-step/md"
+        },
+        { "text": "Sett en kjele på kokeplaten og skru på middels varme. Ha i margarin.",
+            "image_url": "https://images.matstart.no/7fc7vgkgnr-step/md"
+        },
+        { "text": "Ha løk og hvitløk i kjelen, når margarinen slutter å bruse. Stek på middels varme i 3 minutter. Rør med en sleiv, slik at det ikke svir seg.",
+            "image_url": "https://images.matstart.no/7hvsd4fkfl-step/md"
+        },
+        { "text": "Ha i tomatpuré og la det surre i 1 minutt. Rør runderveis.",
+            "image_url": "https://images.matstart.no/lzdhjdvll4-step/md"
+        },
+        { "text": "Ha i hakket tomat.",
+            "image_url": "https://images.matstart.no/3pz6ghkrlj-step/md"
+        },
+        { "text": "Mål opp vann og ha det i kjelen.",
+            "image_url": "https://images.matstart.no/kuhd2fb4xr-step/md"
+        },
+        { "text": "Ha i buljongterninger.",
+            "image_url": "https://images.matstart.no/t85tkhxlst-step/md"
+        },
+        { "text": "Ha i sukker.",
+            "image_url": "https://images.matstart.no/sr8cr5afab-step/md"
+        },
+        { "text": "Sett kokeplaten på full varme.",
+            "image_url": "https://images.matstart.no/3dabrtpqr3-step/md"
+        },
+        { "text": "Når det koker, skru ned varmen til middels. La det så småkoke i 10 minutter.",
+            "image_url": "https://images.matstart.no/qp83r4tft7-step/md"
+        },
+        { "text": "Husk å ta tiden!" },
+        { "text": "Ha i basilikum.",
+            "image_url": "https://images.matstart.no/s872y2vet6-step/md"
+        },
+        { "text": "Skru av kokeplaten og sett kjelen forsiktig på et gryteunderlag. Pass på så du ikke brenner deg på den varme suppen.",
+            "image_url": "https://images.matstart.no/e43uyp83by-step/md"
+        },
+        { "text": "Har du husket å skru av platen?" },
+        { "text": "Sett stikkontakten til stavmikseren i støpselet.",
+            "image_url": "https://images.matstart.no/czzs2pkubx-step/md"
+        },
+        { "text": "Hold i gryten med den ene hånden, og stavmikseren litt på skrå med den andre. Sett stavmikseren helt ned til bunnen av kjelen, slik at det ikke spruter så veldig. Kjør suppen til den er jevn.",
+            "image_url": "https://images.matstart.no/3f4zcdsetv-step/md"
+        },
+        { "text": "Smak til med litt pepper. Her velger du mengden selv, etter hva du liker.",
+            "tip": "Lyst på mer smak?\nLitt hakkede, friske urter, som basilikum eller timian, er også godt å ha i!",
+            "image_url": "https://images.matstart.no/j4ucq4fgkz-step/md"
+        },
+        { "text": "Skrell eggene og del dem i to. Server tomatsuppen i skåler, med to halve egg i hver skål.",
+            "image_url": "https://images.matstart.no/7j5tvuulcc-step/md"
+        },
+        { "text": "Husk å vaske opp og rydde etter deg når du er ferdig!" }
+    ]
+}

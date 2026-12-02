@@ -1,0 +1,56 @@
+{
+    "url": "https://www.matstart.no/oppskrifter/etter-skoletid/quesadillas/",
+    "name": "Quesadillas",
+    "tags": ["Etter skoletid", "Middels"],
+    "note": "Quesadillas er et godt alternativ til klassisk taco. Helt enkelt er det tortillalefser fylt med skinke, ost og spinat som stekes i panne - en enkel og digg rett du kan lage når du er litt sulten.",
+    "image_urls": ["https://images.matprat.no/xts3lal8y7-main/lg"],
+    "ingredient_groups": [
+        {
+            "group_name": null,
+            "ingredients": "Frisk spinat, 1 håndfull\nHvetetortilla, 2 stk.\nFerdig skivet ost, 6 skiver\nKokt skinke, 6 skiver"
+        },
+        {
+            "group_name": "Utstyr",
+            "ingredients": "Dørslag\nTørkerull\nSkjærefjøl\nStekepanne\nStekespade\nStoppeklokke\nFjøl\nPizzahjul"
+        }
+    ],
+    "steps": [
+        { "text": "Bruk et dørslag og skyll spinat under rennende kaldt vann. Legg spinaten på et tørkepapir, slik at du får vekk alt vannet.",
+            "image_url": "https://images.matstart.no/2n3enznv8z-step/md"
+        },
+        { "text": "Finn frem tortillalefser, ost og skinke, for dette skal gå fort!",
+            "image_url": "https://images.matstart.no/etbmqanc6n-step/md"
+        },
+        { "text": "Sett en stekepanne på platen og skru på middels varme. Legg i en tortillalefse.",
+            "image_url": "https://images.matstart.no/r7trrn33te-step/md"
+        },
+        { "text": "Legg på halvparten av osten og skinken.",
+            "image_url": "https://images.matstart.no/82daxffh64-step/md"
+        },
+        { "text": "Ha på spinat og resten av osten og skinken.",
+            "image_url": "https://images.matstart.no/udktkpssg3-step/md"
+        },
+        { "text": "Legg en tortillalefse på toppen.",
+            "image_url": "https://images.matstart.no/ybysb34kv8-step/md"
+        },
+        { "text": "Press forsiktig ned med stekespaden. Stek i 3 minutter.",
+            "image_url": "https://images.matstart.no/6ub32mpayk-step/md"
+        },
+        { "text": "Husk å ta tiden!" },
+        { "text": "Bruk stekespaden til å snu tortillalefsen. Vær forsiktig, slik at du ikke brenner deg.",
+            "image_url": "https://images.matstart.no/4feb3muafb-step/md"
+        },
+        { "text": "Stek i 3 minutter på denne siden også. Husk å ta tiden.",
+            "image_url": "https://images.matstart.no/4jtzp6bt74-step/md"
+        },
+        { "text": "Husk å skru av platen!" },
+        { "text": "Skyv quesadillaen over på en skjærefjøl. Du kan også legge den rett på en tallerken.",
+            "tip": "Er stekepannen varm?\nBruk grytekluter, slik at du ikke brenner deg.",
+            "image_url": "https://images.matstart.no/l4u768br27-step/md"
+        },
+        { "text": "Skjær quesadillaen i fire.",
+            "image_url": "https://images.matstart.no/as468s6vzv-step/md"
+        },
+        { "text": "Husk å vaske opp og rydde etter deg når du er ferdig!" }
+    ]
+}
