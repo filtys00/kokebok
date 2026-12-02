@@ -33,7 +33,7 @@ function join(texts, separators) {
 function extract_content(el, options) {
     let text = el.textContent
         .split('\n')
-        .map(line => line.trim())
+        .map(line => line.trim().replaceAll(/ {2,}/g, ' '))
         .filter(line => line !== '')
         .join(options?.multiline ? '\n' : ' ');
     if (options?.nbsp === false) {
