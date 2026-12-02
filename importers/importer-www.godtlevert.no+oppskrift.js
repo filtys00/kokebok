@@ -22,8 +22,8 @@ export function ingredient_groups(page, { query_content }) {
 }
 export function steps(page, { query_content }) {
     return [...page.querySelectorAll('ol > li')].map(el => {
-        const title = query_content(el, 'strong')?.replaceAll('\u00a0', ' ') ?? null;
-        const text = query_content(el, 'div > div:last-child > div').replaceAll('\u00a0', ' ');
+        const title = query_content(el, 'strong', { nbsp: false });
+        const text = query_content(el, 'div > div:last-child > div', { nbsp: false });
         return { text, title, tip: null, image_url: null };
     });
 }

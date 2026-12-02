@@ -30,8 +30,11 @@ export function ingredient_groups(page, { extract_content, query_content }) {
     });
 }
 export function steps(page, { query_contents, query_content }) {
-    const steps = query_contents(page, '[class$="__desktopOnly"] [class$="__listStepItem"]').map(text => {
-        text = text.match(/^\d+\. (.*)/)[1].replaceAll('\u00a0', ' ');
+    const steps = query_contents(page,
+        '[class$="__desktopOnly"] [class$="__listStepItem"]',
+        { nbsp: false }
+    ).map(text => {
+        text = text.match(/^\d+\. (.*)/)[1];
         return { text, title: null, tip: null, image_url: null };
     });
     const tip = query_content(page, '[class$="__desktopOnly"] aside p');

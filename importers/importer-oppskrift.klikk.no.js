@@ -5,13 +5,12 @@ export function tags(page, { query_contents }) {
     return query_contents(page, 'h1 ~ div > a');
 }
 export function note(page, { query_content }) {
-    const note = query_content(page, 'h1 ~ p:not(.sr-only)', true);
+    const note = query_content(page, 'h1 ~ p:not(.sr-only)', { multiline: true });
     const author = query_content(page, 'h1 ~ a');
     return `Oppskrift av ${author}\n\n${note}`;
 }
 export function image_urls(page, { query_srcs }) {
-    return query_srcs(page, 'article img')
-        .map(url => decodeURIComponent(url.slice('/_next/image?url='.length)));
+    return query_srcs(page, 'article img', { host: 'https://oppskrift.klikk.no' });
 }
 export function ingredient_groups(page, { extract_content }) {
     const container_el = page.querySelector('[data-slot="card-content"] > div > div:last-child');

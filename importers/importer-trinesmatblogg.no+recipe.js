@@ -2,9 +2,8 @@ export function name(page, { capitalize, query_content }) {
     return capitalize(query_content(page, '.page-header h2'));
 }
 export function tags(page, { capitalize, extract_content }) {
-    const els = page.querySelectorAll('.single-recipe__meta__value')
     const tags = [];
-    for (const el of els) {
+    for (const el of page.querySelectorAll('.single-recipe__meta__value')) {
         const tag = extract_content(el);
         if (el.children[0]?.tagName === 'A' && !el.children[0]?.href?.includes('trinesmatblogg.no')) { continue; }
         if (/ca\.|- \d+ \+/i.test(tag)) { continue; }
@@ -13,7 +12,7 @@ export function tags(page, { capitalize, extract_content }) {
     return tags;
 }
 export function note(page, { query_content }) {
-    return query_content(page, '.single-content__description', true);
+    return query_content(page, '.single-content__description', { multiline: true });
 }
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, 'header > img');
@@ -28,9 +27,8 @@ export function ingredient_groups(page, { extract_content, query_contents }) {
 }
 export function steps(page, { extract_content, query_src }) {
     const steps = [];
-    const container_el = page.querySelector('.single-recipe__instructions');
-    for (const el of container_el.children) {
-        const text = extract_content(el).replaceAll('\u00a0', ' ');
+    for (const el of page.querySelector('.single-recipe__instructions').children) {
+        const text = extract_content(el, { nbsp: false });
         const image_url = query_src(el, 'img');
         if (text) {
             steps.push({ text, image_url: null, title: null, tip: null });

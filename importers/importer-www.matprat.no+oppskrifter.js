@@ -5,7 +5,7 @@ export function tags(page, { query_contents }) {
     return query_contents(page, 'a.caption--S');
 }
 export function note(page, { query_content }) {
-    return query_content(page, 'h1 ~ div p', true);
+    return query_content(page, 'h1 ~ div p', { multiline: true });
 }
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, ':has(> h1) + div img');
@@ -25,9 +25,9 @@ export function ingredient_groups(page, { extract_content }) {
 export function steps(page, { query_content }) {
     return [...page.querySelector('#instructions ol').children].map(el => {
         return {
-            text: query_content(el, 'label > span:last-child > span:last-child', true),
+            text: query_content(el, 'label > span:last-child > span:last-child', { multiline: true }),
             title: null,
-            tip: query_content(el, 'label + div', true),
+            tip: query_content(el, 'label + div', { multiline: true }),
             image_url: null,
         };
     });

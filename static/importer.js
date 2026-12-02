@@ -16,24 +16,29 @@
  * @prop {{ text: string, title: string|null, tip: string|null, image: File|null }[]} steps
  */
 
-function capitalize(name) {
-    if (!name) { return name; }
-    if (name.length === 1) { return name.toUpperCase(); }
-    name = name.toLowerCase();
-    return name[0].toUpperCase() + name.slice(1);
+function capitalize(text) {
+    if (!text) { return text; }
+    if (text.length === 1) { return text.toUpperCase(); }
+    text = text.toLowerCase();
+    return text[0].toUpperCase() + text.slice(1);
 }
 
-function extract_content(el, multiline) {
-    return el.textContent
+function extract_content(el, options) {
+    let text = el.textContent
         .split('\n')
         .map(line => line.trim())
         .filter(line => line !== '')
-        .join(multiline ? '\n' : ' ');
+        .join(options?.multiline ? '\n' : ' ');
+    if (options?.nbsp === false) {
+        text = text.replaceAll('\u00a0', ' ');
+    }
+    return text;
 }
 
-function extract_src(el) {
+function extract_src(el, options) {
+    let src;
     if (el.srcset) {
-        const src = el.srcset
+        src = el.srcset
             .split('w,')
             .map(p => p.trim())
             .map(src => {
@@ -44,52 +49,52 @@ function extract_src(el) {
             .toSorted((a, b) => a.size.localeCompare(b.size, 'en', { numeric: true }))
             .at(-1)
             .src;
-        return src;
     } else if (el.src) {
-        return el.src;
+        src = el.src;
     } else {
         return null;
     }
+    if (options?.host && src?.startsWith('/')) {
+        src = options.host + src;
+    }
+    return src;
 }
 
-function query_content(page, query, multiline) {
+function query_content(page, query, options) {
     const el = page.querySelector(query);
     if (!el) { return null; }
-    return extract_content(el, multiline);
+    return extract_content(el, options);
 }
 
-function query_contents(page, query) {
+function query_contents(page, query, options) {
     const els = page.querySelectorAll(query);
-    return [...els].map(el => extract_content(el));
+    return [...els].map(el => extract_content(el, options));
 }
 
-function query_src(page, query) {
+function query_src(page, query, options) {
     const el = page.querySelector(query);
     if (!el) { return null; }
-    return extract_src(el);
+    return extract_src(el, options);
 }
 
-function query_srcs(page, query) {
+function query_srcs(page, query, options) {
     const els = page.querySelectorAll(query);
-    return [...els].map(el => extract_src(el));
+    return [...els].map(el => extract_src(el, options));
 }
 
-function query_titled_contents(page, query, multiline_or_is_title, maybe_is_title) {
-    const multiline = maybe_is_title ? multiline_or_is_title : undefined;
-    const is_title = maybe_is_title ?? multiline_or_is_title;
-
-    const els = page.querySelectorAll(query);
+function query_titled_contents(page, query, is_title, options) {
     const groups = [];
     let current_title = null;
     let contents = [];
-    for (const el of els) {
+    for (const el of page.querySelectorAll(query)) {
         if (is_title(el)) {
             if (contents.length > 0) { groups.push({ title: current_title, contents }); }
-            current_title = extract_content(el, multiline);
+            current_title = extract_content(el, options);
             contents = [];
             continue;
+        } else {
+            contents.push(extract_content(el, options));
         }
-        contents.push(extract_content(el, multiline));
     }
     if (contents.length > 0) { groups.push({ title: current_title, contents }); }
 

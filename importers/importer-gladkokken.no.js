@@ -5,7 +5,10 @@ export function tags() {
     return [];
 }
 export function note(page, { query_contents }) {
-    return query_contents(page, '.recipe__ingress, .recipe__blocks > :first-child', true).join('\n\n');
+    return query_contents(page,
+        '.recipe__ingress, .recipe__blocks > :first-child',
+        { multiline: true }
+    ).join('\n\n');
 }
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, '.recipe__head picture source');

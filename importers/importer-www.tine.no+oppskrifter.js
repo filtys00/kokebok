@@ -5,7 +5,7 @@ export function tags(page, { query_contents }) {
     return query_contents(page, '#main-content > section:nth-of-type(2) > div:nth-of-type(3) a');
 }
 export function note(page, { query_content }) {
-    return query_content(page, 'section h1 ~ p', true);
+    return query_content(page, 'section h1 ~ p', { multiline: true });
 }
 export function image_urls(page) {
     const el = page.querySelector('script[type="application/ld+json"]');
@@ -13,8 +13,7 @@ export function image_urls(page) {
     return [data.image[0].url];
 }
 export function ingredient_groups(page, { extract_content }) {
-    const els = page.querySelectorAll('.origin-top > :last-child > div');
-    return [...els].map(el => {
+    return [...page.querySelectorAll('.origin-top > :last-child > div')].map(el => {
         const group_name = el.children[0].tagName === 'H3'
             ? extract_content(el.children[0])
             : null;
@@ -31,8 +30,8 @@ export function steps(page, { query_content }) {
 
         let first = true;
         for (const step_el of section_el.querySelector('ol').children) {
-            const tip = query_content(step_el, 'article h3 + *', true);
-            const text = query_content(step_el, 'label p', true).replace(/^\d+\. /, '');
+            const tip = query_content(step_el, 'article h3 + *', { multiline: true });
+            const text = query_content(step_el, 'label p', { multiline: true }).replace(/^\d+\. /, '');
             steps.push({ text, title: first ? title : null, tip, image_url: null });
             if (first) { first = false; }
         }
