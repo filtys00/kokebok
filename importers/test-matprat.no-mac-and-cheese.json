@@ -1,0 +1,18 @@
+{
+    "url": "https://www.matprat.no/oppskrifter/kos/mac-and-cheese/",
+
+    "name": "Mac and cheese",
+    "tags": ["Kos", "Middagsrett", "Ovnsretter", "Enkel"],
+    "note": "Mac and cheese er den ultimate koseretten, og elsket av både store og små. Kan serveres som den er, som tilbehør til stekt kjøtt, eller bare med en frisk salat ved siden av.\n\nØnsker du å gjøre retten vegansk, kan du erstatte melk, ost og smør med plantebaserte alternativer. Du kan også toppe formen med en skje næringsgjær for parmesan-lignende smak.",
+    "image_urls": ["https://images.matprat.no/gheuvjgmt6-VerticalRelated__w=392/matprat_17.12_macandcheese_2.jpg"],
+    "ingredient_groups": [
+        { "ingredients": "400 g makaroni , gjerne stor type\n120 g smør eller margarin\n80 g hvetemel\n1,2 l melk\n250 g revet ost\n1 ss dijonsennep\n0,5 ts kajennepepper\n2 ss sitronsaft" }
+    ],
+    "steps": [
+        { "text": "Kok makaroni etter anvisning på pakken. Hell av kokevannet og tilsett litt olje så den ikke kleber." },
+        { "text": "Smelt smør og rør inn mel. Visp inn melk og kok opp. La sausen småkoke i noen minutter." },
+        { "text": "Rør inn 2/3 av osten i omganger og rør godt mellom hver gang. Smak til med sennep, salt, pepper, sitron og kajennepepper." },
+        { "text": "Vend inn makaroni og hell alt i en liten ildfast form. Dryss over resten av osten." },
+        { "text": "Plasser formen midt i ovnen på 225 °C og stek i ca. 10 minutter, eller til formen er gjennomvarm og gyllen." }
+    ]
+}

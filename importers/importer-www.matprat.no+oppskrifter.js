@@ -5,7 +5,10 @@ export function tags(page, { query_contents }) {
     return [...query_contents(page, 'h1 + div dd:first-of-type, a.caption--S')];
 }
 export function note(page, { query_content }) {
-    return query_content(page, 'h1 ~ div p', { multiline: true });
+    let note = query_content(page, 'h1 ~ div p', { multiline: true });
+    let tip = query_content(page, '#instructions ol + div p');
+    if (tip) { note += '\n\n' + tip; }
+    return note;
 }
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, ':has(> h1) + div img');
