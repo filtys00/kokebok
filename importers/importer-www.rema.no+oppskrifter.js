@@ -13,11 +13,10 @@ export function note(page, { query_content }) {
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, 'header img').map(path => 'https://www.rema.no' + path);
 }
-export function ingredient_groups(page, { query_content, query_contents }) {
+export function ingredient_groups(page, { join, query_content, query_contents }) {
     return [...page.querySelectorAll('div > aside details > div:has(button > span) > div')].map(el => {
         const group_name = query_content(el, 'p');
-        const ingredients = query_contents(el, 'button > span:not([aria-hidden])')
-            .reduce((acc, text, i) => acc + (text === '' ? '' : i % 2 === 0 ? '\n' : ', ') + text);
+        const ingredients = join(query_contents(el, 'button > span:not([aria-hidden])'), ['\n', ', ']);
         return { group_name, ingredients };
     });
 }

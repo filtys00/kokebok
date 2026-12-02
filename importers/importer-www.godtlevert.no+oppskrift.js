@@ -11,13 +11,12 @@ export function note(page, { query_content }) {
 export function image_urls(page, { query_srcs }) {
     return query_srcs(page, 'article img').map(path => 'https://www.godtlevert.no' + path);
 }
-export function ingredient_groups(page, { query_content }) {
+export function ingredient_groups(page, { join, extract_content, query_content }) {
     return [...page.querySelectorAll('article section > :first-child > :last-child > div')].map(el => {
         const group_name = query_content(el, 'h3');
-        const ingredients = [...el.querySelectorAll('label')]
-            .map(el => el.childNodes[0].textContent)
-            .reduce((acc, text, i) => acc + (text === '' ? '' : i % 2 === 0 ? '\n' : ' ') + text);
-        return { group_name, ingredients };
+        const ingredient_snippets = [...el.querySelectorAll('label')]
+            .map(el => extract_content(el.childNodes[0]));
+        return { group_name, ingredients: join(ingredient_snippets, ['\n', ' ']) };
     });
 }
 export function steps(page, { query_content }) {

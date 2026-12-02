@@ -23,6 +23,13 @@ function capitalize(text) {
     return text[0].toUpperCase() + text.slice(1);
 }
 
+function join(texts, separators) {
+    return texts.reduce((acc, text, i) => {
+        if (i === 0) { return text }
+        return acc + separators[i % separators.length] + text;
+    }, '');
+}
+
 function extract_content(el, options) {
     let text = el.textContent
         .split('\n')
@@ -129,7 +136,7 @@ async function fetch_recipe(url) {
     }
 
     const args = [page, {
-        capitalize,
+        capitalize, join,
         extract_content, extract_src,
         query_content, query_contents,
         query_src, query_srcs,
