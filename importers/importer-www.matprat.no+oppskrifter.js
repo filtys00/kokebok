@@ -2,7 +2,7 @@ export function name(page, { query_content }) {
     return query_content(page, 'h1');
 }
 export function tags(page, { query_contents }) {
-    return query_contents(page, 'a.caption--S');
+    return [...query_contents(page, 'h1 + div dd:first-of-type, a.caption--S')];
 }
 export function note(page, { query_content }) {
     return query_content(page, 'h1 ~ div p', { multiline: true });
