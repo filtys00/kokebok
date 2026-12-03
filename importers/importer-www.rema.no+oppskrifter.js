@@ -3,7 +3,7 @@ export function name(page, { query_content }) {
 }
 export function tags(page, { query_content, query_contents }) {
     return [
-        query_content(page, ':has(> h1) + div li:has(> svg > circle) > span'),
+        query_content(page, ':has(> h1) + div li:has(> svg > circle) > span', { child_node: 1 }),
         ...query_contents(page, 'h2 + ul a'),
     ];
 }
