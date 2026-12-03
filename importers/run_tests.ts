@@ -1,5 +1,6 @@
 #!/usr/bin/env -S deno run --check --allow-net --allow-write="." --allow-read=".,../static/importer.js"
 
+import { existsSync } from 'jsr:@std/fs@1.0.24';
 import { JSDOM } from 'npm:jsdom@30.1.1';
 import type { Importer } from '../static/importer.js';
 
@@ -183,6 +184,7 @@ if (Deno.args.length === 0 || Deno.args[0] === 'test') {
     Deno.writeTextFileSync(
         `./test-${test_name}.json`,
         JSON.stringify({ url: url, ...recipe }, undefined, 4),
+        { createNew: true }
     );
 
     console.error(`\x1b[1;32mCreated\x1b[0m test '${test_name}'`);
