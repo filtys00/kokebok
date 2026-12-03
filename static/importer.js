@@ -69,14 +69,19 @@ function extract_src(el, options) {
 
 function query_content(page, query, options) {
     let el = page.querySelector(query);
+    if (el && options?.child_node !== undefined) {
+        el = el.childNodes[options.child_node];
+    }
     if (!el) { return null; }
-    if (options?.map) { el = options.map(el); }
     return extract_content(el, options);
 }
 
 function query_contents(page, query, options) {
-    const els = page.querySelectorAll(query);
-    return [...els].map(el => extract_content(el, options));
+    let els = [...page.querySelectorAll(query)];
+    if (options?.child_node !== undefined) {
+        els = els.map(el => el.childNodes[options.child_node]).filter(el => el);
+    }
+    return els.map(el => extract_content(el, options));
 }
 
 function query_src(page, query, options) {
