@@ -19,7 +19,7 @@ const code = matches.map(m => m[0]).join('\n')
 const functions: Record<string, unknown> = eval(code);
 
 async function fetch_recipe(importer: Importer, url: URL): Promise<Recipe> {
-    const response = await fetch(url, { signal: AbortSignal.timeout(3000) });
+    const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
     const response_text = await response.text();
     const dom = new JSDOM(response_text);
     const page = dom.window.document;
