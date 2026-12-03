@@ -68,8 +68,9 @@ function extract_src(el, options) {
 }
 
 function query_content(page, query, options) {
-    const el = page.querySelector(query);
+    let el = page.querySelector(query);
     if (!el) { return null; }
+    if (options?.map) { el = options.map(el); }
     return extract_content(el, options);
 }
 
