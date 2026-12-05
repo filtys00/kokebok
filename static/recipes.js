@@ -473,6 +473,15 @@ Vue.createApp({
             return recipes;
         },
 
+        /** Ensure that `selected_recipe_tag` is a a tag that `recipe` has. */
+        update_selected_recipe_tag() {
+            if (this.recipe.tags.includes(this.selected_recipe_tag)) { return; }
+            const tag = this.filtered_recipes()
+                .find(item => this.recipe.tags.includes(item.tag))
+                ?.tag ?? null;
+            this.selected_recipe_tag = tag;
+        },
+
         /** Delete the recipe on the server with `recipe_id`.
          * @param {number} recipe_id */
         async delete_recipe(recipe_id) {
@@ -735,6 +744,7 @@ Vue.createApp({
                         new_recipe_id = this.recipes[old_recipe_index + 1].id;
                     }
                     await this.update_recipe(new_recipe_id);
+                    this.update_selected_recipe_tag();
                     await this.update_recipes();
                     await this.update_tags();
                 });
@@ -793,6 +803,7 @@ Vue.createApp({
                 await this.select_cookbook(null);
                 await this.update_recipes();
                 await this.update_recipe(recipe_id);
+                this.update_selected_recipe_tag();
                 await this.update_tags();
             });
         },
@@ -967,9 +978,7 @@ Vue.createApp({
         }
 
         if (this.recipe) {
-            const tag = this.filtered_recipes()
-                .find(r => !('id' in r) && this.recipe.tags.includes(r.tag))?.tag ?? null;
-            this.selected_recipe_tag = tag;
+            this.update_selected_recipe_tag();
         }
 
         window.addEventListener('keydown', this.keydown_event_listener);
