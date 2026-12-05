@@ -732,16 +732,17 @@ Vue.createApp({
             this.open_confirm_dialog(`Vil du sletta «${this.recipe.name}»?`, async () => {
                 await this.while_loading(async () => {
                     await this.delete_recipe(this.recipe.id);
-                    const old_recipe_index = this.recipes.findIndex(({ id }) => this.recipe.id === id);
+                    const filtered_recipes = this.filtered_recipes().filter(item => 'id' in item);
+                    const old_recipe_index = filtered_recipes.findIndex(item => item.id === this.recipe.id);
                     let new_recipe_id;
-                    if (this.recipes.length === 1) {
-                        new_recipe_id = null;
+                    if (filtered_recipes.length === 1) {
+                        new_recipe_id = this.recipes[0]?.id ?? null;
                     } else if (old_recipe_index === -1) {
-                        new_recipe_id = this.recipes[0].id;
-                    } else if (old_recipe_index === this.recipes.length - 1) {
-                        new_recipe_id = this.recipes[old_recipe_index - 1].id;
+                        new_recipe_id = filtered_recipes[0].id;
+                    } else if (old_recipe_index === filtered_recipes.length - 1) {
+                        new_recipe_id = filtered_recipes[old_recipe_index - 1].id;
                     } else {
-                        new_recipe_id = this.recipes[old_recipe_index + 1].id;
+                        new_recipe_id = filtered_recipes[old_recipe_index + 1].id;
                     }
                     await this.update_recipe(new_recipe_id);
                     this.update_selected_recipe_tag();
