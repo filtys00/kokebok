@@ -8,7 +8,6 @@ RUN --mount=type=bind,source=requirements.txt,target=/app/requirements.txt \
 COPY importers/importer-* /app/importers/
 COPY static /app/static/
 COPY templates /app/templates/
-COPY .env /app/
 COPY *.py /app/
 COPY *.sql /app/
 
