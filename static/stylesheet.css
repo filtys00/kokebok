@@ -365,6 +365,8 @@ label:has(input[type="file"]:focus-visible) {
         bottom: calc(var(--bottom-navbar-height) + 1rem);
         right: 1rem;
 
+        box-shadow: none !important;
+
         button {
             position: static !important;
             padding: 0 !important;
